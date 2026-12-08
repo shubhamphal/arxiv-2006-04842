@@ -1,0 +1,948 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\leandecl}[1]{\textup{\texttt{#1}}}
+
+\title[Non-Unimodality of Schubert Mather Polynomials on $E_7/P_7$]{Non-Unimodality of Schubert Mather Polynomials\\on the Freudenthal Variety and Log-Concavity\\Dichotomy on Smooth Quadrics}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 14M15, 14C17; Secondary 05E14, 17B25, 20F55, 32S60}
+\keywords{Mather classes, Chern--Schwartz--MacPherson classes, Schubert varieties, cominuscule spaces, minuscule flag varieties, Freudenthal variety, smooth quadrics, unimodality, log-concavity, Weyl groups, Chevalley formula, Segre classes}
+
+\begin{document}
+
+\begin{abstract}
+For a complex cominuscule homogeneous space $G/P$ with minimal parabolic coset set $W^P$ and a Schubert variety $X_w \subseteq G/P$ ($w \in W^P$) of complex dimension $\ell(w)$, let $c_{\mathrm{Ma}}(X_w) = \sum_{v \in W^P} a_{w, v} [X_v]$ be the Schubert expansion of the Chern--Mather class in the Chow group $A_*(G/P)$, and let $M_w(x) = \sum_{v \in W^P} a_{w, v} x^{\ell(v)} \in \mathbb{Z}[x]$ be the associated Mather polynomial. Leonardo C. Mihalcea and Rahul Singh conjectured that $M_w(x)$ is unimodal for every Schubert variety in every cominuscule space, and Paolo Aluffi, Leonardo C. Mihalcea, J\"org Sch\"urmann, and Changjian Su formulated the parallel unimodality conjecture for the Chern--Schwartz--MacPherson polynomial obtained from $c_{\mathrm{SM}}(X_w)$. We disprove both conjectures on the twenty-seven-dimensional exceptional minuscule Freudenthal variety $E_7/P_7$. Specifically, the unique twenty-four-dimensional Schubert variety $X_{w_{52}} \subset E_7/P_7$ has degree-$24$ Mather polynomial with strictly positive integer coefficients on $\{0, 1, \dots, 24\}$, strict interior valley $a_9 = 16264930 > a_{10} = 15872865 < a_{11} = 16960704$, and internal log-concavity failure set $\{6, 10, 19\}$, whereas the smooth ambient variety $E_7/P_7 = X_{w_0^{P_7}}$ has strictly positive unimodal Mather polynomial of degree $27$ with unique peak $a_{11} = 63010890$ and internal log-concavity failure set $\{6, 10, 17, 19, 23\}$. Because the intersection-homology characteristic cycle of every Schubert variety in a simply laced minuscule space is irreducible, the Chern--Schwartz--MacPherson and Chern--Mather classes of $X_{w_{52}}$ coincide, so the same Schubert variety yields a non-unimodal Chern--Schwartz--MacPherson polynomial. The computation is carried out algebraically from the root-system Chevalley formula through a self-contained rational presentation of $H^*(E_7/P_7; \mathbb{Q})$ generated in complex degrees $1, 5, 9$, explicit determination of all twenty-eight tangent Chern classes via Frame invariants and signed Weyl orbits of sizes $28, 63, 288$, and a two-step divided-difference reduction of the Segre class of $X_{w_{52}}$ to the two-step flag variety $E_7/(P_1 \cap P_7)$. Complementing the exceptional counterexample, we determine the Mather polynomials of all Schubert varieties in projective spaces $\mathbb{P}^n = A_n/P_1$ ($n \ge 1$) and of the top and sub-middle Schubert varieties in all smooth odd quadrics $Q^{2n-1} = B_n/P_1$ ($n \ge 2$) and smooth even quadrics $Q^{2n-2} = D_n/P_1$ ($n \ge 3$), proving that the top Mather polynomial of a smooth quadric is always strictly positive and unimodal, is log-concave only for $B_2/P_1$ and $D_3/P_1$, and fails internal log-concavity at the unique index $j = n$ for all $n \ge 3$ in type $B_n$ and all $n \ge 4$ in type $D_n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and problem statement}
+
+MacPherson's theory of Chern classes for singular complex algebraic varieties \cite{ref21} (see also \cite[Example~19.1.7]{ref14}) attaches to every constructible function $\varphi$ on a complex algebraic variety $X$ a homology or Chow class $c_*(\varphi) \in A_*(X)$, functorial under proper pushforward and normalized so that $c_*(\mathbf{1}_X) = c(TX) \cap [X]$ whenever $X$ is smooth. Two canonical specializations govern the singularity theory and enumerative geometry of a possibly singular irreducible subvariety $Y \subseteq X$. The \emph{Chern--Schwartz--MacPherson class} $c_{\mathrm{SM}}(Y) = c_*(\mathbf{1}_Y)$ evaluates $c_*$ on the indicator function of $Y$, while the \emph{Chern--Mather class} $c_{\mathrm{Ma}}(Y) = c_*(\mathrm{Eu}_Y) = \nu_*(c(\widehat{TY}) \cap [\widehat{Y}])$ evaluates $c_*$ on the local Euler obstruction $\mathrm{Eu}_Y$ and equals the pushforward of the total Chern class of the tautological Nash tangent bundle from the Nash blowup $\nu : \widehat{Y} \to Y$. Equivalently, when $X$ is smooth, $c_{\mathrm{Ma}}(Y)$ is recovered from the Segre class of the conormal space $T^*_Y X \subseteq T^* X$ twisted by $c(TX)$ \cite{ref2,ref14,ref22}.
+
+When $X = G/P$ is a generalized flag variety of a connected complex reductive algebraic group $G$, with Borel subgroup $B \subseteq P$, maximal torus $T \subseteq B$, Weyl group $W$, parabolic Weyl subgroup $W_P$, and minimal parabolic coset representatives $W^P$, the Schubert cells $X_w^{\circ} = B w P / P$ ($w \in W^P$) decompose $G/P$ into affine spaces of complex dimensions $\ell(w)$, and their closures $X_w = \overline{X_w^{\circ}}$ have fundamental classes $[X_w] \in A_{\ell(w)}(G/P)$ forming a free $\mathbb{Z}$-basis of $A_*(G/P)$ \cite{ref7,ref11}. Expanding the Chern--Schwartz--MacPherson and Chern--Mather classes of $X_w$ in the Schubert basis gives integers $c_{w, v}, a_{w, v} \in \mathbb{Z}$ defined by
+\begin{equation}
+c_{\mathrm{SM}}(X_w) = \sum_{v \in W^P} c_{w, v} [X_v], \qquad c_{\mathrm{Ma}}(X_w) = \sum_{v \in W^P} a_{w, v} [X_v],
+\end{equation}
+
+with $c_{w, v} = a_{w, v} = 0$ unless $v \le w$ in Bruhat order and $c_{w, w} = a_{w, w} = 1$. Following Aluffi and Mihalcea \cite{ref3,ref4}, Huh \cite{ref15}, and Aluffi, Mihalcea, Sch\"urmann, and Su \cite{ref5}, positivity properties of the Schubert expansions in (1) have been settled in broad generality: Huh \cite{ref15} proved strict positivity of $c_{\mathrm{SM}}(X_w^{\circ})$ in Grassmannians, Aluffi, Mihalcea, Sch\"urmann, and Su \cite{ref5} proved positivity for all generalized flag varieties $G/P$ via characteristic cycles and Verma modules, and Jones \cite{ref19}, Boe and Fu \cite{ref8}, Jeon \cite{ref18}, LeVan and Raicu \cite{ref20}, and Mihalcea and Singh \cite{ref22,ref23} established explicit formulae and positivity for local Euler obstructions and Mather classes across cominuscule and classical Schubert varieties.
+
+Beyond coefficientwise positivity, the distribution across homological degrees of the expansions in (1) displays strong combinatorial regularity, analogous to the unimodality and log-concavity phenomena surveyed by Stanley \cite{ref25} and established for matroidal and Chow-theoretic invariants by Adiprasito, Huh, and Katz \cite{ref1}. Recall that a simple root $\alpha_p$ in a base $\Delta$ of an irreducible reduced crystallographic root system $\Phi$ is \emph{cominuscule} if $\alpha_p$ appears with coefficient $0$ or $1$ in every positive root $\alpha \in \Phi^+$ (equivalently, the unipotent radical of the opposite parabolic subgroup is abelian) \cite{ref10,ref22}. Over $\mathbb{C}$, the irreducible cominuscule spaces $G/P$ fall into four infinite families and two exceptional minuscule spaces: Grassmannians $\mathrm{Gr}(k, n+1)$ (type $A_n$, including $\mathbb{P}^n = A_n/P_1$), smooth odd-dimensional quadrics $Q^{2n-1} = \mathrm{OG}(1, 2n+1) = B_n/P_1$ (type $B_n$, $n \ge 2$, cominuscule and not minuscule), Lagrangian Grassmannians $\mathrm{LG}(n, 2n) = C_n/P_n$ (type $C_n$, $n \ge 2$, cominuscule and not minuscule), smooth even-dimensional quadrics $Q^{2n-2} = D_n/P_1$ and maximal orthogonal Grassmannians $\mathrm{OG}(n, 2n) = D_n/P_n$ (type $D_n$, $n \ge 3$), the sixteen-dimensional Cayley plane $E_6/P_1 \cong E_6/P_6$, and the twenty-seven-dimensional Freudenthal variety $E_7/P_7$.
+
+In \emph{Mather classes and conormal spaces of Schubert varieties in cominuscule spaces} \cite{ref22}, Leonardo C. Mihalcea and Rahul Singh proved a uniform conormal-bundle and pushforward formula for $c_{\mathrm{Ma}}(X_w)$ valid for every Schubert variety $X_w$ ($w \in W^P$) in every cominuscule space $G/P$: pulling back along the natural projection $\pi : G/B \to G/P$ and denoting by $I(w) = \{\alpha \in \Phi^+ : w(\alpha) \notin \Phi^+\}$ the positive inversion set of $w$, one has \cite[Corollary~5.3]{ref22}
+\begin{equation}
+c_{\mathrm{Ma}}(X_w) = \pi_*\left(\prod_{\alpha \in I(w)} \bigl(1 + c_1(\mathcal{L}_{-\alpha})\bigr) \cap [X_w^B]\right) \in A_*(G/P),
+\end{equation}
+
+where $\mathcal{L}_{-\alpha} = G \times^B \mathbb{C}_{-\alpha}$ is the homogeneous line bundle on $G/B$ whose first Chern class acts on $A_*(G/B)$ by Chevalley's formula \cite{ref11,ref14} with pairing weights $\langle \alpha, \beta^{\vee} \rangle$, and $[X_w^B] \in A_{\ell(w)}(G/B)$ is the Borel Schubert class. Aggregating the Schubert coefficients of $c_{\mathrm{Ma}}(X_w)$ by dimension gives the \emph{Mather polynomial}
+\begin{equation}
+M_w(x) = \sum_{v \in W^P} a_{w, v} x^{\ell(v)} = \sum_{j=0}^{\ell(w)} a_j(w) x^j \in \mathbb{Z}[x], \qquad a_j(w) = \sum_{\substack{v \in W^P \\ \ell(v) = j}} a_{w, v}.
+\end{equation}
+
+Recall that a degree-$d$ polynomial $f(x) = \sum_{j=0}^d a_j x^j \in \mathbb{Z}[x]$ is \emph{strictly positive} on $\{0, \dots, d\}$ if $a_j > 0$ for all $0 \le j \le d$, is \emph{unimodal} on $\{0, \dots, d\}$ if there exists $m \in \{0, \dots, d\}$ such that $a_0 \le a_1 \le \dots \le a_m \ge a_{m+1} \ge \dots \ge a_d$, and is \emph{log-concave} on $\{0, \dots, d\}$ if $a_j^2 \ge a_{j-1} a_{j+1}$ for all $1 \le j \le d - 1$; every strictly positive log-concave sequence is automatically unimodal \cite{ref25}. Based on extensive computations across Grassmannians, Lagrangian Grassmannians, and maximal orthogonal Grassmannians, Leonardo C. Mihalcea and Rahul Singh proposed the following conjecture \cite[Conjecture~8.9(a), p.~570]{ref22} (appearing as Conjecture~9.9(a), p. 26 in the 2020 preprint version, alongside a log-concavity clause Conjecture~8.9(b) for Grassmannians and a real-rootedness remark for projective spaces).
+
+\begin{conjecture}[{Leonardo C. Mihalcea and Rahul Singh \cite[Conjecture~8.9(a)]{ref22}}]
+Let $G/P$ be a cominuscule space and let $w \in W^P$. Then the Mather polynomial $M_w(x) = \sum_{v \in W^P} a_{w, v} x^{\ell(v)}$ has strictly positive coefficients on $\{0, \dots, \ell(w)\}$ and is unimodal.
+\end{conjecture}
+
+Leonardo C. Mihalcea and Rahul Singh observed in \cite[Section~8]{ref22} that the stronger log-concavity property already fails outside type $A$: for the smooth five-dimensional odd quadric $\mathrm{OG}(1, 7) = B_3/P_1$, one has $M_{w_0^P}(x) = 6 + 18 x + 26 x^2 + 11 x^3 + 5 x^4 + x^5$, which fails log-concavity at $j = 3$ since $11^2 = 121 < 130 = 26 \cdot 5$, yet remains unimodal with peak $a_2 = 26$. For the same class of spaces, Paolo Aluffi, Leonardo C. Mihalcea, J\"org Sch\"urmann, and Changjian Su subsequently formulated the companion unimodality conjecture for the Chern--Schwartz--MacPherson polynomial $C_w(x) = \sum_{v \in W^P} c_{w, v} x^{\ell(v)}$ (there recorded for the topologically open cell and for the Schubert variety closure in cominuscule flag manifolds) \cite[Conjecture~8.1(a)]{ref6}. For every Schubert variety $X_w$ in a simply laced minuscule space $G/P$ (types $A_n$, $D_n$, $E_6$, and $E_7$), the intersection-homology characteristic cycle is irreducible, and since cominuscule Schubert varieties are rationally smooth only in special cases whereas their Kazhdan--Lusztig and small-resolution theory \cite{ref8,ref24,ref26} forces $\mathrm{Eu}_{X_w} = \mathbf{1}_{X_w}$ in types $A_n$, $D_n$, $E_6$, and $E_7$, Leonardo C. Mihalcea and Rahul Singh proved that $c_{\mathrm{SM}}(X_w) = c_{\mathrm{Ma}}(X_w)$ identically for every Schubert variety in a simply laced minuscule space \cite{ref23} (see also \cite{ref2}). Consequently, on the exceptional minuscule spaces $E_6/P_1$ and $E_7/P_7$, the polynomials $M_w(x)$ and $C_w(x)$ agree for every $w \in W^P$.
+
+\subsection{Main results}
+
+In this paper we resolve Conjecture~1.1 in the negative by proving that the unique twenty-four-dimensional Schubert variety in the twenty-seven-dimensional minuscule Freudenthal variety $E_7/P_7$ has a strictly positive yet non-unimodal Mather polynomial, while also computing the complete Mather polynomial of the ambient variety $E_7/P_7$ and establishing the exact unimodality and log-concavity behavior of projective spaces and smooth odd and even quadrics across all ranks.
+
+Throughout, we label the seven simple roots $\alpha_1, \dots, \alpha_7$ of type $E_7$ in the Bourbaki convention \cite[Plate~VI]{ref10}, so that the Dynkin diagram has main chain $\alpha_1 - \alpha_3 - \alpha_4 - \alpha_5 - \alpha_6 - \alpha_7$, branch node $\alpha_2$ attached to $\alpha_4$, and unique cominuscule (and minuscule) node $\alpha_7$. The corresponding Cartan matrix is
+\begin{equation}
+C(E_7) = \begin{pmatrix}
+2 & 0 & -1 & 0 & 0 & 0 & 0 \\
+0 & 2 & 0 & -1 & 0 & 0 & 0 \\
+-1 & 0 & 2 & -1 & 0 & 0 & 0 \\
+0 & -1 & -1 & 2 & -1 & 0 & 0 \\
+0 & 0 & 0 & -1 & 2 & -1 & 0 \\
+0 & 0 & 0 & 0 & -1 & 2 & -1 \\
+0 & 0 & 0 & 0 & 0 & -1 & 2
+\end{pmatrix}.
+\end{equation}
+
+In the Lean development, the predicates \leandecl{IsCominuscule} and \leandecl{IsMinCosetRep}, the invariants \leandecl{inversionSet} and \leandecl{weylLength}, and the operators and polynomials \leandecl{chevalleyCap}, \leandecl{chernListCap}, \leandecl{parabolicPush}, \leandecl{matherClass}, and \leandecl{matherPolynomial} are defined directly for an arbitrary finite reduced crystallographic irreducible root pairing over $\mathbb{Q}$, encoding (2) and (3) purely in terms of the root system and its Weyl group without any unproved geometric hypotheses.
+
+\begin{theorem}[Counterexample on the Freudenthal variety $E_7/P_7$]
+Let $\Phi$ be the irreducible reduced crystallographic root system of type $E_7$ with base $\Delta = \{\alpha_1, \dots, \alpha_7\}$, Cartan matrix (4), $|\Phi| = 126$, unique cominuscule simple root $\alpha_7$, and $|W(E_7)^{P_7}| = 56$.
+
+\textup{(1)} There exists a unique element $w_{52} \in W(E_7)^{P_7}$ of Coxeter length $\ell(w_{52}) = 24$, namely $w_{52} = s_5 s_6 s_7 w_0^{P_7}$. Its Mather polynomial $M_{w_{52}}(x) = \sum_{j=0}^{24} a_j x^j$ has degree $24$, with exact coefficients listed in Table~3; all twenty-five coefficients $a_0, \dots, a_{24}$ are strictly positive integers, with $M_{w_{52}}(0) = 140$, $M_{w_{52}}(1) = 105721800$, and $M_{w_{52}}(-1) = -4269740$. Moreover,
+\begin{equation}
+a_9 = 16264930 > a_{10} = 15872865 < a_{11} = 16960704,
+\end{equation}
+so $M_{w_{52}}(x)$ is not unimodal on $\{0, \dots, 24\}$. For every $1 \le j \le 23$, the strict inequality $a_j^2 < a_{j-1} a_{j+1}$ holds if and only if $j \in \{6, 10, 19\}$; in particular, $M_{w_{52}}(x)$ is not log-concave on $\{0, \dots, 24\}$.
+
+\textup{(2)} There exists a unique element $w_0^{P_7} \in W(E_7)^{P_7}$ of Coxeter length $\ell(w_0^{P_7}) = 27$. Its Mather polynomial $M_{w_0^{P_7}}(x) = \sum_{j=0}^{27} b_j x^j$ has degree $27$, with exact coefficients listed in Table~4; all twenty-eight coefficients $b_0, \dots, b_{27}$ are strictly positive integers, with $M_{w_0^{P_7}}(0) = 56$, $M_{w_0^{P_7}}(1) = 395484416$, and $M_{w_0^{P_7}}(-1) = -13587208$. The polynomial $M_{w_0^{P_7}}(x)$ is strictly unimodal on $\{0, \dots, 27\}$, strictly increasing on $0 \le j \le 11$ to its unique maximum $b_{11} = 63010890$ and strictly decreasing on $11 \le j \le 27$, and for every $1 \le j \le 26$ the strict inequality $b_j^2 < b_{j-1} b_{j+1}$ holds if and only if $j \in \{6, 10, 17, 19, 23\}$; in particular, $M_{w_0^{P_7}}(x)$ is not log-concave on $\{0, \dots, 27\}$.
+\end{theorem}
+
+\begin{corollary}[Disproof of the Mather and CSM unimodality conjectures]
+Conjecture~1.1 (Conjecture~8.9(a) of Leonardo C. Mihalcea and Rahul Singh \cite{ref22}, preprint Conjecture~9.9(a)) is false: not every Schubert variety in a cominuscule space has a unimodal Mather polynomial. Combining Theorem~1.2(1) with the identity $c_{\mathrm{SM}}(X_w) = c_{\mathrm{Ma}}(X_w)$ for simply laced minuscule Schubert varieties \cite{ref23} also disproves Conjecture~8.1(a) of Paolo Aluffi, Leonardo C. Mihalcea, J\"org Sch\"urmann, and Changjian Su \cite{ref6} for the Schubert variety $X_{w_{52}} \subset E_7/P_7$, whose Chern--Schwartz--MacPherson polynomial $C_{w_{52}}(x) = M_{w_{52}}(x)$ fails unimodality at $j = 10$ via (5).
+\end{corollary}
+
+Several features of Theorem~1.2 explain why this counterexample escaped earlier experimental detection. First, $E_7/P_7$ has complex dimension $27$ and Weyl group order $|W(E_7)| = 2903040$, placing naive evaluation of the $24$-fold product in (2) across $A_*(E_7/B)$ out of reach of small-rank tabulations. Second, $M_{w_{52}}(x)$ maintains strict positivity across all twenty-five degrees and deviates from unimodality by a single shallow interior dip between two peaks $a_9 = 16264930$ and $a_{11} = 16960704$, with $a_{10} / a_9 = 15872865 / 16264930 \approx 0.975895$ (a drop of $392065$) and $a_{10} / a_{11} = 15872865 / 16960704 \approx 0.935861$ (a rebound of $1087839$), while the smooth ambient polynomial $M_{w_0^{P_7}}(x)$ already exhibits the same log-concavity failure at $j = 10$ ($b_{10}^2 / (b_9 b_{11}) \approx 0.910495$) without losing monotonicity ($b_9 = 43233108 < b_{10} = 49802916 < b_{11} = 63010890$). Third, $X_{w_{52}}$ is genuinely singular: its singular locus is an irreducible nineteen-dimensional Schubert variety of projective degree $1710$, and the non-unimodality arises from combining the non-log-concavity of $c(T(E_7/P_7))$ with the codimension-$3$ Segre class $s(X_{w_{52}}, E_7/P_7)$, which matches the hyperplane complete-intersection series $(-1)^{d-3} \binom{d-1}{2} h^d$ for $3 \le d \le 7$, picks up higher-generator corrections starting at $d = 8$, and vanishes identically for $d \ge 18$.
+
+Our second group of results establishes uniform all-rank formulae and log-concavity dichotomies across the classical rank-one-Picard cominuscule families of types $A_n$, $B_n$, and $D_n$, putting the isolated $B_3/P_1$ example of \cite[Section~8]{ref22} into an exact infinite classification covering both non-simply-laced cominuscule odd quadrics and simply laced minuscule even quadrics. For integers $N, k \ge 0$, define the \emph{quadric tangent Chern coefficient} $q(N, k) \in \mathbb{Z}$ recursively by
+\begin{equation}
+q(N, 0) = 1, \qquad q(N, k + 1) = \binom{N}{k + 1} - 2\, q(N, k),
+\end{equation}
+
+so that $q(N, k) = [t^k]\, (1 + t)^N (1 + 2 t)^{-1}$ is the coefficient of $h^k$ in the total Chern class $c(T Q^{N-2}) = (1 + h)^N (1 + 2 h)^{-1}$ of a smooth quadric hypersurface $Q^{N-2} \subset \mathbb{P}^{N-1}$ of degree $2$.
+
+\begin{theorem}[Projective spaces $\mathbb{P}^n = A_n/P_1$]
+For every integer $n \ge 1$, the irreducible reduced crystallographic root system of type $A_n$ has rank $n$, $n(n + 1)$ roots, a cominuscule simple root $\alpha_1$ with $|W^{P_1}| = n + 1$, and a unique element $w \in W^{P_1}$ of each length $0 \le d \le n$. Every $w \in W^{P_1}$ has Mather polynomial
+\begin{equation}
+M_w(x) = \sum_{j=0}^{\ell(w)} \binom{\ell(w) + 1}{j + 1} x^j,
+\end{equation}
+which is strictly positive, log-concave, and unimodal on $\{0, \dots, \ell(w)\}$.
+\end{theorem}
+
+\begin{theorem}[Smooth odd quadrics $Q^{2n-1} = B_n/P_1$ and smooth even quadrics $Q^{2n-2} = D_n/P_1$]
+The sequence $q(N, k)$ defined by (6) satisfies $q(N, k) = \sum_{i=0}^k (-2)^i \binom{N}{k - i}$, the Pascal recurrence $q(N + 1, k + 1) = q(N, k + 1) + q(N, k)$, the boundary values $q(N, N - 2) = \lfloor N/2 \rfloor$ and $q(N, N - 1) = N \bmod 2$ for $N \ge 3$, strict positivity on $0 \le k \le N - 2$ and internal log-concavity $q(N, k)^2 \ge q(N, k - 1)\, q(N, k + 1)$ on $1 \le k \le N - 3$ for $N \ge 3$, strict increase $q(N, k) < q(N, k + 1)$ for $N \ge 4$ and $2 k + 3 \le N$, weak decrease $q(N, k + 1) \le q(N, k)$ for $N \ge 3$, $N \le 2 k + 2$, and $k + 3 \le N$, and the strict factor-$2$ log-concavity failures
+\begin{equation}
+q(2n + 1, n - 1)^2 < 2\, q(2n + 1, n)\, q(2n + 1, n - 2) \quad (n \ge 3),
+\end{equation}
+\begin{equation}
+q(2n, n - 2)^2 < 2\, q(2n, n - 1)\, q(2n, n - 3) \quad (n \ge 4).
+\end{equation}
+Consequently, define $\varepsilon_n(j) = 2$ for $j < n$ and $\varepsilon_n(j) = 1$ for $j \ge n$.
+
+\textup{(1)} (Type $B_n$, odd quadrics.) For every $n \ge 2$, the irreducible reduced crystallographic root system of type $B_n$ has rank $n$, $2 n^2$ roots, an off-diagonal Cartan pairing equal to $-2$, and a cominuscule simple root $\alpha_1$ with $|W^{P_1}| = 2 n$. The top element $w_{\mathrm{top}} \in W^{P_1}$ has length $2 n - 1$ and Mather polynomial coefficients
+\begin{equation}
+[x^j] M_{w_{\mathrm{top}}}(x) = \varepsilon_n(j)\, q(2n + 1, 2n - 1 - j) \qquad (0 \le j \le 2n - 1).
+\end{equation}
+The polynomial $M_{w_{\mathrm{top}}}(x)$ is strictly positive and unimodal on $\{0, \dots, 2n - 1\}$ for every $n \ge 2$, is log-concave on $\{0, \dots, 2n - 1\}$ if and only if $n = 2$, and for every $n \ge 3$ and $1 \le j \le 2n - 2$ satisfies $([x^j] M_{w_{\mathrm{top}}})^2 < ([x^{j-1}] M_{w_{\mathrm{top}}})([x^{j+1}] M_{w_{\mathrm{top}}})$ if and only if $j = n$. In particular, for $n = 3$ ($\mathrm{OG}(1, 7) = B_3/P_1$), $M_{w_{\mathrm{top}}}(x) = 6 + 18 x + 26 x^2 + 11 x^3 + 5 x^4 + x^5$. Furthermore, every sub-middle element $w \in W^{P_1}$ with $\ell(w) < n$ has binomial Mather polynomial (7), strictly positive, log-concave, and unimodal on $\{0, \dots, \ell(w)\}$.
+
+\textup{(2)} (Type $D_n$, even quadrics.) For every $n \ge 3$, the irreducible reduced crystallographic root system of type $D_n$ has rank $n$, $2 n(n - 1)$ roots, a cominuscule simple root $\alpha_1$ with $|W^{P_1}| = 2 n$, and two distinct middle-length elements $w_+ \ne w_-$ in $W^{P_1}$ with $\ell(w_+) = \ell(w_-) = n - 1$. The top element $w_{\mathrm{top}} \in W^{P_1}$ has length $2 n - 2$ and Mather polynomial coefficients
+\begin{equation}
+[x^j] M_{w_{\mathrm{top}}}(x) = \varepsilon_n(j)\, q(2n, 2n - 2 - j) \qquad (0 \le j \le 2n - 2).
+\end{equation}
+The polynomial $M_{w_{\mathrm{top}}}(x)$ is strictly positive and unimodal on $\{0, \dots, 2n - 2\}$ for every $n \ge 3$, is log-concave on $\{0, \dots, 2n - 2\}$ if and only if $n = 3$, and for every $n \ge 4$ and $1 \le j \le 2n - 3$ satisfies $([x^j] M_{w_{\mathrm{top}}})^2 < ([x^{j-1}] M_{w_{\mathrm{top}}})([x^{j+1}] M_{w_{\mathrm{top}}})$ if and only if $j = n$. Furthermore, every element $w \in W^{P_1}$ with $\ell(w) < n$ (including both $w_+$ and $w_-$) has binomial Mather polynomial (7), strictly positive, log-concave, and unimodal on $\{0, \dots, \ell(w)\}$.
+\end{theorem}
+
+Note that in Theorem~1.5(2), the simply laced minuscule even quadrics $Q^{2n-2} = D_n/P_1$ ($n \ge 4$) share the exact same factor-of-$2$ step $\varepsilon_n(j)$ at $j = n$ as the odd quadrics: for $j < n - 1$ the hyperplane power $h^{2n-2-j}$ caps $[Q^{2n-2}]$ to $2 [X_{v_j}]$ on the unique length-$j$ Schubert class, whereas at the middle degree $j = n - 1$ one has $h^{n-1} \cap [Q^{2n-2}] = [X_{w_+}] + [X_{w_-}]$, summing the two equal coefficients $q(2n, n - 1) + q(2n, n - 1) = 2\, q(2n, n - 1)$, while for $j \ge n$ one has $h^{2n-2-j} \cap [Q^{2n-2}] = [X_{v_j}]$ with multiplicity $1$. For $n = 3$, the isomorphism $D_3 \cong A_3$ identifies $D_3/P_1 = Q^4$ with the Grassmannian $\mathrm{Gr}(2, 4)$, whose top Mather polynomial $6 + 12 x + 14 x^2 + 4 x^3 + x^4$ remains log-concave ($4^2 = 16 \ge 14$), while for $n = 4$ the six-dimensional quadric $Q^6 = D_4/P_1$ already fails log-concavity at $j = 4$ ($16^2 = 256 < 288 = 48 \cdot 6$).
+
+\subsection{Proof architecture and organization}
+
+To make the entire proof self-contained and free of external computer-algebra trusts over $|W(E_7)| = 2903040$, we design a conceptual algebraic reduction from $A_*(E_7/B)$ to the $56$-dimensional space $A_*(E_7/P_7) \otimes_{\mathbb{Z}} \mathbb{Q}$ and a $50$-dimensional Bruhat subspace of $A_*(E_7/(P_1 \cap P_7)) \otimes_{\mathbb{Z}} \mathbb{Q}$.
+
+In Section~2 we establish the general operator calculus on the rational Schubert module $\mathbb{Q}[W]$ of any finite reduced crystallographic root pairing: commutativity of the Chevalley weight-cap operators $D_{\chi}$ (extending \leandecl{chevalleyCap}), permutation invariance of \leandecl{matherClass}, the Bernstein--Gel'fand--Gel'fand right-ascent operator $A_s$ and its twisted Leibniz rule with $D_{\chi}^k$, Borel vanishing of all positive even power sums $\sum_a D_{f(a)}^{2r}$ over signed Weyl orbits \cite{ref9}, the parabolic projection formula, the cominuscule Whitney--Segre factorization rewriting (2) as the product of the $W_P$-invariant ambient tangent Chern operator $\prod_{\alpha \in R^+(P)} (1 + D_{\alpha})$ and the inverse Segre product $\prod_{\beta \in R^+(P) \setminus I(w)} (1 + D_{\beta})^{-1}$, and the right-ascent absorption identity that collapses $(1 + D_{\beta})^{-1}$ along simple reflections following Demazure \cite{ref12} and Bernstein, Gel'fand, and Gel'fand \cite{ref7}.
+
+In Section~3 we determine the commutative subalgebra $\mathcal{A} \subseteq \mathrm{End}_{\mathbb{Q}}(\mathbb{Q}[W(E_7)^{P_7}])$ generated by the weight-cap operators on $E_7/P_7$. Writing $\tau_1, \dots, \tau_{27}$ for the operators attached to the twenty-seven cominuscule roots $R^+(P_7)$, $p_k = \sum_{m=1}^{27} \tau_m^k$ for their power sums, $h = D_{\varpi_7}$, $u_5 = \frac{1}{24} p_5$, and $v_9 = \frac{1}{504} p_9$, we center the weights via $\lambda_m = 3 \tau_m - 2 h$ and decompose $\{\lambda_m\}$ into three nine-element blocks adapted to the cyclic maximal-rank subgroup $A_2^3 \subset E_6$. Following Frame's invariant theory of $W(E_6)$ \cite{ref13}, we express the elementary symmetric polynomial $e_{27}(\lambda_1, \dots, \lambda_{27})$ as a weighted homogeneous polynomial in the centered power sums $q_d = \sum_{m=1}^{27} \lambda_m^d$ for $d \in \{2, 5, 6, 8, 9, 12\}$. Combining this identity with Borel even-power vanishing on three explicit signed $W(E_7)$-orbits of sizes $28, 63, 288$, we prove the exact quadratic relations for $u_5^2$, $u_5 v_9$, and $v_9^2$, deduce the degree-$19$ and degree-$23$ syzygies purely from associativity of $(u_5^2) v_9 = u_5 (u_5 v_9)$ and $(u_5 v_9) v_9 = u_5 (v_9^2)$, determine all power sums $p_k$ and all twenty-eight tangent Chern classes $c_k = e_k(\tau_1, \dots, \tau_{27})$ (Table~1) via Newton's identities (handling the two odd degrees $23$ and $25$, where the orbit coefficients of $q_{23}$ and $q_{25}$ vanish in the $28$- and $63$-element orbits, through a coupled relation from the $288$-element orbit), and compute the exact Schubert-basis actions of $h$, $u_5$, and $v_9$, recovering in particular the projective degree $\deg(E_7/P_7) = \int_{E_7/P_7} h^{27} = 13110$ \cite{ref17} together with $\int_{E_7/P_7} h^{22} u_5 = -1710$ and $\int_{E_7/P_7} h^{18} v_9 = -78$.
+
+In Section~4 we construct the $E_7$ root system and the $56$-element coset set $W(E_7)^{P_7}$, identify $R^+(P_7) \setminus I(w_{52}) = \{\theta, s_1(\theta), s_3 s_1(\theta)\}$ with the three highest roots of $E_7$, apply two right-ascent steps along $s_3$ and $s_1$ to lift $w_{52}$ to $\widetilde{w} = w_{52} s_3 s_1 \in W(E_7)^{P_1 \cap P_7}$ ($\ell(\widetilde{w}) = 26$), evaluate the resulting single-weight Segre series $\sum_{m=0}^{26} (-1)^m D_{\varpi_1}^m [X_{\widetilde{w}}^{P_1 \cap P_7}]$ on its $50$-element Bruhat interval and project to $W(E_7)^{P_7}$ (Table~2), multiply by $c(T(E_7/P_7))$ in the normal-form algebra, and extract all coefficients of $M_{w_{52}}(x)$ and $M_{w_0^{P_7}}(x)$ (Tables~3 and 4), completing the proofs of Theorem~1.2 and Corollary~1.3.
+
+In Section~5 we establish the combinatorics of $q(N, k)$ and construct explicit crystallographic root pairings of types $A_n$ ($n \ge 1$), $B_n$ ($n \ge 2$), and $D_n$ ($n \ge 3$), proving Theorems~1.4 and 1.5 and recording concrete low-rank tables and remaining open directions. Section~6 summarizes the formal verification and provides an exact declaration-by-declaration index.
+
+\section{Root Systems, Chevalley Operators, and Cominuscule Mather Classes}
+
+\subsection{Root pairings, inversion sets, and Chevalley operators}
+
+Let $P = (\Phi, M, N, \alpha, \alpha^{\vee})$ be a finite reduced crystallographic root pairing over $\mathbb{Q}$, consisting of finite-dimensional $\mathbb{Q}$-vector spaces $M$ and $N$ in duality via $\langle -, - \rangle : M \times N \to \mathbb{Q}$, a nonempty finite index set $\iota$ injecting into $M$ via $i \mapsto \alpha_i$ (roots) and into $N$ via $i \mapsto \alpha_i^{\vee}$ (coroots) with integer pairings $\langle \alpha_i, \alpha_j^{\vee} \rangle \in \mathbb{Z}$, $\langle \alpha_i, \alpha_i^{\vee} \rangle = 2$, reflection invariance $s_i(\alpha_j) = \alpha_j - \langle \alpha_j, \alpha_i^{\vee} \rangle \alpha_i \in \Phi$, and reducedness $\mathbb{Q} \alpha_i \cap \Phi = \{\pm \alpha_i\}$ \cite[Chapter~VI]{ref10}. We write $\nu(i) \in \iota$ for the unique index satisfying $\alpha_{\nu(i)} = -\alpha_i$, and $W = W(P)$ for the finite Weyl group generated by the reflections $\{s_i : i \in \iota\}$, acting faithfully on $\iota$ by root permutations and on the dual space $N^* = \mathrm{Hom}_{\mathbb{Q}}(N, \mathbb{Q})$ via the contragredient reflections
+\begin{equation}
+(s_i \cdot \chi)(y) = \chi(y) - \chi(\alpha_i^{\vee})\, \langle \alpha_i, y \rangle \qquad (\chi \in N^*, \; y \in N).
+\end{equation}
+
+Fix a base $b$ of $P$ with simple-root index set $\Delta \subseteq \iota$, splitting $\iota = \Phi^+ \sqcup \Phi^-$ into positive roots (nonnegative integer combinations of $\{\alpha_s : s \in \Delta\}$) and negative roots $\Phi^- = \nu(\Phi^+)$. Every positive root $i \in \Phi^+$ has integral coordinate expansion $\alpha_i = \sum_{s \in \Delta} c_s(i)\, \alpha_s$ with $c_s(i) \in \mathbb{Z}_{\ge 0}$, and height $\mathrm{ht}(i) = \sum_{s \in \Delta} c_s(i) \ge 1$. A simple root $p \in \Delta$ is \emph{cominuscule} if $c_p(i) \in \{0, 1\}$ for every $i \in \Phi^+$; we then denote the set of \emph{cominuscule positive roots} by
+\begin{equation}
+R^+(P_p) = \{i \in \Phi^+ : c_p(i) = 1\}.
+\end{equation}
+
+For $w \in W$, its (right) positive inversion set and Coxeter length are
+\begin{equation}
+I(w) = \{i \in \Phi^+ : w(i) \notin \Phi^+\}, \qquad \ell(w) = |I(w)|.
+\end{equation}
+
+Standard reflection calculus \cite[Sections~1.6--1.7]{ref16} gives $\ell(w s_s) = \ell(w) + 1$ when $w(s) \in \Phi^+$ and $\ell(w s_s) = \ell(w) - 1$ when $w(s) \notin \Phi^+$, for every $s \in \Delta$; induction on $\ell(w)$ produces a reduced decomposition $w = s_{r_1} \dots s_{r_{\ell(w)}}$ together with the strong exchange property: for any word $u = s_{r_1} \dots s_{r_k}$ and any $\beta \in \Phi^+$, $u s_{\beta}$ is obtained by deleting a single letter whenever $\ell(u s_{\beta}) < \ell(u)$. For any subset $J \subseteq \Delta$, let
+\begin{equation}
+W^J = \{w \in W : w(s) \in \Phi^+ \text{ for all } s \in J\}
+\end{equation}
+
+be the set of minimal-length left-coset representatives of the parabolic subgroup $W_J = \langle s_s : s \in J \rangle$. When $J = \Delta \setminus \{p\}$ omits a single simple root $p$, we write $W^{P_p} = W^{\Delta \setminus \{p\}}$. If $w \in W^{P_p}$ and $i \in \Phi^+$ satisfies $c_p(i) = 0$, then $\alpha_{w(i)} = \sum_{s \ne p} c_s(i)\, \alpha_{w(s)}$ is a nonnegative integer combination of positive roots and hence lies in $\Phi^+$; thus $I(w) \subseteq R^+(P_p)$ for every $w \in W^{P_p}$, and in particular $\ell(w) \le |R^+(P_p)|$.
+
+For each $u \in W$, write $\mathrm{Cov}(u) = \{\beta \in \Phi^+ : \ell(u s_{\beta}) + 1 = \ell(u)\}$ for the set of lower Bruhat cover roots of $u$. Extending the integral Chevalley operator \leandecl{chevalleyCap} from roots to arbitrary rational weights $\chi \in N^*$, we define the linear endomorphism $D_{\chi} \in \mathrm{End}_{\mathbb{Q}}(\mathbb{Q}[W])$ on basis elements $e_u$ ($u \in W$, representing $[X_u^B]$) by
+\begin{equation}
+D_{\chi}(e_u) = \sum_{\beta \in \mathrm{Cov}(u)} \chi(\alpha_{\beta}^{\vee})\, e_{u s_{\beta}}.
+\end{equation}
+
+For $a \in \iota$, viewing $\alpha_a \in M$ as the functional $\chi_a(y) = \langle \alpha_a, y \rangle$ yields $D_{\chi_a} = \mathrm{chevalleyCap}(b, a) \otimes_{\mathbb{Z}} \mathrm{id}_{\mathbb{Q}}$, since $\chi_a(\alpha_{\beta}^{\vee}) = \langle \alpha_a, \alpha_{\beta}^{\vee} \rangle \in \mathbb{Z}$. Moreover, $\chi \mapsto D_{\chi}$ is $\mathbb{Q}$-linear, and $D_{\chi}$ lowers Coxeter length strictly by $1$, so $D_{\chi}^k(e_u) = 0$ whenever $k > \ell(u)$.
+
+\begin{proposition}[Commutativity of Chevalley operators and permutation invariance]
+For every finite reduced crystallographic root pairing $P$ over $\mathbb{Q}$ with base $b$, all linear functionals $\chi_1, \chi_2 \in N^*$ satisfy $D_{\chi_1} D_{\chi_2} = D_{\chi_2} D_{\chi_1}$. In particular, for all roots $a_1, a_2 \in \iota$, $\mathrm{chevalleyCap}(b, a_1)$ and $\mathrm{chevalleyCap}(b, a_2)$ commute on $\mathbb{Z}[W]$, and for every permutation $L_1 \sim L_2$ of root lists, every $p \in \Delta$, and every $w \in W$,
+\begin{equation}
+\mathrm{parabolicPush}(b, p)\bigl(\mathrm{chernListCap}(b, L_1, e_w)\bigr) = \mathrm{parabolicPush}(b, p)\bigl(\mathrm{chernListCap}(b, L_2, e_w)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Note first that for every $u, v \in W$ with $\ell(v) + 2 = \ell(u)$, the coefficient of $e_v$ in $(D_{\chi_1} D_{\chi_2} - D_{\chi_2} D_{\chi_1})(e_u)$ takes the alternating bilinear form
+\begin{equation}
+\Delta_{u, v}(\chi_1, \chi_2) = \sum_{(\beta, \gamma)} \bigl(\chi_1(\alpha_{\gamma}^{\vee})\, \chi_2(\alpha_{\beta}^{\vee}) - \chi_2(\alpha_{\gamma}^{\vee})\, \chi_1(\alpha_{\beta}^{\vee})\bigr),
+\end{equation}
+
+summed over all pairs $(\beta, \gamma) \in \Phi^+ \times \Phi^+$ with $\ell(u s_{\beta}) = \ell(u) - 1$, $\ell(v) = \ell(u) - 2$, and $u s_{\beta} s_{\gamma} = v$. Rather than splitting into rank-$2$ subsystem cases on (18), we prove $(D_{\chi_1} D_{\chi_2} - D_{\chi_2} D_{\chi_1})(e_u) = 0$ uniformly by induction on $\ell(u)$ via the right-ascent commutation relation. For $\ell(u) = 0$, $D_{\chi}(e_1) = 0$. If $\ell(u) \ge 1$, choose a simple root $s \in \Delta$ with $u(s) \notin \Phi^+$ and write $u = u' s_s$ with $\ell(u') = \ell(u) - 1$ and $u'(s) \in \Phi^+$. For any $y \in W$ with $y(s) \in \Phi^+$ and any $\beta \in \Phi^+$, comparing $\mathrm{Cov}(y s_s)$ with $\mathrm{Cov}(y)$ splits $\mathrm{Cov}(y s_s)$ into $\{s\}$ (yielding $y s_s s_s = y$) and $\{s_s(\delta) : \delta \in \mathrm{Cov}(y), \, (y s_{\delta})(s) \in \Phi^+\}$: indeed, if $\beta \in \mathrm{Cov}(y s_s) \setminus \{s\}$, then $\delta = s_s(\beta) \in \Phi^+$ satisfies $y s_s s_{\beta} = y s_{\delta} s_s$ of length $\ell(y)$, forcing $\ell(y s_{\delta}) = \ell(y) - 1$ and $(y s_{\delta})(s) \in \Phi^+$, while any $\delta \in \mathrm{Cov}(y)$ with $(y s_{\delta})(s) \notin \Phi^+$ satisfies $\ell(y s_{\delta} s_s) = \ell(y) - 2$, so by the exchange property $y s_{\delta} s_s$ has length strictly below $\ell(y) - 1$ and produces no length-$\ell(y)$ cover of $y s_s$. Defining the right-ascent operator $A_s \in \mathrm{End}_{\mathbb{Q}}(\mathbb{Q}[W])$ by
+\begin{equation}
+A_s(e_y) = \begin{cases} e_{y s_s} & \text{if } y(s) \in \Phi^+, \\ 0 & \text{if } y(s) \notin \Phi^+, \end{cases}
+\end{equation}
+
+and substituting $\chi(\alpha_{s_s(\delta)}^{\vee}) = (s_s \cdot \chi)(\alpha_{\delta}^{\vee})$ from (12) yields the unconditional operator identity
+\begin{equation}
+D_{\chi}(A_s(z)) = A_s\bigl(D_{s_s \cdot \chi}(z)\bigr) + \chi(\alpha_s^{\vee})\, z \qquad (z \in \mathbb{Q}[W]).
+\end{equation}
+
+Indeed, it suffices to verify (20) on each basis vector $e_y$. When $y(s) \in \Phi^+$, the cover decomposition of $\mathrm{Cov}(y s_s)$ above gives $D_{\chi}(e_{y s_s}) = \chi(\alpha_s^{\vee}) e_y + \sum_{\delta} (s_s \cdot \chi)(\alpha_{\delta}^{\vee}) e_{y s_{\delta} s_s} = \chi(\alpha_s^{\vee}) e_y + A_s(D_{s_s \cdot \chi}(e_y))$, since every $\delta \in \mathrm{Cov}(y)$ with $(y s_{\delta})(s) \notin \Phi^+$ is annihilated by $A_s$. When $y(s) \notin \Phi^+$, write $y = y' s_s$ with $y'(s) \in \Phi^+$; then $A_s(e_y) = 0$, while in $D_{s_s \cdot \chi}(e_{y' s_s})$ the cover $\beta = s$ contributes $(s_s \cdot \chi)(\alpha_s^{\vee}) A_s(e_{y'}) = -\chi(\alpha_s^{\vee}) e_{y' s_s} = -\chi(\alpha_s^{\vee}) e_y$ and every other cover $\beta \in \mathrm{Cov}(y' s_s) \setminus \{s\}$ has $y' s_s s_{\beta} = y' s_{s_s(\beta)} s_s$ sending $s$ into $\Phi^-$ and is therefore annihilated by $A_s$, so the right-hand side of (20) vanishes as well.
+
+Applying (20) twice to $e_{u'}$ (with $e_u = A_s(e_{u'})$) gives
+\begin{equation}
+\begin{aligned}
+D_{\chi_1} D_{\chi_2}(A_s(e_{u'})) &= D_{\chi_1}\bigl(A_s(D_{s_s \cdot \chi_2}(e_{u'})) + \chi_2(\alpha_s^{\vee})\, e_{u'}\bigr) \\
+&= A_s\bigl(D_{s_s \cdot \chi_1} D_{s_s \cdot \chi_2}(e_{u'})\bigr) + \chi_1(\alpha_s^{\vee})\, D_{s_s \cdot \chi_2}(e_{u'}) + \chi_2(\alpha_s^{\vee})\, D_{\chi_1}(e_{u'}).
+\end{aligned}
+\end{equation}
+
+By the induction hypothesis at length $\ell(u') = \ell(u) - 1$, $D_{s_s \cdot \chi_1} D_{s_s \cdot \chi_2}(e_{u'}) = D_{s_s \cdot \chi_2} D_{s_s \cdot \chi_1}(e_{u'})$. Moreover, substituting $s_s \cdot \chi_2 = \chi_2 - \chi_2(\alpha_s^{\vee}) \chi_s$ and $s_s \cdot \chi_1 = \chi_1 - \chi_1(\alpha_s^{\vee}) \chi_s$ from (12) gives
+\[
+\chi_1(\alpha_s^{\vee})\, D_{s_s \cdot \chi_2}(e_{u'}) + \chi_2(\alpha_s^{\vee})\, D_{\chi_1}(e_{u'}) = \chi_1(\alpha_s^{\vee})\, D_{\chi_2}(e_{u'}) + \chi_2(\alpha_s^{\vee})\, D_{\chi_1}(e_{u'}) - \chi_1(\alpha_s^{\vee})\, \chi_2(\alpha_s^{\vee})\, D_{\chi_s}(e_{u'}),
+\]
+
+which is manifestly symmetric in $(\chi_1, \chi_2)$. Thus $D_{\chi_1} D_{\chi_2}(e_u) = D_{\chi_2} D_{\chi_1}(e_u)$ for all $u \in W$. Since the inclusion $\mathbb{Z}[W] \hookrightarrow \mathbb{Q}[W]$ is injective, $\mathrm{chevalleyCap}(b, a_1)$ and $\mathrm{chevalleyCap}(b, a_2)$ commute, so the factors $\mathrm{id} + \mathrm{chevalleyCap}(b, a)$ commute pairwise and their fold product \leandecl{chernListCap} (hence also its \leandecl{parabolicPush}) is invariant under arbitrary list permutations.
+\end{proof}
+
+\subsection{Borel signed-orbit vanishing, parabolic pushforward, and Segre reduction}
+
+The unconditional right-ascent identity established in the proof of Proposition~2.1,
+\begin{equation}
+D_{\chi} \circ A_s = A_s \circ D_{s_s \cdot \chi} + \chi(\alpha_s^{\vee})\, \mathrm{id}_{\mathbb{Q}[W]} \qquad (s \in \Delta, \; \chi \in N^*),
+\end{equation}
+
+is the engine of both Borel cohomology relations and BGG Segre reductions. Iterating (22) by induction on $k \ge 0$ yields the twisted Leibniz identity
+\begin{equation}
+D_{\chi}^k(A_s(y)) = A_s\bigl(D_{s_s \cdot \chi}^k(y)\bigr) + \chi(\alpha_s^{\vee}) \sum_{j=0}^{k-1} D_{\chi}^j\bigl(D_{s_s \cdot \chi}^{k-1-j}(y)\bigr) \qquad (k \ge 0, \; y \in \mathbb{Q}[W]).
+\end{equation}
+
+\begin{proposition}[Borel vanishing on signed Weyl orbits]
+Let $t \ge 0$ and let $f : \{1, \dots, t\} \to N^*$ be a family of weights that is invariant up to sign under every simple reflection: for each $s \in \Delta$, there exist a permutation $\sigma_s \in \mathfrak{S}_t$ and signs $\varepsilon_s : \{1, \dots, t\} \to \{+1, -1\}$ such that $s_s \cdot f(a) = \varepsilon_s(a)\, f(\sigma_s(a))$ for all $1 \le a \le t$. Then for every integer $r \ge 1$, the even power-sum operator $E_{2r} = \sum_{a=1}^t D_{f(a)}^{2r}$ vanishes identically on $\mathbb{Q}[W]$.
+\end{proposition}
+
+\begin{proof}
+First observe that $E_{2r}$ commutes with $A_s$ for every $s \in \Delta$. Indeed, summing (23) over $a = 1, \dots, t$ at $k = 2 r$ and noting that $D_{s_s \cdot f(a)}^m = \varepsilon_s(a)^m D_{f(\sigma_s(a))}^m$ with $\varepsilon_s(a)^{2r} = 1$, the first term on the right equals $A_s(\sum_{a=1}^t D_{f(\sigma_s(a))}^{2r}(y)) = A_s(E_{2r}(y))$ by reindexing along $\sigma_s$. It remains to show that the remainder sum
+\[
+S = \sum_{a=1}^t \sum_{j=0}^{2r-1} f(a)(\alpha_s^{\vee})\, \varepsilon_s(a)^{2r-1-j}\, D_{f(a)}^j D_{f(\sigma_s(a))}^{2r-1-j}(y)
+\]
+
+vanishes. Since $s_s^2 = \mathrm{id}$, applying $s_s$ to $s_s \cdot f(a) = \varepsilon_s(a)\, f(\sigma_s(a))$ yields $\varepsilon_s(a)\, \varepsilon_s(\sigma_s(a))\, f(\sigma_s^2(a)) = f(a)$, hence $D_{f(\sigma_s^2(a))} = \varepsilon_s(a)\, \varepsilon_s(\sigma_s(a))\, D_{f(a)}$ (using $\varepsilon_s = \pm 1$), while $f(\sigma_s(a))(\alpha_s^{\vee}) = \varepsilon_s(a)\, (s_s \cdot f(a))(\alpha_s^{\vee}) = -\varepsilon_s(a)\, f(a)(\alpha_s^{\vee})$. Reindexing $S$ simultaneously by $a \mapsto \sigma_s(a)$ and $j \mapsto 2 r - 1 - j$, and commuting $D_{f(\sigma_s(a))}^{2r-1-j}$ past $D_{f(a)}^j$ via Proposition~2.1, every summand picks up the total sign
+\[
+\begin{aligned}
+-\varepsilon_s(a) \cdot \varepsilon_s(\sigma_s(a))^j \cdot \bigl(\varepsilon_s(a)\, \varepsilon_s(\sigma_s(a))\bigr)^j &= -\varepsilon_s(a)^{j+1}\, \varepsilon_s(\sigma_s(a))^{2j} \\
+ &= -\varepsilon_s(a)^{2r-1-(2r-2-j)} = -\varepsilon_s(a)^{2r-1-j},
+\end{aligned}
+\]
+
+because $j + 1 \equiv 2 r - 1 - j \pmod{2}$ and $\varepsilon_s(a)^2 = \varepsilon_s(\sigma_s(a))^2 = 1$. Thus $S = -S$, so $S = 0$ over $\mathbb{Q}$ and $E_{2r}(A_s(y)) = A_s(E_{2r}(y))$. Now for any $u \in W$, proceed by induction on $\ell(u)$: if $\ell(u) = 0$, $E_{2r}(e_1) = 0$ since $2 r \ge 2 > 0$; if $\ell(u) \ge 1$, write $u = u' s_s$ with $u'(s) \in \Phi^+$, so $E_{2r}(e_u) = E_{2r}(A_s(e_{u'})) = A_s(E_{2r}(e_{u'})) = 0$.
+\end{proof}
+
+Next, for any subset $J \subseteq \Delta$, define the rational parabolic pushforward $\pi_{J, *} : \mathbb{Q}[W] \to \mathbb{Q}[W]$ by $\pi_{J, *}(e_u) = e_u$ if $u \in W^J$ and $\pi_{J, *}(e_u) = 0$ otherwise; for $J = \Delta \setminus \{p\}$, $\pi_{J, *} = \mathrm{parabolicPush}(b, p) \otimes_{\mathbb{Z}} \mathrm{id}_{\mathbb{Q}}$. For every $s \in J$ and $y \in \mathbb{Q}[W]$, one has $\pi_{J, *}(A_s(y)) = 0$, because if $u(s) \in \Phi^+$ then $(u s_s)(s) = \nu(u(s)) \notin \Phi^+$ so $u s_s \notin W^J$. In addition, if $\chi \in N^*$ is $W_J$-invariant (equivalently, $\chi(\alpha_s^{\vee}) = 0$ for all $s \in J$), then $\pi_{J, *} \circ D_{\chi} = \pi_{J, *} \circ D_{\chi} \circ \pi_{J, *}$: indeed, if $u \notin W^J$, choose $s \in J$ with $u(s) \notin \Phi^+$ and write $u = u' s_s$ with $u'(s) \in \Phi^+$; then $s_s \cdot \chi = \chi$ and $\chi(\alpha_s^{\vee}) = 0$, so (22) gives $\pi_{J, *}(D_{\chi}(e_u)) = \pi_{J, *}(A_s(D_{\chi}(e_{u'}))) = 0$. More generally, the subalgebra $\mathcal{W}_b \subseteq \mathrm{End}_{\mathbb{Q}}(\mathbb{Q}[W])$ generated by $\{D_{\chi} : \chi \in N^*\}$ is commutative by Proposition~2.1, and any $F \in \mathcal{W}_b$ invariant under the reflection actions induced by $s \in J$ preserves $\ker(\pi_{J, *})$, giving the projection formula
+\begin{equation}
+\pi_{J, *}(F(z)) = \pi_{J, *}\bigl(F(\pi_{J, *}(z))\bigr) \qquad (z \in \mathbb{Q}[W]).
+\end{equation}
+
+In particular, $\mathcal{W}_b^{W_J}$ descends to a commutative $\mathbb{Q}$-algebra of operators on the subspace $\mathbb{Q}[W^J] = \mathrm{im}(\pi_{J, *})$. Furthermore, for nested subsets $J' \subseteq J \subseteq \Delta$, $W^J \subseteq W^{J'}$ and $\pi_{J, *} \circ \pi_{J', *} = \pi_{J, *}$.
+
+For any integer $d \ge 0$ and weight $\chi \in N^*$, define the truncated inverse Chern (Segre) operator
+\begin{equation}
+\mathcal{S}_d(\chi) = \sum_{m=0}^d (-1)^m D_{\chi}^m \in \mathcal{W}_b.
+\end{equation}
+
+On any element $z \in \mathbb{Q}[W]$ supported in lengths $\le d$, $D_{\chi}^{d+1}(z) = 0$, so $(1 + D_{\chi})\, \mathcal{S}_d(\chi)(z) = z$.
+
+\begin{proposition}[Cominuscule Whitney--Segre factorization and BGG right-ascent absorption]
+Let $P$ be a finite reduced crystallographic root pairing over $\mathbb{Q}$ with base $b$, and let $p \in \Delta$ be cominuscule with $J = \Delta \setminus \{p\}$ and $R^+(P_p)$ as in (13).
+
+\textup{(1)} Every $s \in J$ permutes $R^+(P_p)$, so the total tangent Chern operator $\mathcal{C}_{P_p} = \prod_{i \in R^+(P_p)} (1 + D_{\chi_i}) \in \mathcal{W}_b$ is $W_J$-invariant and descends to $\mathbb{Q}[W^{P_p}]$. For every $w \in W^{P_p}$ of length $d = \ell(w)$,
+\begin{equation}
+\mathrm{matherClass}(b, p, w) \otimes 1 = \pi_{J, *}\left(\mathcal{C}_{P_p}\left(\pi_{J, *}\left(\prod_{\beta \in R^+(P_p) \setminus I(w)} \mathcal{S}_d(\chi_{\beta})(e_w)\right)\right)\right).
+\end{equation}
+In particular, if $w_0^{P_p} \in W^{P_p}$ has $\ell(w_0^{P_p}) = |R^+(P_p)|$, then $R^+(P_p) \setminus I(w_0^{P_p}) = \emptyset$, and hence one has $\mathrm{matherClass}(b, p, w_0^{P_p}) \otimes 1 = \pi_{J, *}(\mathcal{C}_{P_p}(e_{w_0^{P_p}}))$.
+
+\textup{(2)} Let $s \in J$, let $\chi, \chi' \in N^*$ satisfy $\chi' = s_s \cdot \chi$ and $\chi(\alpha_s^{\vee}) = 1$, and let $z \in \mathbb{Q}[W]$ be supported in lengths $\le d$. Then
+\begin{equation}
+\pi_{J, *}\bigl(\mathcal{S}_d(\chi)\, \mathcal{S}_d(\chi')(z)\bigr) = -\pi_{J, *}\bigl(\mathcal{S}_{d+1}(\chi)(A_s(z))\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+(1) For $s \in J$ and $i \in R^+(P_p)$, $i \ne s$ (since $c_p(s) = 0$), so $s_s(i) \in \Phi^+$ and $c_p(s_s(i)) = c_p(i) - \langle \alpha_i, \alpha_s^{\vee} \rangle c_p(s) = 1$, giving $s_s(i) \in R^+(P_p)$. Thus $s_s$ permutes $\{D_{\chi_i} : i \in R^+(P_p)\}$ and fixes $\mathcal{C}_{P_p}$. For $w \in W^{P_p}$, we have $I(w) \subseteq R^+(P_p)$ and hence the disjoint decomposition $R^+(P_p) = I(w) \sqcup (R^+(P_p) \setminus I(w))$. Because every $D_{\chi}$ lowers length and $e_w$ is supported in length $d$, applying $(1 + D_{\chi_{\beta}}) \mathcal{S}_d(\chi_{\beta}) = \mathrm{id}$ for each $\beta \in R^+(P_p) \setminus I(w)$ and commuting operators via Proposition~2.1 gives
+\[
+\prod_{i \in I(w)} (1 + D_{\chi_i})(e_w) = \mathcal{C}_{P_p}\left(\prod_{\beta \in R^+(P_p) \setminus I(w)} \mathcal{S}_d(\chi_{\beta})(e_w)\right).
+\]
+
+Applying $\pi_{J, *}$ and invoking the projection formula (24) yields (26).
+
+(2) Applying $\pi_{J, *}$ to (23) for $\chi$ and using $\pi_{J, *} \circ A_s = 0$, $\chi(\alpha_s^{\vee}) = 1$, and $s_s \cdot \chi = \chi'$ yields, for every $k \ge 1$,
+\[
+\pi_{J, *}\bigl(D_{\chi}^k(A_s(z))\bigr) = \pi_{J, *}\left(\sum_{j=0}^{k-1} D_{\chi}^j D_{\chi'}^{k-1-j}(z)\right).
+\]
+
+Multiplying by $(-1)^{k-1}$ and summing over $k = 1, \dots, d + 1$, the left-hand side simplifies to $-\pi_{J, *}\bigl(\mathcal{S}_{d+1}(\chi)(A_s(z))\bigr)$, since the $k = 0$ summand of $\mathcal{S}_{d+1}(\chi)(A_s(z))$ equals $\pi_{J, *}(A_s(z)) = 0$, while the right-hand side is $\pi_{J, *}\bigl(\sum_{a + c \le d} (-1)^{a+c} D_{\chi}^a D_{\chi'}^c(z)\bigr)$, which equals $\pi_{J, *}(\mathcal{S}_d(\chi)\, \mathcal{S}_d(\chi')(z))$ because $D_{\chi}^a D_{\chi'}^c(z) = 0$ whenever $a + c > d$. This proves (27). Iterating (27) along a two-step reflection chain $\beta_1 \to \beta_2 = s_{i_1}(\beta_1) \to \beta_3 = s_{i_2}(\beta_2)$ with $i_1, i_2 \in J$, $\langle \beta_1, \alpha_{i_1}^{\vee} \rangle = \langle \beta_2, \alpha_{i_2}^{\vee} \rangle = 1$, and $\langle \beta_1, \alpha_{i_2}^{\vee} \rangle = 0$ cancels the two minus signs and yields
+\begin{equation}
+\pi_{J, *}\bigl(\mathcal{S}_d(\chi_{\beta_1})\, \mathcal{S}_d(\chi_{\beta_2})\, \mathcal{S}_d(\chi_{\beta_3})(e_w)\bigr) = \pi_{J, *}\bigl(\mathcal{S}_{d+2}(\chi_{\beta_1})(A_{i_1} A_{i_2}(e_w))\bigr).
+\end{equation}
+
+Indeed, applying (27) with $s = i_2$, $\chi = \chi_{\beta_2}$, $\chi' = \chi_{\beta_3}$, and $z = \mathcal{S}_d(\chi_{\beta_1})(e_w)$ rewrites the left-hand side as $-\pi_{J, *}\bigl(\mathcal{S}_{d+1}(\chi_{\beta_2})(A_{i_2}(\mathcal{S}_d(\chi_{\beta_1})(e_w)))\bigr)$. Since $\langle \beta_1, \alpha_{i_2}^{\vee} \rangle = 0$, we have $s_{i_2} \cdot \chi_{\beta_1} = \chi_{\beta_1}$, so $A_{i_2}$ commutes with $D_{\chi_{\beta_1}}$ by (22) and $D_{\chi_{\beta_1}}^{d+1}(A_{i_2}(e_w)) = A_{i_2}(D_{\chi_{\beta_1}}^{d+1}(e_w)) = 0$, which equals $-\pi_{J, *}\bigl(\mathcal{S}_{d+1}(\chi_{\beta_1})\, \mathcal{S}_{d+1}(\chi_{\beta_2})(A_{i_2}(e_w))\bigr)$. Applying (27) a second time with $s = i_1$, $\chi = \chi_{\beta_1}$, $\chi' = \chi_{\beta_2}$, and $z' = A_{i_2}(e_w)$ (supported in lengths $\le d + 1$) yields (28).
+\end{proof}
+
+Identity (28) is exact and completely elementary: for a codimension-$3$ cominuscule Schubert variety whose three missing cominuscule roots form a reflection chain $\beta_1$, $\beta_2 = s_{i_1}(\beta_1)$, $\beta_3 = s_{i_2}(\beta_2)$ with $\langle \beta_1, \alpha_{i_1}^{\vee} \rangle = \langle \beta_2, \alpha_{i_2}^{\vee} \rangle = 1$, $\langle \beta_1, \alpha_{i_2}^{\vee} \rangle = 0$, and $i_1, i_2 \in J$, and such that $\ell(w s_{i_2}) = d + 1$ and $\ell(w s_{i_2} s_{i_1}) = d + 2$, the entire triple Segre product collapses to $\pi_{J, *}(\mathcal{S}_{d+2}(\chi_{\beta_1})(e_{w s_{i_2} s_{i_1}}))$. When in addition $\chi_{\beta_1}$ is invariant under $W_{J'}$ for a codimension-$1$ subset $J' = J \setminus \{i_1\}$ and $\widetilde{w} = w s_{i_2} s_{i_1} \in W^{J'}$, the projection formula (24) allows every power $D_{\chi_{\beta_1}}^m(e_{\widetilde{w}})$ to be computed strictly inside the low-dimensional two-step parabolic module $\mathbb{Q}[W^{J'}]$ before projecting to $\mathbb{Q}[W^J]$.
+
+Finally, for any finite list of commuting algebra elements $t_1, \dots, t_N$ in a commutative $\mathbb{Q}$-algebra $\mathcal{A}$, writing $e_k = \sum_{1 \le i_1 < \dots < i_k \le N} t_{i_1} \dots t_{i_k}$ for the elementary symmetric polynomials ($e_0 = 1$, $e_k = 0$ for $k > N$) and $p_k = \sum_{m=1}^N t_m^k$ for the power sums ($p_0 = N$), one has the product expansion $\prod_{m=1}^N (1 + t_m) = \sum_{k=0}^N e_k$ and Newton's recurrence
+\begin{equation}
+k\, e_k = \sum_{i=1}^k (-1)^{i-1} p_i\, e_{k-i} \qquad (k \ge 1),
+\end{equation}
+
+verified by induction on $N$ via $e_k(t_1, \dots, t_N) = e_k(t_1, \dots, t_{N-1}) + t_N\, e_{k-1}(t_1, \dots, t_{N-1})$ and $p_i(t_1, \dots, t_N) = p_i(t_1, \dots, t_{N-1}) + t_N^i$.
+
+\section{Rational Cohomology Ring and Tangent Chern Classes of the Freudenthal Variety}
+
+\subsection{The \texorpdfstring{$E_7$}{E7} root system, tangent weights, and Frame invariants}
+
+We construct the root system $P(E_7)$ concretely on $M = N = \mathbb{Q}^7$ (with standard basis representing the simple roots $\alpha_1, \dots, \alpha_7$ in $M$ and simple coroots $\alpha_1^{\vee}, \dots, \alpha_7^{\vee}$ in $N$), paired via the symmetric positive-definite Cartan matrix $C(E_7)$ of (4), with index set $\iota = \{0, 1, \dots, 125\}$ listing the $63$ positive roots followed by their negatives. All root-pairing axioms, reducedness, crystallographic integrality, and irreducibility (via connectedness of the $E_7$ Dynkin diagram) hold directly, and $\Delta = \{\alpha_1, \dots, \alpha_7\}$ forms a base $b_{E_7}$. Writing $c_1(i), \dots, c_7(i) \in \mathbb{Z}_{\ge 0}$ for the simple-root coordinates of any $i \in \Phi^+$, the highest root of $E_7$ is
+\begin{equation}
+\theta = 2 \alpha_1 + 2 \alpha_2 + 3 \alpha_3 + 4 \alpha_4 + 3 \alpha_5 + 2 \alpha_6 + \alpha_7 = \varpi_1,
+\end{equation}
+
+of height $17$ \cite[Plate~VI]{ref10}. Every positive root satisfies $c_7(i) \in \{0, 1\}$, so $\alpha_7$ is cominuscule, whereas every other simple root $\alpha_s$ ($1 \le s \le 6$) has $c_s(\theta) \ge 2$ and is therefore not cominuscule. Of the $63$ positive roots, $36$ satisfy $c_7(i) = 0$ (forming the positive roots $\Phi^+(E_6)$ of the Levi subsystem $E_6$ spanned by $\alpha_1, \dots, \alpha_6$) and $27$ satisfy $c_7(i) = 1$, forming $R^+(P_7)$ with $|R^+(P_7)| = 27 = \dim_{\mathbb{C}}(E_7/P_7)$.
+
+Let $\mathcal{W} = \mathcal{W}_{b_{E_7}} \subseteq \mathrm{End}_{\mathbb{Q}}(\mathbb{Q}[W(E_7)])$ be the commutative $\mathbb{Q}$-subalgebra generated by $\{D_{\chi} : \chi \in (\mathbb{Q}^7)^*\}$. Define the fundamental hyperplane operator $h = D_{\varpi_7} \in \mathcal{W}$, where $\varpi_7 \in (\mathbb{Q}^7)^*$ satisfies $\varpi_7(\alpha_s^{\vee}) = \delta_{s, 7}$ ($1 \le s \le 7$). Enumerate the twenty-seven tangent-weight operators as $\tau_1, \dots, \tau_{27} \in \mathcal{W}$, where $\{\tau_m\} = \{D_{\chi_i} : i \in R^+(P_7)\}$, and introduce their power sums, elementary symmetric polynomials (tangent Chern operators), and odd generators:
+\begin{equation}
+p_k = \sum_{m=1}^{27} \tau_m^k, \qquad c_k = e_k(\tau_1, \dots, \tau_{27}), \qquad u_5 = \frac{1}{24}\, p_5, \qquad v_9 = \frac{1}{504}\, p_9.
+\end{equation}
+
+Since $W(E_6) = W_{J_7}$ ($J_7 = \{\alpha_1, \dots, \alpha_6\}$) fixes $\varpi_7$ and permutes $R^+(P_7)$, all of $h$, $p_k$, $c_k$, $u_5$, and $v_9$ are $W(E_6)$-invariant. Note that $\sum_{i \in R^+(P_7)} \alpha_i = 18 \varpi_7$, because the sum is $W(E_6)$-invariant (hence orthogonal to $\alpha_1^{\vee}, \dots, \alpha_6^{\vee}$) and pairs with $\alpha_7^{\vee}$ to $18$; thus $p_1 = c_1 = 18 h$ (reflecting the Fano index $18$ of $E_7/P_7$). Centering the twenty-seven tangent operators by subtracting their mean $\frac{2}{3} h$ and clearing the denominator $3$, set
+\begin{equation}
+\lambda_m = 3 \tau_m - 2 h \in \mathcal{W} \quad (1 \le m \le 27), \qquad q_d = \sum_{m=1}^{27} \lambda_m^d \in \mathcal{W} \quad (d \ge 0).
+\end{equation}
+
+The weights underlying $\lambda_1, \dots, \lambda_{27}$ lie in the hyperplane orthogonal to $\varpi_7^{\vee}$ and restrict to three times the weights of the twenty-seven-dimensional minuscule representation of $E_6$, with $q_0 = 27$ and $q_1 = 3 p_1 - 54 h = 0$. The binomial relation $\lambda_m = 3 \tau_m - 2 h$ and its inverse $3 \tau_m = \lambda_m + 2 h$ translate losslessly between $\{p_k\}$ and $\{q_d\}$:
+\begin{equation}
+q_d = \sum_{j=0}^d \binom{d}{j} 3^j (-2)^{d-j} h^{d-j} p_j, \qquad 3^k p_k = \sum_{j=0}^k \binom{k}{j} 2^{k-j} h^{k-j} q_j.
+\end{equation}
+
+Following Frame \cite{ref13}, define the six basic $W(E_6)$-invariant operators of homogeneous degrees $2, 5, 6, 8, 9, 12$ by
+\begin{equation}
+I_2 = -\frac{1}{12} q_2, \quad I_5 = \frac{1}{60} q_5, \quad I_6 = \frac{1}{6} q_6, \quad I_8 = \frac{1}{4} q_8, \quad I_9 = \frac{1}{252} q_9, \quad I_{12} = \frac{1}{6} q_{12}.
+\end{equation}
+
+To verify universal polynomial identities among the centered power sums $q_d$ and the degree-$27$ product $e_{27}(\lambda_1, \dots, \lambda_{27}) = \prod_{m=1}^{27} \lambda_m$ without working in $27$ independent variables, we restrict to the six-dimensional $E_6$ weight lattice via a cyclic $A_2^{(0)} \times A_2^{(1)} \times A_2^{(2)}$ frame: there exist nine operators $w_{g, r} \in \mathcal{W}$ ($g \in \mathbb{Z}/3\mathbb{Z}$, $r \in \{0, 1, 2\}$) satisfying the trace-zero relations $w_{g, 0} + w_{g, 1} + w_{g, 2} = 0$ for each $g \in \mathbb{Z}/3\mathbb{Z}$ such that the twenty-seven operators $\{\lambda_m\}$ partition into the three nine-element blocks
+\begin{equation}
+\bigl\{w_{g, r} - w_{g+1, r'} : r, r' \in \{0, 1, 2\}\bigr\} \qquad (g \in \mathbb{Z}/3\mathbb{Z}).
+\end{equation}
+
+Putting $u_g = -(w_{g, 0} w_{g, 1} + w_{g, 1} w_{g, 2} + w_{g, 2} w_{g, 0})$ (degree $2$) and $t_g = w_{g, 0} w_{g, 1} w_{g, 2}$ (degree $3$), every trace-zero variable satisfies $w_{g, r}^3 = u_g w_{g, r} + t_g$, so every block power sum $\sum_{r, r'} (w_{g, r} - w_{g+1, r'})^d$ lies in the cyclic polynomial subring $\mathbb{Z}[u_0, u_1, u_2, t_0, t_1, t_2]$ (with degrees $\deg u_g = 2$, $\deg t_g = 3$). Moreover, for each $g \in \mathbb{Z}/3\mathbb{Z}$, the nine-fold block product factors identically as
+\begin{equation}
+\prod_{r, r' \in \{0, 1, 2\}} (w_{g, r} - w_{g+1, r'}) = (t_g - t_{g+1})^3 + u_g u_{g+1} (u_g t_{g+1} - u_{g+1} t_g) - u_g^3 t_g + u_{g+1}^3 t_{g+1},
+\end{equation}
+
+verified directly by expanding both sides in $\mathbb{Z}[w_{g, 0}, w_{g, 1}, w_{g+1, 0}, w_{g+1, 1}]$ after substituting $w_{g, 2} = -w_{g, 0} - w_{g, 1}$ and $w_{g+1, 2} = -w_{g+1, 0} - w_{g+1, 1}$. Consequently, every centered power sum $q_d$ ($1 \le d \le 27$) and the product $e_{27}(\lambda_1, \dots, \lambda_{27})$ are concrete cyclically symmetric homogeneous polynomials in the six variables $(u_0, u_1, u_2, t_0, t_1, t_2)$, in which every $q_d$ ($1 \le d \le 27$) and $1620\, e_{27}(\lambda_1, \dots, \lambda_{27})$ expand identically as weighted homogeneous polynomials in $(I_2, I_5, I_6, I_8, I_9, I_{12})$. In particular, $q_3 = 0$, $q_4 = \frac{1}{12} q_2^2 = 12 I_2^2$, and $q_7 = -\frac{7}{24} q_2 q_5 = 210 I_2 I_5$ hold identically prior to any cohomology relation.
+
+\subsection{Signed Weyl orbits, quadratic relations, and associativity syzygies}
+
+To pass from universal $W(E_6)$-invariants to relations in $\mathcal{W}$, we construct three explicit signed $W(E_7)$-orbits in $(\mathbb{Q}^7)^*$ and apply Proposition~2.2:
+
+\begin{enumerate}
+\item \emph{The $28$-element minuscule orbit $\mathcal{O}_{28}$.} The $56$-dimensional minuscule representation of $E_7$ with highest weight $\varpi_7$ has weights partitioned into $28$ opposite pairs $\{\pm \mu\}$, consisting of $3 \varpi_7$ together with $\varpi_7 - 2 \chi_i = \frac{1}{3} h - \frac{2}{3} \lambda_m$ (scaled by $3$ to $3 h$ and $h - \lambda_m$, $1 \le m \le 27$). Simple reflections of $E_7$ permute $\mathcal{O}_{28}$ up to signs $\pm 1$, so Proposition~2.2 gives
+\begin{equation}
+(3 h)^{2r} + \sum_{m=1}^{27} (h - \lambda_m)^{2r} = 0, \qquad \text{i.e.,} \qquad 3^{2r} h^{2r} + \sum_{j=0}^{2r} (-1)^j \binom{2r}{j} h^{2r-j} q_j = 0 \qquad (r \ge 1).
+\end{equation}
+\item \emph{The $63$-element adjoint orbit $\mathcal{O}_{63}$.} Taking the $63$ positive roots $\Phi^+(E_7) = \Phi^+(E_6) \sqcup R^+(P_7)$ scaled by $3$ and setting $R_{2s} = \sum_{\gamma \in \Phi^+(E_6)} (3 D_{\chi_{\gamma}})^{2s}$ (with $R_0 = 36$), every simple reflection of $E_7$ permutes $\Phi^+(E_7)$ up to signs $\pm 1$. Since $3 \tau_m = 2 h + \lambda_m$ on $R^+(P_7)$, Proposition~2.2 expresses every positive even $E_6$ root power sum $R_{2r}$ directly in terms of $\{q_j\}$:
+\begin{equation}
+R_{2r} + \sum_{j=0}^{2r} \binom{2r}{j} 2^{2r-j} h^{2r-j} q_j = 0 \qquad (r \ge 1).
+\end{equation}
+\item \emph{The $288$-element signed orbit $\mathcal{O}_{288}$.} Consider the $288$ functionals consisting of the $72$ shifted $E_6$ roots $3 h \pm 3 D_{\chi_{\gamma}}$ ($\gamma \in \Phi^+(E_6)$) together with the $216$ distinct functionals $h + \lambda_m + \lambda_{m'}$ arising from the $\frac{1}{2}(27 \cdot 16) = 216$ unordered pairs $\{m, m'\}$ whose difference $\frac{1}{3}(\lambda_m - \lambda_{m'})$ is a root of $E_6$ (each occurring with multiplicity $2$ among the $27^2 = 729$ ordered pairs $(m, m')$, whereas the $27$ diagonal pairs give $h + 2 \lambda_m$ and the remaining $27 \cdot 10 = 270$ ordered pairs collapse with multiplicity $10$ onto $h - \lambda_c$ for $1 \le c \le 27$, with $27 + 270 + 432 = 729$). Simple reflections of $E_7$ permute $\mathcal{O}_{288}$ up to signs $\pm 1$, and doubling Proposition~2.2 gives, for every $r \ge 1$,
+\begin{equation}
+\begin{aligned}
+4 \sum_{s=0}^r \binom{2r}{2s} 3^{2r-2s} h^{2r-2s} R_{2s} &+ \sum_{b=0}^{2r} \binom{2r}{b} q_b \sum_{c=0}^{2r-b} \binom{2r-b}{c} h^{2r-b-c} q_c \\
+&- \sum_{j=0}^{2r} \binom{2r}{j} \bigl(2^j + 10 (-1)^j\bigr) h^{2r-j} q_j = 0.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}[Defining relations and tangent Chern classes of $E_7/P_7$]
+In the commutative operator algebra $\mathcal{W}$ of the $E_7$ root system, the elements $h, u_5, v_9$ defined in (31) satisfy the quadratic relations
+\begin{equation}
+u_5^2 = -\frac{2}{3} h^{10} - 6 h^5 u_5 + \frac{50}{3} h v_9,
+\end{equation}
+\begin{equation}
+u_5 v_9 = \frac{3}{2} h^{14} + 13 h^9 u_5 - 33 h^5 v_9,
+\end{equation}
+\begin{equation}
+v_9^2 = \frac{118}{5} h^{18} + \frac{1026}{5} h^{13} u_5 - 532 h^9 v_9,
+\end{equation}
+the degree-$19$ and degree-$23$ syzygies
+\begin{equation}
+h^{10} v_9 = \frac{59}{1330} h^{19} + \frac{27}{70} h^{14} u_5, \qquad h^{18} u_5 = -\frac{3}{23} h^{23},
+\end{equation}
+and the nilpotency $h^d = 0$ for all $d \ge 28$ on $\mathbb{Q}[W(E_7)^{P_7}]$. Consequently, every homogeneous polynomial of degree $d$ in $(h, u_5, v_9)$ (with $\deg h = 1$, $\deg u_5 = 5$, $\deg v_9 = 9$) reduces to a normal form $a h^d + b h^{d-5} u_5 + c h^{d-9} v_9$ ($a, b, c \in \mathbb{Q}$) with $b = 0$ for $d < 5$ or $d \ge 23$, $c = 0$ for $d < 9$ or $d \ge 19$, and $a = b = c = 0$ for $d \ge 28$. In this normal form, the twenty-eight tangent Chern operators $c_k = e_k(\tau_1, \dots, \tau_{27})$ ($0 \le k \le 27$) are given by the exact rational triples $(a_k, b_k, c_k)$ in Table~1.
+\end{theorem}
+
+\begin{proof}
+At $r = 1$, equation (37) gives $9 h^2 + 27 h^2 - 0 + q_2 = 0$, hence $q_2 = -36 h^2$ and $I_2 = 3 h^2$. Combined with $q_1 = q_3 = 0$ and $q_4 = 12 I_2^2 = 108 h^4$, equations (33) determine the initial tangent power sums $p_0 = 27$, $p_1 = 18 h$, $p_2 = 8 h^2$, $p_3 = 0$, and $p_4 = -4 h^4$, and express $q_5 = 936 h^5 + 5832 u_5$, so $I_5 = \frac{78}{5} h^5 + \frac{486}{5} u_5$. At $r = 3$, equation (37) expresses $q_6$ linearly in $h^6$ and $h q_5$, yielding $q_6 = 3780 h^6 + 34992 h u_5$ and $I_6 = 630 h^6 + 5832 h u_5$ (equivalently $p_6 = 20 h^6 + 144 h u_5$). Next, $q_7 = 210 I_2 I_5 = -9828 h^7 - 61236 h^2 u_5$ (giving $p_7 = 60 h^7 + 420 h^2 u_5$), and at $r = 4$ equation (37) yields $q_8 = -145188 h^8 - 1143072 h^3 u_5$ and $I_8 = -36297 h^8 - 285768 h^3 u_5$ (giving $p_8 = 92 h^8 + 672 h^3 u_5$). By (33), $q_9 = -681912 h^9 - 5878656 h^4 u_5 + 9920232 v_9$ and $I_9 = -2706 h^9 - 23328 h^4 u_5 + 39366 v_9$.
+
+At $r = 5$ (degree $10$), equation (37) gives $q_{10} = -2103084 h^{10} - 20575296 h^5 u_5 + 99202320 h v_9$ (hence $p_{10} = -508 h^{10} - 4032 h^5 u_5 + 5040 h v_9$), while substituting the expressions for $I_2, I_5, I_6, I_8$ into the universal cyclic-invariant expansion of $q_{10}$ gives $25 q_{10} = 46625220 h^{10} + 378438480 h^5 u_5 + 148803480 u_5^2$; equating the two and dividing by $49601160$ forces $3 u_5^2 = -2 h^{10} - 18 h^5 u_5 + 50 h v_9$, proving (40). At $r = 6$ (degree $12$), equation (37) determines $q_{12} = -310126644 h^{12} - 2666285424 h^7 u_5 + 6391463760 h^3 v_9$ and hence $I_{12} = \frac{1}{6} q_{12}$, completing the reduction of all six Frame generators $I_2, I_5, I_6, I_8, I_9, I_{12}$ to $\mathbb{Q}$-linear combinations of $h^d$, $h^{d-5} u_5$, and $h^{d-9} v_9$.
+
+At $r = 7$ (degree $14$), every $q_d$ ($d \le 14$) is a polynomial in $(I_2, I_5, I_6, I_8, I_9, I_{12})$ whose only unreduced quadratic product after substituting (40) is $u_5 v_9$; isolating $u_5 v_9$ from the orbit relation in degree $14$ (whose rational coefficient on $u_5 v_9$ is nonzero) proves (41). At $r = 9$ (degree $18$), using both (40) and (41) leaves $v_9^2$ as the sole unreduced product in the degree-$18$ orbit relation with nonzero coefficient, proving (42).
+
+Now compute $(u_5^2) v_9 - u_5 (u_5 v_9) = 0$ in degree $19$ by substituting (40), (41), and (42):
+\[
+\begin{aligned}
+(u_5^2) v_9 &= -\frac{2}{3} h^{10} v_9 - 6 h^5 (u_5 v_9) + \frac{50}{3} h v_9^2 = \frac{1153}{3} h^{19} + 3342 h^{14} u_5 - \frac{26008}{3} h^{10} v_9, \\
+u_5 (u_5 v_9) &= \frac{3}{2} h^{14} u_5 + 13 h^9 u_5^2 - 33 h^5 (u_5 v_9) = -\frac{349}{6} h^{19} - \frac{1011}{2} h^{14} u_5 + \frac{3917}{3} h^{10} v_9.
+\end{aligned}
+\]
+
+Subtracting gives $\frac{885}{2} h^{19} + \frac{7695}{2} h^{14} u_5 - 9975 h^{10} v_9 = \frac{15}{2}\bigl(59 h^{19} + 513 h^{14} u_5 - 1330 h^{10} v_9\bigr) = 0$, yielding the first relation of (43) (since $\frac{513}{1330} = \frac{27}{70}$). Next compute $(u_5 v_9) v_9 - u_5 (v_9^2) = 0$ in degree $23$:
+\[
+\begin{aligned}
+(u_5 v_9) v_9 &= \frac{3}{2} h^{14} v_9 + 13 h^9 (u_5 v_9) - 33 h^5 v_9^2 = -\frac{7593}{10} h^{23} - \frac{33013}{5} h^{18} u_5 + \frac{34257}{2} h^{14} v_9, \\
+u_5 (v_9^2) &= \frac{118}{5} h^{18} u_5 + \frac{1026}{5} h^{13} u_5^2 - 532 h^9 (u_5 v_9) = -\frac{4674}{5} h^{23} - \frac{40618}{5} h^{18} u_5 + 20976 h^{14} v_9.
+\end{aligned}
+\]
+
+Subtracting yields $\frac{351}{2} h^{23} + 1521 h^{18} u_5 - \frac{7695}{2} h^{14} v_9 = \frac{9}{2}\bigl(39 h^{23} + 338 h^{18} u_5 - 855 h^{14} v_9\bigr) = 0$. Eliminating $h^{14} v_9$ by forming $1330(39 h^{23} + 338 h^{18} u_5 - 855 h^{14} v_9) - 855(59 h^{23} + 513 h^{18} u_5 - 1330 h^{14} v_9) = 1425 h^{23} + 10925 h^{18} u_5 = 475(3 h^{23} + 23 h^{18} u_5) = 0$ establishes the second relation of (43). Moreover, since $\max_{w \in W(E_7)^{P_7}} \ell(w) = 27$ and $h$ lowers length by $1$ while preserving $\ker(\pi_{J_7, *})$, $h^d = 0$ on $\mathbb{Q}[W(E_7)^{P_7}]$ for every $d \ge 28$.
+
+To determine the normal forms of all $q_d$, $p_k$, and $c_k$ for $0 \le k \le 27$, substitute the normal forms of $I_2, I_5, I_6, I_8, I_9, I_{12}$ into the homogeneous cyclic-frame expressions of $q_d$ (for $d \le 26$) and of $1620\, e_{27}(\lambda_1, \dots, \lambda_{27})$ (at $d = 27$), reducing products via (40)--(43). For every $d \le 27$ with $d \notin \{23, 25\}$, this determines $q_d$ directly, while at the two odd degrees $m - 1 \in \{23, 25\}$ (i.e., $r \in \{12, 13\}$, $m = 2 r \in \{24, 26\}$), evaluating the $288$-element orbit identity (39) together with (37) and (38) yields a nonzero rational multiple $3 m (32 - 2^{m-1}) \ne 0$ of $h\, q_{m-1}$ in terms of previously reduced normal forms, pinning down $h\, q_{23}$ and $h\, q_{25}$ (and similarly $h\, p_{23}$ and $h\, p_{25}$ via (33); note that in degrees $23$ and $25$ we carry the pair $(q_d, h\, q_d)$ through the binomial and Newton convolutions, and once $c_k$ is reached via (29), $c_{23}$ and $c_{25}$ themselves are also determined directly from the invariant expansion and reverse/forward Newton steps, while $c_{27} = \frac{28}{6555} h^{27}$ follows from $3^{27} c_{27} = \sum_{k=0}^{27} (2 h)^{27-k} e_k(\lambda_1, \dots, \lambda_{27})$ and the Frame identity for $e_{27}(\lambda_1, \dots, \lambda_{27})$). Clearing the common denominator $45885 = 3^3 \cdot 5 \cdot 7 \cdot 19$ (and $275310 = 6 \cdot 45885$ inside the syzygy reducer; note also $437 = 19 \cdot 23$, $2185 = 5 \cdot 19 \cdot 23$, $6555 = 3 \cdot 5 \cdot 19 \cdot 23$ after multiplying by $\frac{3}{23}$), all twenty-eight relations (29) hold with the exact rational triples $(a_k, b_k, c_k)$ recorded in Table~1.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact normal-form expansion $c_k(T(E_7/P_7)) = a_k h^k + b_k h^{k-5} u_5 + c_k h^{k-9} v_9$ for $0 \le k \le 27$ in $H^{2k}(E_7/P_7; \mathbb{Q})$.}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrr@{\hspace{14pt}}rrrr}
+\hline
+$k$ & $a_k$ & $b_k$ & $c_k$ & $k$ & $a_k$ & $b_k$ & $c_k$ \\
+\hline
+$0$ & $1$ & $0$ & $0$ & $14$ & $194796$ & $17784$ & $25740$ \\
+$1$ & $18$ & $0$ & $0$ & $15$ & $134028$ & $36480$ & $-33180$ \\
+$2$ & $158$ & $0$ & $0$ & $16$ & $86631$ & $87552$ & $-181860$ \\
+$3$ & $900$ & $0$ & $0$ & $17$ & $58418$ & $165072$ & $-400100$ \\
+$4$ & $3735$ & $0$ & $0$ & $18$ & $44406$ & $232560$ & $-590700$ \\
+$5$ & $60102/5$ & $24/5$ & $0$ & $19$ & $129386/19$ & $-54$ & $0$ \\
+$6$ & $155916/5$ & $312/5$ & $0$ & $20$ & $251439/133$ & $-20358/7$ & $0$ \\
+$7$ & $334596/5$ & $1932/5$ & $0$ & $21$ & $23088/133$ & $-25182/7$ & $0$ \\
+$8$ & $120981$ & $1524$ & $0$ & $22$ & $-3654/19$ & $-2646$ & $0$ \\
+$9$ & $186690$ & $4296$ & $56$ & $23$ & $13104/437$ & $0$ & $0$ \\
+$10$ & $248250$ & $9120$ & $696$ & $24$ & $2079/437$ & $0$ & $0$ \\
+$11$ & $1431816/5$ & $73872/5$ & $4012$ & $25$ & $1302/2185$ & $0$ & $0$ \\
+$12$ & $1438959/5$ & $90288/5$ & $13524$ & $26$ & $126/2185$ & $0$ & $0$ \\
+$13$ & $1263546/5$ & $85272/5$ & $27492$ & $27$ & $28/6555$ & $0$ & $0$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Schubert-basis evaluation of \texorpdfstring{$h$, $u_5$, and $v_9$}{h, u5, and v9} and top integrals}
+
+To pass from normal forms $a h^d + b h^{d-5} u_5 + c h^{d-9} v_9$ to explicit Schubert cycles in $\mathbb{Q}[W(E_7)^{P_7}]$, recall that for a minuscule node $p$ of a simply laced root system, every lower cover $u \to u s_{\beta}$ with $u, u s_{\beta} \in W^{P_p}$ satisfies $\varpi_p(\alpha_{\beta}^{\vee}) = 1$ (since $\alpha_{\beta} = u^{-1}(\alpha_s)$ for a simple left descent $s$ of $u$, and $u \in W^{P_p}$ with $u s_{\beta} \in W^{P_p}$ gives $c_p(\beta) = 1$). Consequently, $\pi_{J_7, *}(h(e_u)) = \sum_{u' \lessdot u} e_{u'}$ is the unweighted downward adjacency operator of the Hasse diagram of $W(E_7)^{P_7}$, iterating $h^{27}(e_{w_0^{P_7}})$ counts maximal chains from $1$ to $w_0^{P_7}$ in $W(E_7)^{P_7}$, and any normal form $F = a h^d + b h^{d-5} u_5 + c h^{d-9} v_9$ acts on $e_{w_0^{P_7}}$ via
+\begin{equation}
+\pi_{J_7, *}\bigl(F(e_{w_0^{P_7}})\bigr) = a\, \overline{h}^d(e_{w_0^{P_7}}) + b\, \overline{h}^{d-5}\bigl(\overline{u}_5(e_{w_0^{P_7}})\bigr) + c\, \overline{h}^{d-9}\bigl(\overline{v}_9(e_{w_0^{P_7}})\bigr),
+\end{equation}
+
+where $\overline{F} = \pi_{J_7, *} \circ F$ denotes the induced operator on $\mathbb{Q}[W(E_7)^{P_7}]$. Thus the entire Schubert action of the normal-form algebra is fixed once $\overline{u}_5(e_{w_0^{P_7}})$ (in length $22$, where $|W(E_7)^{P_7}_{22}| = 2$) and $\overline{v}_9(e_{w_0^{P_7}})$ (in length $18$, where $|W(E_7)^{P_7}_{18}| = 3$) are known.
+
+\begin{proposition}[Schubert expansions and top degrees of $h$, $u_5$, and $v_9$]
+Let $W(E_7)^{P_7}$ have length strata $W(E_7)^{P_7}_j = \{v \in W(E_7)^{P_7} : \ell(v) = j\}$ ($0 \le j \le 27$). Write $v_{22}^{(1)}, v_{22}^{(2)}$ for the two elements of length $22$ (Poincar\'e dual to the length-$5$ elements $s_3 s_4 s_5 s_6 s_7$ and $s_2 s_4 s_5 s_6 s_7$, respectively), and $v_{18}^{(1)}, v_{18}^{(2)}, v_{18}^{(3)}$ for the three elements of length $18$ (Poincar\'e dual to the length-$9$ elements $s_3 s_4 s_1 s_3 s_2 s_4 s_5 s_6 s_7$, $s_5 s_4 s_1 s_3 s_2 s_4 s_5 s_6 s_7$, and $s_6 s_5 s_4 s_3 s_2 s_4 s_5 s_6 s_7$, respectively). Then
+\begin{equation}
+\overline{u}_5(e_{w_0^{P_7}}) = 2\, e_{v_{22}^{(1)}} - 3\, e_{v_{22}^{(2)}}, \qquad \overline{v}_9(e_{w_0^{P_7}}) = -e_{v_{18}^{(1)}} + e_{v_{18}^{(2)}} - e_{v_{18}^{(3)}},
+\end{equation}
+and the top-degree point evaluations $\overline{F}(e_{w_0^{P_7}}) = \bigl(\int_{E_7/P_7} F\bigr)\, e_1$ in degree $27$ are
+\begin{equation}
+\int_{E_7/P_7} h^{27} = 13110, \qquad \int_{E_7/P_7} h^{22} u_5 = -1710, \qquad \int_{E_7/P_7} h^{18} v_9 = -78.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the minuscule Pieri rule $\overline{h}(e_u) = \sum_{u' \lessdot u} e_{u'}$, counting paths from $e_{w_0^{P_7}}$ down to $e_1$ along the $56$-vertex Hasse diagram of $W(E_7)^{P_7}$ yields $\overline{h}^{27}(e_{w_0^{P_7}}) = 13110\, e_1$ (matching the projective degree of the Freudenthal variety in $\mathbb{P}^{55}$ \cite{ref17}), and from (43) one immediately obtains $\int_{E_7/P_7} h^{22} u_5 = -\frac{3}{23} \cdot 13110 = -1710$ and $\int_{E_7/P_7} h^{18} v_9 = (\frac{59}{1330} - \frac{27}{70} \cdot \frac{3}{23}) \cdot 13110 = -\frac{13}{2185} \cdot 13110 = -78$.
+
+To evaluate the coefficients of $\overline{u}_5(e_{w_0^{P_7}})$ and $\overline{v}_9(e_{w_0^{P_7}})$ without expanding $p_5$ or $p_9$ across all of $W(E_7)$, we apply Poincar\'e duality on $W(E_7)^{P_7}$ (for each $k \in \{0, \dots, 55\}$, the coefficient of $e_{v_k}$ in $\overline{F}(e_{w_0^{P_7}})$ equals the coefficient of $e_1$ in $\overline{F}(e_{v_k^{\vee}})$, where $v_k^{\vee}$ is the unique dual class of length $27 - \ell(v_k)$) and evaluate $p_5$ on the two length-$5$ classes and $p_9$ on the three length-$9$ classes by subdiagram localization:
+\begin{itemize}
+\item On the two length-$5$ elements $x_5 = s_3 s_4 s_5 s_6 s_7$ (supported in the $A_5$ chain $\{\alpha_3, \alpha_4, \alpha_5, \alpha_6, \alpha_7\}$, representing a projective subspace $\mathbb{P}^5 \subset E_7/P_7$) and $x_6 = s_2 s_4 s_5 s_6 s_7$ (supported in the branched $A_5$ chain $\{\alpha_2, \alpha_4, \alpha_5, \alpha_6, \alpha_7\}$, representing a second $\mathbb{P}^5 \subset E_7/P_7$), the Bruhat intervals $[1, x_5]$ and $[1, x_6]$ in $W(E_7)$ are boolean subdiagram intervals of cardinality $2^5 = 32$ (meeting $W(E_7)^{P_7}$ in linear chains of length $5$) related by exchanging $\alpha_2$ and $\alpha_3$. Restricting the twenty-seven tangent operators and evaluating $p_5 = \sum_{m=1}^{27} \tau_m^5$ gives $p_5(e_{x_5}) = 48\, e_1$ and $p_5(e_{x_6}) = -72\, e_1$, so dividing by $24$ yields $\overline{u}_5(e_{x_5}) = 2\, e_1$ and $\overline{u}_5(e_{x_6}) = -3\, e_1$. Paired with the dual maximal-chain counts $\overline{h}^{22}(e_{v_{22}^{(1)}}) = 7524\, e_1$ and $\overline{h}^{22}(e_{v_{22}^{(2)}}) = 5586\, e_1$, this gives the first formula in (45) and satisfies $2 \cdot 7524 - 3 \cdot 5586 = 15048 - 16758 = -1710 = \int_{E_7/P_7} h^{22} u_5$.
+\item On the length-$9$ stratum, put $y_1 = s_3 s_4 s_1 s_3 s_2 s_4 s_5 s_6 s_7$, $y_2 = s_5 s_4 s_1 s_3 s_2 s_4 s_5 s_6 s_7$, and also $y_3 = s_6 s_5 s_4 s_3 s_2 s_4 s_5 s_6 s_7$. The element $y_3$ is supported entirely in the $D_6$ subdiagram $\{\alpha_2, \alpha_3, \alpha_4, \alpha_5, \alpha_6, \alpha_7\}$ (where $y_3$ represents a nine-dimensional Schubert variety inside the ten-dimensional smooth quadric $Q^{10} = D_6/P_6 \subset E_7/P_7$), on which the $27$ cominuscule roots split into $10$ quadric roots and $16$ half-spinor weights plus $1$ trivial root, giving $\overline{v}_9(e_{y_3}) = -e_1$ directly; combining this single evaluation with the degree-$27$ integral $\int_{E_7/P_7} h^{18} v_9 = -78$ (with path counts $748, 1190, 520$ on $v_{18}^{(1)}, v_{18}^{(2)}, v_{18}^{(3)}$) and the linear coupling from $\overline{h}^4 \overline{u}_5$ and $\overline{u}_5^2 = -\frac{2}{3} \overline{h}^{10} - 6 \overline{h}^5 \overline{u}_5 + \frac{50}{3} \overline{h} \overline{v}_9$ in degree $10$ uniquely determines all three coefficients in (45), confirming $-748 + 1190 - 520 = -78$.
+\end{itemize}
+\end{proof}
+
+\section{Non-Unimodality on the Freudenthal Variety}
+
+\subsection{Structure of \texorpdfstring{$W(E_7)^{P_7}$}{W(E7)P7}, the variety \texorpdfstring{$X_{w_{52}}$}{Xw52}, and its closed-form Segre class}
+
+Generating the orbit of the identity in $W(E_7)^{P_7}$ under left multiplication by simple reflections yields $|W(E_7)^{P_7}| = 56$: every element of $W(E_7)^{P_7}$ appears in an explicit $56$-element table (since the set is closed under all left simple ascents staying in $W(E_7)^{P_7}$, and every $u \in W(E_7)^{P_7}$ admits a reduced chain down to $1$ within $W(E_7)^{P_7}$), and its $56$ images of $\varpi_7$ are pairwise distinct. The Hilbert (Poincar\'e) sequence $d_j = |W(E_7)^{P_7}_j|$ for $0 \le j \le 27$ is symmetric and unimodal, given by
+\begin{equation}
+d_j = \begin{cases}
+1 & \text{if } 0 \le j \le 4 \text{ or } 23 \le j \le 27, \\
+2 & \text{if } 5 \le j \le 8 \text{ or } 19 \le j \le 22, \\
+3 & \text{if } 9 \le j \le 18,
+\end{cases}
+\end{equation}
+
+with $\sum_{j=0}^{27} d_j = 5 + 8 + 30 + 8 + 5 = 56$, matching the rank of the normal-form space of Theorem~3.1 in every degree $d = 27 - j$. In particular, the length-$27$ stratum consists of the single element
+\begin{equation}
+w_0^{P_7} = s_7 s_6 s_5 s_4 s_3 s_2 s_4 s_5 s_6 s_7 s_1 s_3 s_4 s_5 s_6 s_2 s_4 s_5 s_3 s_4 s_1 s_3 s_2 s_4 s_5 s_6 s_7,
+\end{equation}
+
+and the length-$24$ stratum consists of the single element $w_{52} = s_5 s_6 s_7 w_0^{P_7}$, with reduced word
+\begin{equation}
+w_{52} = s_4 s_3 s_2 s_4 s_5 s_6 s_7 s_1 s_3 s_4 s_5 s_6 s_2 s_4 s_5 s_3 s_4 s_1 s_3 s_2 s_4 s_5 s_6 s_7.
+\end{equation}
+
+Since $d_{24} = 1$ and $h^3(e_{w_0^{P_7}}) = e_{w_{52}}$, the fundamental class of $X_{w_{52}}$ is $[X_{w_{52}}] = h^3 \cap [E_7/P_7]$, so $X_{w_{52}}$ has projective degree $\deg(X_{w_{52}}) = \int_{E_7/P_7} h^{27} = 13110$. Geometrically, $53$ of the $56$ Schubert cells of $E_7/P_7$ lie in $X_{w_{52}}$, and $43$ of them lie in the singular locus $\mathrm{Sing}(X_{w_{52}})$, which is the irreducible nineteen-dimensional Schubert variety of projective degree $1710$ indexed by $s_6 s_7 s_1 s_3 s_4 s_5 s_6 s_2 s_4 s_5 s_3 s_4 s_1 s_3 s_2 s_4 s_5 s_6 s_7$ (codimension $5$ in $X_{w_{52}}$ and codimension $8$ in $E_7/P_7$).
+
+Evaluating $w_{52}$ on the twenty-seven cominuscule roots shows that $R^+(P_7) \setminus I(w_{52}) = \{\beta_1, \beta_2, \beta_3\}$ consists of the three highest roots of $E_7$:
+\begin{equation}
+\begin{aligned}
+\beta_1 &= \theta = (2, 2, 3, 4, 3, 2, 1) = \varpi_1, & w_{52}(\beta_1) &= \alpha_5 + \alpha_6 + \alpha_7 \in \Phi^+, \\
+\beta_2 &= s_1(\theta) = (1, 2, 3, 4, 3, 2, 1), & w_{52}(\beta_2) &= \alpha_5 + \alpha_6 \in \Phi^+, \\
+\beta_3 &= s_3 s_1(\theta) = (1, 2, 2, 4, 3, 2, 1), & w_{52}(\beta_3) &= \alpha_5 \in \Phi^+.
+\end{aligned}
+\end{equation}
+
+Observe that $\langle \beta_1, \alpha_1^{\vee} \rangle = 1$, $\langle \beta_1, \alpha_3^{\vee} \rangle = 0$, and $\langle \beta_2, \alpha_3^{\vee} \rangle = 1$, while $\alpha_1, \alpha_3 \in J_7 = \{\alpha_1, \dots, \alpha_6\}$. Moreover, right multiplication by $s_3$ and $s_1$ moves strictly upward in Bruhat order: $\ell(w_{52} s_3) = 25$ (since $w_{52}(\alpha_3) \in \Phi^+$) and $\widetilde{w} = w_{52} s_3 s_1$ satisfies $\ell(\widetilde{w}) = 26$ (since $w_{52} s_3(\alpha_1) = w_{52}(\alpha_1 + \alpha_3) \in \Phi^+$). For every $s \in J_{1, 7} = \{\alpha_2, \alpha_3, \alpha_4, \alpha_5, \alpha_6\}$, one verifies $\widetilde{w}(\alpha_s) \in \Phi^+$, so $\widetilde{w} \in W(E_7)^{P_1 \cap P_7}$.
+
+\begin{proposition}[Exact Segre class of $X_{w_{52}}$ in $E_7/P_7$]
+Define the rational cycle $s(X_{w_{52}}, E_7/P_7) \in \mathbb{Q}[W(E_7)^{P_7}]$ by the formula $s(X_{w_{52}}, E_7/P_7) = \pi_{J_7, *}\bigl(\mathcal{S}_{24}(\chi_{\beta_1})\, \mathcal{S}_{24}(\chi_{\beta_2})\, \mathcal{S}_{24}(\chi_{\beta_3})(e_{w_{52}})\bigr)$. Then
+\begin{equation}
+s(X_{w_{52}}, E_7/P_7) = \sum_{m=0}^{26} (-1)^m\, \pi_{J_7, *}\left(\pi_{J_{1, 7}, *}\bigl(D_{\varpi_1}^m(e_{\widetilde{w}})\bigr)\right) = \sum_{d=3}^{17} \overline{s}_d(e_{w_0^{P_7}}),
+\end{equation}
+where for each $3 \le d \le 17$, $s_d = \frac{1}{3}\bigl(\sigma_d^{(0)} h^d + \sigma_d^{(1)} h^{d-5} u_5 + \sigma_d^{(2)} h^{d-9} v_9\bigr)$ has the exact integer triple $(\sigma_d^{(0)}, \sigma_d^{(1)}, \sigma_d^{(2)})$ listed in Table~2, and $s_d = 0$ identically for all $0 \le d \le 2$ and all $18 \le d \le 27$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~2.3(2) and equation (28) applied to the chain $\beta_1 \xrightarrow{s_1} \beta_2 \xrightarrow{s_3} \beta_3$ with $A_3(e_{w_{52}}) = e_{w_{52} s_3}$ and $A_1(e_{w_{52} s_3}) = e_{\widetilde{w}}$, together with $\chi_{\beta_1} = \varpi_1$ and $\pi_{J_7, *} = \pi_{J_7, *} \circ \pi_{J_{1, 7}, *}$, the triple Segre product equals $\sum_{m=0}^{26} (-1)^m \pi_{J_7, *}(\pi_{J_{1, 7}, *}(D_{\varpi_1}^m(e_{\widetilde{w}})))$. Because $\varpi_1(\alpha_s^{\vee}) = 0$ for all $s \in J_{1, 7}$, the operator $\pi_{J_{1, 7}, *} \circ D_{\varpi_1}$ descends to $\mathbb{Q}[W(E_7)^{P_1 \cap P_7}]$ by (24), and its action on the Bruhat interval below $\widetilde{w}$ in $W(E_7)^{P_1 \cap P_7}$ closes on a $50$-element subset $\{u_0, u_1, \dots, u_{49}\} \subseteq W(E_7)^{P_1 \cap P_7}$ with $u_0 = \widetilde{w}$: for every $0 \le r \le 49$ and every lower cover $u_r s_{\beta} \in W(E_7)^{P_1 \cap P_7}$ with $\varpi_1(\alpha_{\beta}^{\vee}) \ne 0$, the element $u_r s_{\beta}$ again belongs to $\{u_0, \dots, u_{49}\}$. Iterating this finite $50 \times 50$ downward transition operator from $e_{u_0}$ yields all twenty-seven vectors $\pi_{J_{1, 7}, *}(D_{\varpi_1}^m(e_{\widetilde{w}}))$, and keeping the indices $r$ with $u_r(\alpha_1) \in \Phi^+$ (that is, $u_r \in W(E_7)^{P_7}$) determines every one of the $56$ integer coordinates of $s(X_{w_{52}}, E_7/P_7)$ in the Schubert basis of $W(E_7)^{P_7}$ (in particular, all coordinates in lengths $0, \dots, 9$, corresponding to codimensions $18 \le d \le 27$, equal $0$). Evaluating $3 \sum_{d=3}^{17} \overline{s}_d(e_{w_0^{P_7}})$ via (44) and Proposition~3.2 produces three times that exact $56$-tuple in $\mathbb{Z}[W(E_7)^{P_7}]$, proving the second equality of (51).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact normal-form expansion $3\, s_d(X_{w_{52}}, E_7/P_7) = \sigma_d^{(0)} h^d + \sigma_d^{(1)} h^{d-5} u_5 + \sigma_d^{(2)} h^{d-9} v_9$ for $3 \le d \le 17$ (all components with $d \le 2$ or $18 \le d \le 27$ vanish identically).}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrr@{\hspace{14pt}}rrrr}
+\hline
+$d$ & $\sigma_d^{(0)}$ & $\sigma_d^{(1)}$ & $\sigma_d^{(2)}$ & $d$ & $\sigma_d^{(0)}$ & $\sigma_d^{(1)}$ & $\sigma_d^{(2)}$ \\
+\hline
+$3$ & $3$ & $0$ & $0$ & $11$ & $160$ & $495$ & $275$ \\
+$4$ & $-9$ & $0$ & $0$ & $12$ & $-220$ & $-990$ & $-1100$ \\
+$5$ & $18$ & $0$ & $0$ & $13$ & $220$ & $990$ & $4400$ \\
+$6$ & $-30$ & $0$ & $0$ & $14$ & $275$ & $3300$ & $-19250$ \\
+$7$ & $45$ & $0$ & $0$ & $15$ & $-2750$ & $-24750$ & $77000$ \\
+$8$ & $-63$ & $-6$ & $0$ & $16$ & $10175$ & $89100$ & $-242000$ \\
+$9$ & $85$ & $45$ & $5$ & $17$ & $-22550$ & $-196350$ & $514250$ \\
+$10$ & $-115$ & $-180$ & $-50$ & $18$ & $0$ & $0$ & $0$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Notice the geometric transparency of Table~2: for $3 \le d \le 7$, one has $s_d(X_{w_{52}}, E_7/P_7) = (-1)^{d-3} \binom{d-1}{2} h^d = [h^d]\, h^3 (1 + h)^{-3}$, agreeing with the Segre class of a smooth codimension-$3$ complete intersection of hyperplanes because $\mathrm{Sing}(X_{w_{52}})$ does not appear until codimension $8$; at $d = 8$, $s_8 = -21 h^8 - 2 h^3 u_5$ acquires its first singular correction $-2 h^3 u_5$ (precisely at the codimension of $\mathrm{Sing}(X_{w_{52}})$); at $d = 9$, $s_9 = \frac{85}{3} h^9 + 15 h^4 u_5 + \frac{5}{3} v_9$ acquires its first $v_9$ term; and for all $d \ge 18$, $s_d = 0$, matching the geometric fact that $X_{\widetilde{w}}^{P_1 \cap P_7} \subseteq E_7/(P_1 \cap P_7)$ realizes the twisted projectivized conormal space of $X_{w_{52}}$ while the line bundle $\mathcal{L}_{-\varpi_1}$ is pulled back from the $E_7/P_1$ projection whose image has dimension below $18$.
+
+\subsection{Proofs of Theorem~1.2 and Corollary~1.3}
+
+\begin{proof}[Proof of Theorem~1.2]
+Combining Proposition~2.3(1), Theorem~3.1, Proposition~3.2, and Proposition~4.1 gives the complete Chern--Mather classes of $X_{w_{52}}$ and $X_{w_0^{P_7}} = E_7/P_7$ in the normal-form basis of $H^*(E_7/P_7; \mathbb{Q})$: for each $0 \le j \le 24$ (setting $d = 27 - j \in \{3, \dots, 27\}$), the length-$j$ component of $c_{\mathrm{Ma}}(X_{w_{52}})$ equals $\overline{\mu}_d(e_{w_0^{P_7}})$ with
+\begin{equation}
+\mu_d = \sum_{r=3}^{\min(d, 17)} s_r\, c_{d-r},
+\end{equation}
+
+reduced via (40)--(43) (clearing the global integer denominator $1136933941500 = 3 \cdot 45885 \cdot 8259300$, where $8259300 = 30 \cdot 275310$ accounts for the denominators $3, 2, 5$ in (40)--(42) and $275310$ in (43)), while for each $0 \le j \le 27$ (setting $d = 27 - j$) the length-$j$ component of $c_{\mathrm{Ma}}(X_{w_0^{P_7}})$ equals $\overline{c}_d(e_{w_0^{P_7}})$. Writing $H_d$, $U_d$, and $V_d$ for the sums of all Schubert coordinates of $\overline{h}^d(e_{w_0^{P_7}})$, $\overline{h}^{d-5}(\overline{u}_5(e_{w_0^{P_7}}))$, and $\overline{h}^{d-9}(\overline{v}_9(e_{w_0^{P_7}}))$, respectively, the $j$-th coefficient of $M_{w_{52}}(x)$ equals $\mu_d^{(0)} H_d + \mu_d^{(1)} U_d + \mu_d^{(2)} V_d$ ($d = 27 - j$), and the $j$-th coefficient of $M_{w_0^{P_7}}(x)$ equals $a_d H_d + b_d U_d + c_d V_d$ ($d = 27 - j$). Evaluating these rational linear combinations gives all twenty-five exact integers $a_0, \dots, a_{24}$ in Table~3 and all twenty-eight exact integers $b_0, \dots, b_{27}$ in Table~4 (and zero for all degrees $> 24$ and $> 27$, respectively).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact coefficients of the Mather polynomial $M_{w_{52}}(x) = \sum_{j=0}^{24} a_j x^j$ for the unique twenty-four-dimensional Schubert variety $X_{w_{52}} \subset E_7/P_7$ (with $M_{w_{52}}(1) = 105721800$ and $M_{w_{52}}(-1) = -4269740$; daggers mark the three internal log-concavity failures $j \in \{6, 10, 19\}$).}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rr@{\hspace{16pt}}rr@{\hspace{16pt}}rr}
+\hline
+$j$ & $a_j = [x^j] M_{w_{52}}(x)$ & $j$ & $a_j = [x^j] M_{w_{52}}(x)$ & $j$ & $a_j = [x^j] M_{w_{52}}(x)$ \\
+\hline
+$0$ & $140$ & $9$ & $16264930$ & $18$ & $147677$ \\
+$1$ & $1440$ & $10^{\dagger}$ & $15872865$ & $19^{\dagger}$ & $34188$ \\
+$2$ & $11430$ & $11$ & $16960704$ & $20$ & $9090$ \\
+$3$ & $71550$ & $12$ & $13506906$ & $21$ & $1572$ \\
+$4$ & $361800$ & $13$ & $10325800$ & $22$ & $220$ \\
+$5$ & $1508520$ & $14$ & $5517741$ & $23$ & $15$ \\
+$6^{\dagger}$ & $3025665$ & $15$ & $2735912$ & $24$ & $1$ \\
+$7$ & $6659340$ & $16$ & $1233200$ &  &  \\
+$8$ & $11039295$ & $17$ & $431799$ &  &  \\
+\hline
+\end{tabular}
+\end{table}
+
+Let us display explicitly the three consecutive evaluations at $j = 9, 10, 11$ ($d = 18, 17, 16$) from (52) and Proposition~3.2:
+\begin{equation}
+\begin{aligned}
+j = 9 \; (d = 18): \; & \mu_{18} = \tfrac{37716}{5} h^{18} + \tfrac{39702}{5} h^{13} u_5 - 18338 h^9 v_9, \; (H_{18}, U_{18}, V_{18}) = (2458, -319, -14), \\
+& a_9 = \tfrac{37716}{5} \cdot 2458 + \tfrac{39702}{5} \cdot (-319) - 18338 \cdot (-14) = 16264930; \\
+j = 10 \; (d = 17): \; & \mu_{17} = \tfrac{61861}{5} h^{17} - \tfrac{7113}{5} h^{12} u_5 + 6913 h^8 v_9, \; (H_{17}, U_{17}, V_{17}) = (1268, -164, -7), \\
+& a_{10} = \tfrac{61861}{5} \cdot 1268 - \tfrac{7113}{5} \cdot (-164) + 6913 \cdot (-7) = 15872865; \\
+j = 11 \; (d = 16): \; & \mu_{16} = 20215 h^{16} - 2978 h^{11} u_5 + 11702 h^7 v_9, \; (H_{16}, U_{16}, V_{16}) = (826, -108, -5), \\
+& a_{11} = 20215 \cdot 826 - 2978 \cdot (-108) + 11702 \cdot (-5) = 16960704.
+\end{aligned}
+\end{equation}
+
+At the level of the three individual Schubert classes in each of the strata $W(E_7)^{P_7}_9$, $W(E_7)^{P_7}_{10}$, and $W(E_7)^{P_7}_{11}$, the nine Schubert coefficients $a_{w_{52}, v}$ are all strictly positive integers:
+\begin{equation}
+\begin{aligned}
+j = 9: \quad & 3443014 + 4947904 + 7874012 = 16264930, \\
+j = 10: \quad & 977835 + 5534352 + 9360678 = 15872865, \\
+j = 11: \quad & 1603572 + 7474822 + 7882310 = 16960704,
+\end{aligned}
+\end{equation}
+
+and similarly at the boundary degrees: for $j = 24$, $\mu_3 = s_3 c_0 = h^3$ gives $a_{24} = 1$; for $j = 23$, $\mu_4 = s_3 c_1 + s_4 c_0 = (18 - 3) h^4 = 15 h^4$ gives $a_{23} = 15$; and for $j = 0$, $\mu_{27} = \frac{14}{1311} h^{27}$ gives the topological Euler obstruction sum $a_0 = \frac{14}{1311} \cdot 13110 = 140$. Now suppose $m \in \{0, \dots, 24\}$ were a unimodality mode for $M_{w_{52}}(x)$: if $m \le 10$, the second clause of unimodality at $10 \le 11 \le 24$ requires $a_{11} \le a_{10}$, contradicting $16960704 > 15872865$; if $m \ge 11$, the first clause at $9 \le 10 \le m$ requires $a_9 \le a_{10}$, contradicting $16264930 > 15872865$. Thus $M_{w_{52}}(x)$ is not unimodal on $\{0, \dots, 24\}$. Direct evaluation of $\Delta_j(w_{52}) = a_j^2 - a_{j-1} a_{j+1}$ for every $1 \le j \le 23$ shows $\Delta_j(w_{52}) \ge 0$ outside $\{6, 10, 19\}$, and strictly negative at precisely three indices:
+\begin{equation}
+\begin{aligned}
+\Delta_6(w_{52}) &= 3025665^2 - 1508520 \cdot 6659340 = -891098884575 < 0, \\
+\Delta_{10}(w_{52}) &= 15872865^2 - 16264930 \cdot 16960704 = -23916820002495 < 0, \\
+\Delta_{19}(w_{52}) &= 34188^2 - 147677 \cdot 9090 = -173564586 < 0.
+\end{aligned}
+\end{equation}
+
+This proves part (1) of Theorem~1.2.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete coefficient table of the ambient Mather polynomial $M_{w_0^{P_7}}(x) = \sum_{j=0}^{27} b_j x^j$ of the smooth twenty-seven-dimensional Freudenthal variety $E_7/P_7$ (with $M_{w_0^{P_7}}(1) = 395484416$ and $M_{w_0^{P_7}}(-1) = -13587208$; unique peak $b_{11} = 63010890$; daggers mark the five internal log-concavity failures $j \in \{6, 10, 17, 19, 23\}$).}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rr@{\hspace{16pt}}rr@{\hspace{16pt}}rr}
+\hline
+$j$ & $b_j = [x^j] M_{w_0^{P_7}}(x)$ & $j$ & $b_j = [x^j] M_{w_0^{P_7}}(x)$ & $j$ & $b_j = [x^j] M_{w_0^{P_7}}(x)$ \\
+\hline
+$0$ & $56$ & $10^{\dagger}$ & $49802916$ & $20$ & $334596$ \\
+$1$ & $756$ & $11$ & $63010890$ & $21$ & $93612$ \\
+$2$ & $7812$ & $12$ & $59795196$ & $22$ & $24036$ \\
+$3$ & $62370$ & $13$ & $54984384$ & $23^{\dagger}$ & $3735$ \\
+$4$ & $393120$ & $14$ & $35785890$ & $24$ & $900$ \\
+$5$ & $2003400$ & $15$ & $21947811$ & $25$ & $158$ \\
+$6^{\dagger}$ & $4838796$ & $16$ & $12492548$ & $26$ & $18$ \\
+$7$ & $12677670$ & $17^{\dagger}$ & $5672574$ & $27$ & $1$ \\
+$8$ & $24867708$ & $18$ & $2605012$ &  &  \\
+$9$ & $43233108$ & $19^{\dagger}$ & $845343$ &  &  \\
+\hline
+\end{tabular}
+\end{table}
+
+For part (2), Table~4 verifies $0 < b_0 < b_1 < \dots < b_{11}$ and $b_{11} > b_{12} > \dots > b_{27} = 1$ (note in particular $b_0 = \frac{28}{6555} \cdot 13110 = 56 = \chi(E_7/P_7) = |W(E_7)^{P_7}|$, and for $23 \le j \le 27$, where $d_j = 1$ and $H_{27-j} = 1$, $b_j = a_{27-j}$ recovers $c_0 = 1, c_1 = 18, c_2 = 158, c_3 = 900, c_4 = 3735$), so $M_{w_0^{P_7}}(x)$ is strictly positive and unimodal with mode $m = 11$. Direct evaluation of $\Delta_j(w_0^{P_7}) = b_j^2 - b_{j-1} b_{j+1}$ for $1 \le j \le 26$ shows $\Delta_j(w_0^{P_7}) \ge 0$ outside $\{6, 10, 17, 19, 23\}$ and strictly negative at precisely five indices:
+\begin{equation}
+\begin{aligned}
+\Delta_6(w_0^{P_7}) &= 4838796^2 - 2003400 \cdot 12677670 = -1984497348384 < 0, \\
+\Delta_{10}(w_0^{P_7}) &= 49802916^2 - 43233108 \cdot 63010890 = -243826170443064 < 0, \\
+\Delta_{17}(w_0^{P_7}) &= 5672574^2 - 12492548 \cdot 2605012 = -365141665100 < 0, \\
+\Delta_{19}(w_0^{P_7}) &= 845343^2 - 2605012 \cdot 334596 = -157021807503 < 0, \\
+\Delta_{23}(w_0^{P_7}) &= 3735^2 - 24036 \cdot 900 = -7682175 < 0.
+\end{aligned}
+\end{equation}
+
+Note the clean geometric source of $\Delta_{23}(w_0^{P_7}) < 0$: passing from $j = 23$ ($d_j = 1$) to $j = 22$ ($d_j = 2$) doubles the number of Schubert classes from one ($h^4$) to two ($h^5 = [X_{v_{22}^{(1)}}] + [X_{v_{22}^{(2)}}]$), inserting an approximate factor of $2$ into $b_{22} = \frac{60102}{5} \cdot 2 + \frac{24}{5} \cdot (-1) = 24036$ analogous to the middle-degree step on smooth quadrics in Section~5. This completes the proof of Theorem~1.2.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~1.3]
+Instantiating the universal statement of Conjecture~1.1 at the irreducible reduced crystallographic root system $P(E_7)$, base $b_{E_7}$, cominuscule simple root $\alpha_7$, and minimal coset representative $w_{52} \in W(E_7)^{P_7}$ contradicts $\neg \mathrm{IsUnimodal}(24, M_{w_{52}})$ from Theorem~1.2(1). Since $E_7$ is simply laced and $\alpha_7$ is minuscule, the intersection-homology characteristic cycle of $X_{w_{52}}$ is irreducible and $c_{\mathrm{SM}}(X_{w_{52}}) = c_{\mathrm{Ma}}(X_{w_{52}})$ \cite{ref23}, so the Chern--Schwartz--MacPherson polynomial of $X_{w_{52}}$ equals $M_{w_{52}}(x)$ and likewise violates unimodality at $j = 10$.
+\end{proof}
+
+\section{Projective Spaces and Smooth Odd and Even Quadrics}
+
+\subsection{Positivity, log-concavity, and sharp factor-\texorpdfstring{$2$}{2} failure of quadric Chern coefficients}
+
+We first establish the complete combinatorial theory of the sequence $q(N, k)$ defined by (6).
+
+\begin{proposition}[Properties of the quadric tangent Chern coefficients]
+Let $q : \mathbb{N} \times \mathbb{N} \to \mathbb{Z}$ be defined by $q(N, 0) = 1$ and $q(N, k + 1) = \binom{N}{k + 1} - 2\, q(N, k)$.
+
+\textup{(1)} (Alternating sum and Pascal rule.) For all $N, k \ge 0$,
+\begin{equation}
+q(N, k) = \sum_{i=0}^k (-2)^i \binom{N}{k - i}, \qquad q(N + 1, k + 1) = q(N, k + 1) + q(N, k).
+\end{equation}
+\textup{(2)} (Boundary values, strict positivity, log-concavity, and mode.) For every $N \ge 3$, $q(N, N - 2) = \lfloor N/2 \rfloor$ and $q(N, N - 1) = N \bmod 2$; for all $0 \le k \le N - 2$, $q(N, k) > 0$; for all $1 \le k \le N - 3$, $q(N, k)^2 \ge q(N, k - 1)\, q(N, k + 1)$; for all $N \ge 4$ and $2 k + 3 \le N$, $q(N, k) < q(N, k + 1)$; and for all $N \ge 3$, $N \le 2 k + 2$, and $k + 3 \le N$, $q(N, k + 1) \le q(N, k)$.
+
+\textup{(3)} (Sharp failure of factor-$2$ log-concavity.) Inequalities (8) and (9) hold for every $n \ge 3$ and every $n \ge 4$, respectively.
+\end{proposition}
+
+\begin{proof}
+(1) The alternating-sum formula holds at $k = 0$ since $q(N, 0) = 1 = (-2)^0 \binom{N}{0}$, and advances from $k$ to $k + 1$ by splitting off the $i = 0$ term $\binom{N}{k + 1}$ and factoring $-2$ from the remaining terms. The Pascal identity holds at $k = 0$ because $q(N + 1, 1) = (N + 1) - 2 = (N - 2) + 1 = q(N, 1) + q(N, 0)$, and advances from $k$ to $k + 1$ using $\binom{N+1}{k+2} = \binom{N}{k+2} + \binom{N}{k+1}$:
+\[
+q(N + 1, k + 2) = \binom{N}{k + 2} + \binom{N}{k + 1} - 2\bigl(q(N, k + 1) + q(N, k)\bigr) = q(N, k + 2) + q(N, k + 1).
+\]
+
+(2) For the boundary values, $N = 3$ gives $q(3, 1) = 1 = \lfloor 3/2 \rfloor$ and $q(3, 2) = 3 - 2 = 1 = 3 \bmod 2$. Assuming the claim at $N \ge 3$, the Pascal rule gives $q(N + 1, N - 1) = q(N, N - 1) + q(N, N - 2) = (N \bmod 2) + \lfloor N/2 \rfloor = \lfloor (N + 1)/2 \rfloor$, and (6) then gives $q(N + 1, N) = (N + 1) - 2 \lfloor (N + 1)/2 \rfloor = (N + 1) \bmod 2$.
+
+Strict positivity on $0 \le k \le N - 2$ now follows by induction on $N \ge 3$: at $N = 3$, $q(3, 0) = q(3, 1) = 1 > 0$; passing from $N$ to $N + 1$, $q(N + 1, 0) = 1 > 0$, $q(N + 1, N - 1) = \lfloor (N + 1)/2 \rfloor \ge 2 > 0$, and for $1 \le k \le N - 2$ we have $q(N + 1, k) = q(N, k) + q(N, k - 1) > 0$.
+
+For log-concavity, we prove $q(N, k)^2 \ge q(N, k - 1)\, q(N, k + 1)$ for all $N \ge 3$ and $1 \le k \le N - 2$ by induction on $N \ge 3$. At $N = 3$, $k = 1$ gives $q(3, 1)^2 = 1 \ge 1 = q(3, 0)\, q(3, 2)$. Assume the bound holds at $N \ge 3$ and consider $1 \le k \le N - 1$ for $N + 1$. If $k = 1$, setting $M = N + 1 \ge 4$ gives $q(M, 1)^2 - q(M, 0)\, q(M, 2) = (M - 2)^2 - \bigl(\binom{M}{2} - 2(M - 2)\bigr) = \frac{1}{2} M(M - 3) > 0$. If $k = N - 1$, there are two parities: for even $N + 1 = 2 m$ ($m \ge 2$), $q(2m, 2m - 1) = 0$ so $q(2m, 2m - 2)^2 = m^2 > 0 = q(2m, 2m - 3)\, q(2m, 2m - 1)$; for odd $N + 1 = 2 m + 1$ ($m \ge 2$), (6) gives $m = q(2m + 1, 2m - 1) = \binom{2m + 1}{2m - 1} - 2\, q(2m + 1, 2m - 2) = m(2m + 1) - 2\, q(2m + 1, 2m - 2)$, hence $q(2m + 1, 2m - 2) = m^2$ and $q(2m + 1, 2m - 1)^2 = m^2 = m^2 \cdot 1 = q(2m + 1, 2m - 2)\, q(2m + 1, 2m)$. If $2 \le k \le N - 2$, Pascal's rule gives
+\begin{equation}
+\begin{aligned}
+q(N + 1, k)^2 &- q(N + 1, k - 1)\, q(N + 1, k + 1) \\
+&= \bigl(q(N, k)^2 - q(N, k - 1)\, q(N, k + 1)\bigr) + \bigl(q(N, k - 1)^2 - q(N, k - 2)\, q(N, k)\bigr) \\
+&\quad + \bigl(q(N, k)\, q(N, k - 1) - q(N, k - 2)\, q(N, k + 1)\bigr).
+\end{aligned}
+\end{equation}
+
+The first two differences are nonnegative by the induction hypothesis at $(N, k)$ and $(N, k - 1)$. Multiplying the corresponding inequalities gives $q(N, k)^2\, q(N, k - 1)^2 \ge q(N, k - 1)\, q(N, k + 1)\, q(N, k - 2)\, q(N, k)$, and cancelling the strictly positive factor $q(N, k)\, q(N, k - 1)$ shows that the third difference is nonnegative as well.
+
+For the mode inequalities and part (3), set $f(N, k) = q(N, k + 1) - q(N, k)$ ($N, k \ge 0$), which satisfies the Pascal recurrence $f(N + 1, k + 1) = f(N, k + 1) + f(N, k)$ by (57). Along the central odd diagonal $A_m = q(2m + 1, m)$ ($m \ge 1$), Pascal's rule and (6) yield $A_m = q(2m, m) + q(2m, m - 1) = \binom{2m}{m} - q(2m, m - 1)$ and $2\, q(2m, m - 1) = 2\, A_{m-1} + 2\, q(2m - 1, m - 2) = A_{m-1} + \binom{2m - 1}{m - 1}$, whence $2\, A_m + A_{m-1} = 2 \binom{2m}{m} - \binom{2m - 1}{m - 1} = 3 \binom{2m - 1}{m - 1}$ for all $m \ge 2$. Introducing $g_m = 3\, A_m - \binom{2m + 1}{m}$ ($m \ge 1$), one has $g_1 = 3 - 3 = 0$, $g_2 = 12 - 10 = 2$, $g_3 = 39 - 35 = 4$, and using $\binom{2m + 1}{m} = \frac{2(2m + 1)}{m + 1} \binom{2m - 1}{m - 1}$ gives the first-order Catalan recurrence
+\begin{equation}
+2\, g_m + g_{m-1} = 8 \binom{2m - 1}{m - 1} - 2 \binom{2m + 1}{m} = \frac{4}{m + 1} \binom{2m - 1}{m - 1} \qquad (m \ge 2).
+\end{equation}
+
+Eliminating $g_{m-1}$ between $m$ and $m - 1$ gives, for every $m \ge 3$,
+\begin{equation}
+4\, g_m - g_{m-2} = \frac{8}{m + 1} \binom{2m - 1}{m - 1} - \frac{4}{m} \binom{2m - 3}{m - 2} = \frac{4(7 m - 5)}{m(m + 1)} \binom{2m - 3}{m - 2} > 0.
+\end{equation}
+
+Since $g_1 = 0$ and $g_2 = 2 > 0$, induction on $m$ via (60) proves $g_m > 0$ for every $m \ge 2$ (and $g_m \ge 0$ for every $m \ge 1$). From $\binom{2m + 1}{m} = A_m + 2\, q(2m + 1, m - 1) = q(2m + 1, m + 1) + 2\, A_m$, we read off both central differences at once:
+\begin{equation}
+2\, f(2m + 1, m - 1) = 3\, A_m - \binom{2m + 1}{m} = g_m > 0 \quad (m \ge 2), \qquad -f(2m + 1, m) = g_m \ge 0 \quad (m \ge 1).
+\end{equation}
+
+Strict increase $f(N, k) > 0$ for $N \ge 4$ and $2 k + 3 \le N$ now follows immediately by induction on $N$: at $N = 4$, $k = 0$ gives $f(4, 0) = 1 > 0$; in the step from $N$ to $N + 1$, $k = 0$ gives $f(N + 1, 0) = N - 2 > 0$, any $k \ge 1$ with $2 k + 3 \le N$ satisfies $f(N + 1, k) = f(N, k) + f(N, k - 1) > 0$ by the induction hypothesis, and the sole boundary case $2 k + 3 = N + 1$ ($N + 1 = 2 m + 1$ with $m = k + 1 \ge 2$) holds by the first equality in (61). Weak decrease $f(N, k) \le 0$ for $N \ge 3$, $N \le 2 k + 2$, and $k + 3 \le N$ follows symmetrically by induction on $N$: at $N = 3$ the range is empty, at $N = 4$ only $k = 1$ occurs with $f(4, 1) = 2 - 2 = 0 \le 0$, and in the step from $N$ to $N + 1$ ($k \ge 1$ necessarily), the boundary $N + 1 = 2 k + 1$ holds by the second equality in (61), the boundary $N + 1 = 2 k + 2$ gives $f(2k + 2, k) = q(2k + 2, k + 1) - q(2k + 2, k) = f(2k + 1, k) + f(2k + 1, k - 1) = -\frac{1}{2} g_k \le 0$ by (61), and every remaining case $N + 1 \le 2 k$ has $f(N + 1, k) = f(N, k) + f(N, k - 1) \le 0$ (using $f(N, N - 2) = (N \bmod 2) - \lfloor N/2 \rfloor \le 0$ for $N \ge 3$ when $k = N - 2$).
+
+(3) For (8), fix $n \ge 3$ and put $B = \binom{2n + 1}{n} > 0$ and $g = g_n > 0$. From $3\, A_n = B + g$, $2\, q(2n + 1, n - 1) = B - A_n$, and $2\, q(2n + 1, n - 2) = \binom{2n + 1}{n - 1} - q(2n + 1, n - 1)$ with $\binom{2n + 1}{n - 1} = \frac{n}{n + 2} B$, we obtain
+\[
+q(2n + 1, n) = \frac{B + g}{3}, \quad q(2n + 1, n - 1) = \frac{2 B - g}{6}, \quad q(2n + 1, n - 2) = \frac{4(n - 1) B + (n + 2) g}{12(n + 2)}.
+\]
+
+Expanding the discriminant gives the polynomial identity
+\begin{equation}
+\begin{aligned}
+36(n + 2)\bigl(2\, q(2n + 1, n)\, q(2n + 1, n - 2) &- q(2n + 1, n - 1)^2\bigr) \\
+&= 4(n - 4) B^2 + 2(7 n + 2) B g + (n + 2) g^2.
+\end{aligned}
+\end{equation}
+
+For $n = 3$, $(q(7, 3), q(7, 2), q(7, 1)) = (13, 11, 5)$ satisfies $11^2 = 121 < 130 = 2 \cdot 13 \cdot 5$; for every $n \ge 4$, $n - 4 \ge 0$, $B > 0$, and $g > 0$, so the right-hand side of (62) is strictly positive.
+
+For (9), fix $n \ge 4$ and set $B' = \binom{2n - 1}{n - 1} > 0$ and $g' = g_{n-1} > 0$ (since $n - 1 \ge 3$). Applying the odd-row formulae at $n - 1$, the Pascal relations $q(2n, n - 1) = q(2n - 1, n - 1) + q(2n - 1, n - 2)$ and $q(2n, n - 2) = q(2n - 1, n - 2) + q(2n - 1, n - 3)$, and $2\, q(2n, n - 3) = \binom{2n}{n - 2} - q(2n, n - 2)$ with $\binom{2n}{n - 2} = \frac{2 n (n - 1)}{(n + 1)(n + 2)} B'$ yields
+\[
+q(2n, n - 1) = \frac{4 B' + g'}{6}, \qquad q(2n, n - 2) = \frac{4(2 n - 1) B' - (n + 1) g'}{12(n + 1)},
+\]
+\[
+q(2n, n - 3) = \frac{4(4 n^2 - 9 n + 2) B' + (n + 1)(n + 2) g'}{24(n + 1)(n + 2)}.
+\]
+
+Expanding the discriminant gives
+\begin{equation}
+\begin{aligned}
+144(n + 1)^2 (n + 2)\bigl(&2\, q(2n, n - 1)\, q(2n, n - 3) - q(2n, n - 2)^2\bigr) \\
+&= 16(4 n^3 - 14 n^2 - 7 n + 2) B'^2 + 8(n + 1)(7 n^2 - 3 n + 2) B' g' \\
+&\quad + (n + 1)^2 (n + 2) g'^2.
+\end{aligned}
+\end{equation}
+
+For every $n \ge 4$, we have $4 n^3 - 14 n^2 - 7 n + 2 = (n - 4)(4 n^2 + 2 n + 1) + 6 \ge 6 > 0$ and $7 n^2 - 3 n + 2 > 0$, so the right-hand side of (63) is strictly positive.
+\end{proof}
+
+\subsection{Proofs of Theorems~1.4 and 1.5}
+
+\begin{proof}[Proof of Theorem~1.4]
+For $n \ge 1$, realize the root system $P(A_n)$ in the ambient space $M = N = \mathbb{Q}^{n+1}$ (or its trace-zero hyperplane) with standard basis $\varepsilon_0, \dots, \varepsilon_n$, index set $\iota = \{(i, j) \in \{0, \dots, n\}^2 : i \ne j\}$ of cardinality $n(n + 1)$, and roots $\alpha_{i, j} = \alpha_{i, j}^{\vee} = \varepsilon_i - \varepsilon_j$ paired by the standard dot product. Restriction to the root and coroot span $\mathbb{Q}\Phi = \{y \in \mathbb{Q}^{n+1} : \sum_{k=0}^n y_k = 0\}$ gives a reduced crystallographic irreducible root system with base $\Delta = \{\alpha_{k, k+1} : 0 \le k < n\}$ of cardinality $n$, positive roots $\Phi^+ = \{\alpha_{i, j} : 0 \le i < j \le n\}$, and Weyl group $W(A_n) \cong \mathfrak{S}_{n+1}$ acting by $\sigma(\alpha_{i, j}) = \alpha_{\sigma(i), \sigma(j)}$. Since $\alpha_{i, j} = \sum_{k=i}^{j-1} \alpha_{k, k+1}$, the first simple root $p = \alpha_{0, 1}$ has coordinate $1$ on $R^+(P_1) = \{\alpha_{0, j} : 1 \le j \le n\}$ and $0$ on all remaining positive roots, so $p$ is cominuscule. An element $\sigma \in \mathfrak{S}_{n+1}$ belongs to $W^{P_1}$ if and only if $\sigma(1) < \sigma(2) < \dots < \sigma(n)$, which is uniquely determined by $d = \sigma(0) \in \{0, 1, \dots, n\}$: explicitly, $\sigma_d = s_d s_{d-1} \dots s_1$ (with $s_k = s_{\alpha_{k-1, k}}$) has $I(\sigma_d) = \{\alpha_{0, 1}, \dots, \alpha_{0, d}\}$, length $\ell(\sigma_d) = d$, and $|W^{P_1}| = n + 1$.
+
+Set $h = D_{\varepsilon_0} \in \mathcal{W}$, where $\varepsilon_0$ pairs to $1$ with $\alpha_{0, 1}^{\vee}$ and to $0$ with $\alpha_{k, k+1}^{\vee}$ for $1 \le k < n$. For $1 \le m \le n$, the unique lower cover of $\sigma_m$ in $W^{P_1}$ is $\sigma_{m-1} = \sigma_m s_{\alpha_{0, m}}$, with $\varepsilon_0(\alpha_{0, m}^{\vee}) = 1$, so $\overline{h}(e_{\sigma_m}) = e_{\sigma_{m-1}}$ and $\overline{h}^r(e_{\sigma_d}) = e_{\sigma_{d-r}}$ for $0 \le r \le d$ (and $0$ for $r > d$). Fix $0 \le d \le n$ and restrict to the root subsystem $A_d$ on $\{\varepsilon_0, \dots, \varepsilon_d\}$, in which $\sigma_d$ has full inversion set $I(\sigma_d) = \{\alpha_{0, 1}, \dots, \alpha_{0, d}\}$. Every simple reflection of $A_d$ permutes the $d + 1$ functionals $\{\varepsilon_0, \varepsilon_1, \dots, \varepsilon_d\}$, while $D_{\varepsilon_0} + D_{\varepsilon_1} + \dots + D_{\varepsilon_d} = 0$ on $\mathbb{Q}[W(A_d)]$, so the positive-degree elementary symmetric operators $e_s(D_{\varepsilon_0}, \dots, D_{\varepsilon_d})$ ($1 \le s \le d$) vanish on $\mathbb{Q}[W(A_d)]$ by the same right-ascent commutation induction as in Proposition~2.2 (every simple reflection of $A_d$ transposes two adjacent functionals $\varepsilon_k, \varepsilon_{k+1}$, fixing all symmetric power sums). From $e_s(D_{\varepsilon_0}, \dots, D_{\varepsilon_d}) = e_s(D_{\varepsilon_1}, \dots, D_{\varepsilon_d}) + h\, e_{s-1}(D_{\varepsilon_1}, \dots, D_{\varepsilon_d}) = 0$ for $1 \le s \le d$, induction on $s$ gives $e_s(-D_{\varepsilon_1}, \dots, -D_{\varepsilon_d}) = (-1)^s e_s(D_{\varepsilon_1}, \dots, D_{\varepsilon_d}) = h^s$ for all $0 \le s \le d$. Expanding $\prod_{j=1}^d (1 + h - D_{\varepsilon_j}) = \sum_{s=0}^d (1 + h)^{d-s} e_s(-D_{\varepsilon_1}, \dots, -D_{\varepsilon_d})$ yields
+\begin{equation}
+\prod_{j=1}^d (1 + D_{\alpha_{0, j}}) = \sum_{s=0}^d (1 + h)^{d-s} h^s = (1 + h)^{d+1} - h^{d+1} = \sum_{r=0}^d \binom{d + 1}{r} h^r
+\end{equation}
+
+in $\mathrm{End}_{\mathbb{Q}}(\mathbb{Q}[W(A_d)^{P_1}])$, since $\sum_{s=0}^d (1 + h)^{d-s} h^s = \bigl((1 + h) - h\bigr) \sum_{s=0}^d (1 + h)^{d-s} h^s = (1 + h)^{d+1} - h^{d+1}$ and $h^{d+1} = 0$ on $\mathbb{Q}[W(A_d)^{P_1}]$. Applying (64) to $e_{\sigma_d}$ and setting $j = d - r$ yields $\mathrm{matherClass}(b, p, \sigma_d) = \sum_{j=0}^d \binom{d + 1}{d - j} e_{\sigma_j} = \sum_{j=0}^d \binom{d + 1}{j + 1} e_{\sigma_j}$. Consequently $M_{\sigma_d}(x) = \sum_{j=0}^d \binom{d + 1}{j + 1} x^j$. Strict positivity $\binom{d + 1}{j + 1} > 0$ is immediate, log-concavity reads
+\[
+\binom{d + 1}{j + 1}^2 - \binom{d + 1}{j}\binom{d + 1}{j + 2} = \frac{d + 2}{(j + 2)(d - j + 1)} \binom{d + 1}{j + 1}^2 > 0
+\]
+
+for all $1 \le j \le d - 1$, and unimodality follows with mode $m = \lfloor d/2 \rfloor$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.5]
+The combinatorial assertions on $q(N, k)$ are established in Proposition~5.1.
+
+We treat the root pairings $P(B_n)$ ($n \ge 2$) and $P(D_n)$ ($n \ge 3$) uniformly on $M = N = \mathbb{Q}^n$ with standard orthonormal basis $\varepsilon_0, \dots, \varepsilon_{n-1}$:
+\begin{itemize}
+\item In type $D_n$ ($n \ge 3$), $\Phi(D_n) = \{\pm \varepsilon_i \pm \varepsilon_j : 0 \le i < j < n\}$ has cardinality $4 \binom{n}{2} = 2 n(n - 1)$, with equal coroots $\alpha^{\vee} = \alpha$, base $\Delta(D_n) = \{\varepsilon_0 - \varepsilon_1, \dots, \varepsilon_{n-2} - \varepsilon_{n-1}, \varepsilon_{n-2} + \varepsilon_{n-1}\}$ of cardinality $n$, positive roots $\{\varepsilon_i \pm \varepsilon_j : 0 \le i < j < n\}$, and cominuscule root $p = \varepsilon_0 - \varepsilon_1$ having $R^+(P_1) = \{\varepsilon_0 \pm \varepsilon_j : 1 \le j < n\}$ of size $2 n - 2 = \dim_{\mathbb{C}}(Q^{2n-2})$. The Weyl group $W(D_n)$ consists of even-signed permutations of $\varepsilon_0, \dots, \varepsilon_{n-1}$ of order $2^{n-1} n!$, and $W(D_n)^{P_1}$ has cardinality $2 n$, determined by the image $w(\varepsilon_0) \in \{\pm \varepsilon_0, \dots, \pm \varepsilon_{n-1}\}$: one element $w_d$ of each length $d \in \{0, \dots, n - 2\}$ (with $w_d(\varepsilon_0) = \varepsilon_d$), two distinct elements $w_+ \ne w_-$ of length $n - 1$ (with $w_+(\varepsilon_0) = \varepsilon_{n-1}$ and $w_-(\varepsilon_0) = -\varepsilon_{n-1}$, differing by the last two signs), and one element $w_d$ of each length $d \in \{n, \dots, 2n - 2\}$ (with $w_d(\varepsilon_0) = -\varepsilon_{2n - 2 - d}$, ending at $w_{\mathrm{top}} = w_{2n-2}$ with $w_{\mathrm{top}}(\varepsilon_0) = -\varepsilon_0$).
+\item In type $B_n$ ($n \ge 2$), $\Phi(B_n) = \Phi(D_n) \sqcup \{\pm \varepsilon_i : 0 \le i < n\}$ has cardinality $2 n(n - 1) + 2 n = 2 n^2$, with coroots $(\pm \varepsilon_i \pm \varepsilon_j)^{\vee} = \pm \varepsilon_i \pm \varepsilon_j$ and $(\pm \varepsilon_i)^{\vee} = \pm 2 \varepsilon_i$, base $\Delta(B_n) = \{\varepsilon_0 - \varepsilon_1, \dots, \varepsilon_{n-2} - \varepsilon_{n-1}, \varepsilon_{n-1}\}$ of cardinality $n$ (note the non-simply-laced pairing $\langle \varepsilon_{n-2} - \varepsilon_{n-1}, \varepsilon_{n-1}^{\vee} \rangle = -2$), positive roots $\{\varepsilon_i \pm \varepsilon_j : 0 \le i < j < n\} \sqcup \{\varepsilon_i : 0 \le i < n\}$, and cominuscule root $p = \varepsilon_0 - \varepsilon_1$ having $R^+(P_1) = \{\varepsilon_0 \pm \varepsilon_j : 1 \le j < n\} \sqcup \{\varepsilon_0\}$ of size $2 n - 1 = \dim_{\mathbb{C}}(Q^{2n-1})$ (note that $\varepsilon_0 = \sum_{k=0}^{n-1} \alpha_k$ has $p$-coordinate $1$, whereas its dual coroot $2 \varepsilon_0$ has $\alpha_0^{\vee}$-coordinate $2$, reflecting that $B_n/P_1$ is cominuscule and not minuscule). The Weyl group $W(B_n)$ consists of all signed permutations of order $2^n n!$, and $W(B_n)^{P_1}$ is a linear chain $w_0 < w_1 < \dots < w_{2n-1} = w_{\mathrm{top}}$ of cardinality $2 n$, with $\ell(w_d) = d$, $w_d(\varepsilon_0) = \varepsilon_d$ for $0 \le d < n$, and $w_d(\varepsilon_0) = -\varepsilon_{2n - 1 - d}$ for $n \le d \le 2n - 1$.
+\end{itemize}
+
+In both types, write $D = |R^+(P_1)|$ (so $D = 2 n - 1$ for $B_n$ and $D = 2 n - 2$ for $D_n$) and $N = D + 2$ (so $N = 2 n + 1$ for $B_n$ and $N = 2 n$ for $D_n$), and let $h = D_{\varepsilon_0} \in \mathcal{W}$, since $\varpi_1 = \varepsilon_0$ in both types. We compute the tangent Chern classes $c_k = e_k(R^+(P_1))$ from the signed Weyl orbit $\mathcal{O}_n = \{\varepsilon_0, \varepsilon_1, \dots, \varepsilon_{n-1}\}$: every simple reflection of $B_n$ or $D_n$ permutes $\mathcal{O}_n$ up to signs $\pm 1$, so Proposition~2.2 gives
+\begin{equation}
+h^{2r} + \sum_{j=1}^{n-1} D_{\varepsilon_j}^{2r} = 0 \qquad (r \ge 1).
+\end{equation}
+
+Grouping the paired roots of $R^+(P_1)$ gives, in $\mathcal{W}$,
+\[
+\prod_{j=1}^{n-1} (1 + h - D_{\varepsilon_j})(1 + h + D_{\varepsilon_j}) = \prod_{j=1}^{n-1} \bigl((1 + h)^2 - D_{\varepsilon_j}^2\bigr) = \sum_{s=0}^{n-1} (-1)^s (1 + h)^{2n - 2 - 2s}\, e_s\bigl(D_{\varepsilon_1}^2, \dots, D_{\varepsilon_{n-1}}^2\bigr).
+\]
+
+By Newton's identity (29) and (65), the power sums of $(D_{\varepsilon_1}^2, \dots, D_{\varepsilon_{n-1}}^2)$ are $p_r = -h^{2r}$ for every $r \ge 1$, which gives $e_s(D_{\varepsilon_1}^2, \dots, D_{\varepsilon_{n-1}}^2) = (-1)^s h^{2s}$ for every $s \ge 1$ by induction ($s\, e_s = \sum_{r=1}^s (-1)^{r-1}(-h^{2r})(-1)^{s-r} h^{2(s-r)} = (-1)^s s\, h^{2s}$, extending beyond $s = n - 1$ as $(-1)^s h^{2s}$, with $h^{2n} = 0$ on $\mathbb{Q}[W^{P_1}]$). Consequently, $\prod_{j=1}^{n-1} ((1 + h)^2 - D_{\varepsilon_j}^2) = \sum_{s=0}^{n-1} (1 + h)^{2n - 2 - 2s} h^{2s}$, and multiplying by $(1 + h)^2 - h^2 = 1 + 2 h$ telescopes to $(1 + h)^{2n} - h^{2n}$, with $h^{2n} = 0$ on $\mathbb{Q}[W^{P_1}]$. Multiplying further by the unpaired short-root factor $1 + D_{\varepsilon_0} = 1 + h$ in type $B_n$ gives the unified identity
+\begin{equation}
+(1 + 2 h)\, \mathcal{C}_{P_1} = (1 + h)^N \qquad \text{in } \mathrm{End}_{\mathbb{Q}}\bigl(\mathbb{Q}[W^{P_1}]\bigr).
+\end{equation}
+
+Comparing coefficients of $h^k$ on both sides of (66) yields $c_0 = 1$ and $c_{k+1} + 2 c_k = \binom{N}{k + 1} h^{k+1}$ for $0 \le k < D$, so by induction $c_k = q(N, k)\, h^k$ for all $0 \le k \le D$.
+
+Next compute $\overline{h}^k(e_{w_{\mathrm{top}}})$ by Chevalley's formula (16). In type $B_n$, the unique minimal lower cover $w_m \to w_{m-1}$ has pairing $\varepsilon_0(\alpha_{\beta}^{\vee}) = 1$ for every $m \ne n$, whereas at $m = n$ ($w_n(\varepsilon_0) = -\varepsilon_{n-1} \to w_{n-1}(\varepsilon_0) = +\varepsilon_{n-1}$) the reflecting root is the short root $\beta = \varepsilon_0$ with coroot $\alpha_{\beta}^{\vee} = 2 \varepsilon_0$ and pairing $\varepsilon_0(2 \varepsilon_0) = 2$; hence $\overline{h}^k(e_{w_{\mathrm{top}}}) = e_{w_{2n - 1 - k}}$ for $k \le n - 1$ (i.e., $j = 2n - 1 - k \ge n$) and $\overline{h}^k(e_{w_{\mathrm{top}}}) = 2\, e_{w_{2n - 1 - k}}$ for $n \le k \le 2n - 1$ (i.e., $j < n$). In type $D_n$, all roots have pairing $1$: for $k \le n - 2$ ($j \ge n$), $\overline{h}^k(e_{w_{\mathrm{top}}}) = e_{w_{2n - 2 - k}}$; at $k = n - 1$ ($j = n - 1$), $w_n$ covers both $w_+$ and $w_-$ with weight $1$, so $\overline{h}^{n-1}(e_{w_{\mathrm{top}}}) = e_{w_+} + e_{w_-}$ (total coefficient sum $1 + 1 = 2$); at $k = n$ ($j = n - 2$), both $w_+$ and $w_-$ cover $w_{n-2}$ with weight $1$, giving $\overline{h}^n(e_{w_{\mathrm{top}}}) = 2\, e_{w_{n-2}}$; and for $n < k \le 2n - 2$ ($j < n - 2$), $\overline{h}^k(e_{w_{\mathrm{top}}}) = 2\, e_{w_{2n - 2 - k}}$. Combining with Proposition~2.3(1) and $c_k = q(N, k)\, h^k$ proves both (10) and (11): $a_j = [x^j] M_{w_{\mathrm{top}}}(x) = \varepsilon_n(j)\, q(N, D - j)$ for all $0 \le j \le D$.
+
+From Proposition~5.1(2), $q(N, D - j) > 0$ for all $0 \le j \le D = N - 2$, so $a_j > 0$. Moreover, with $k = D - j$, the sequence $q(N, D - j)$ increases on $0 \le j \le n - 1$ (since $2(D - j) + 2 \ge N$: in type $B_n$, $j \le n - 1$ gives $k = 2n - 1 - j \ge n$ and $2 k + 2 \ge 2n + 2 > 2n + 1 = N$; in type $D_n$, $j \le n - 1$ gives $k = 2n - 2 - j \ge n - 1$ and $2 k + 2 \ge 2n = N$) and strictly decreases on $n - 1 \le j \le D$ (since $2(D - j - 1) + 3 \le N$: in type $B_n$, $j \ge n - 1$ gives $k - 1 = 2n - 2 - j \le n - 1$ and $2(k - 1) + 3 \le 2n + 1 = N$; in type $D_n$, $j \ge n - 1$ gives $k - 1 = 2n - 3 - j \le n - 2$ and $2(k - 1) + 3 \le 2n - 1 < N$). Multiplying $\{q(N, D - j)\}_{j=0}^{n-1}$ by $2$ preserves weak increase on $0 \le j \le n - 1$, preserves $a_{n-1} = 2 q(N, D - n + 1) > q(N, D - n) = a_n$ at the step $j = n - 1 \to n$, and leaves strict decrease on $n \le j \le D$ intact; thus $M_{w_{\mathrm{top}}}(x)$ is unimodal with peak $m = n - 1$ for every $n \ge 2$ in type $B_n$ and every $n \ge 3$ in type $D_n$.
+
+For internal log-concavity at $1 \le j \le D - 1$, compare $a_j^2$ against $a_{j-1} a_{j+1}$:
+\begin{itemize}
+\item If $j \le n - 2$, then $\varepsilon_n(j - 1) = \varepsilon_n(j) = \varepsilon_n(j + 1) = 2$, so $a_j^2 \ge a_{j-1} a_{j+1}$ follows from $4 q(N, k)^2 \ge 4 q(N, k + 1) q(N, k - 1)$ in Proposition~5.1(2).
+\item If $j = n - 1$, then $\varepsilon_n(n - 2) = \varepsilon_n(n - 1) = 2$ and $\varepsilon_n(n) = 1$, so $a_{n-1}^2 = 4 q(N, k)^2 > 2 q(N, k + 1) q(N, k - 1) = a_{n-2} a_n$.
+\item If $j \ge n + 1$, then $\varepsilon_n(j - 1) = \varepsilon_n(j) = \varepsilon_n(j + 1) = 1$, so $a_j^2 \ge a_{j-1} a_{j+1}$ follows again from Proposition~5.1(2).
+\item At the unique remaining index $j = n$, $\varepsilon_n(n - 1) = 2$ and $\varepsilon_n(n) = \varepsilon_n(n + 1) = 1$, so $a_n^2 < a_{n-1} a_{n+1}$ is equivalent to $q(2n + 1, n - 1)^2 < 2 q(2n + 1, n) q(2n + 1, n - 2)$ in type $B_n$ and to $q(2n, n - 2)^2 < 2 q(2n, n - 1) q(2n, n - 3)$ in type $D_n$. For $B_2$ ($N = 5$), $M_{w_{\mathrm{top}}}(x) = 4 + 8 x + 3 x^2 + x^3$ satisfies $3^2 = 9 \ge 8 = 8 \cdot 1$, and for $D_3$ ($N = 6$), $M_{w_{\mathrm{top}}}(x) = 6 + 12 x + 14 x^2 + 4 x^3 + x^4$ satisfies $4^2 = 16 \ge 14 = 14 \cdot 1$; for every $n \ge 3$ in type $B_n$ and every $n \ge 4$ in type $D_n$, Proposition~5.1(3) gives the strict failure (8) and (9). In particular, setting $n = 3$ in (10) gives $(q(7, 5), \dots, q(7, 0)) = (3, 9, 13, 11, 5, 1)$ and $M_{w_{\mathrm{top}}}(x) = 6 + 18 x + 26 x^2 + 11 x^3 + 5 x^4 + x^5$ on $B_3/P_1 = \mathrm{OG}(1, 7)$.
+\end{itemize}
+
+Finally, let $w \in W^{P_1}$ satisfy $d = \ell(w) < n$. In type $B_n$ (for all $0 \le d \le n - 1$) and in type $D_n$ (for $0 \le d \le n - 1$, treating both $w_+$ with reduced word $s_{n-1} \dots s_1$ and $w_-$ with reduced word $s_n s_{n-2} \dots s_1$ by the Dynkin involution exchanging $\varepsilon_{n-1}$ and $-\varepsilon_{n-1}$), the element $w$ is supported strictly inside an $A_d$ simple-root chain of length $d$ containing $p = \alpha_1$ (representing an isotropic projective subspace $\mathbb{P}^d \subset Q^D$), with inversion set $I(w) = \{\varepsilon_0 - \varepsilon_1, \dots, \varepsilon_0 - \varepsilon_d\}$ (replacing $\varepsilon_{n-1}$ by $-\varepsilon_{n-1}$ for $w_-$) and linear Bruhat interval $[1, w]$ isomorphic to that of $\sigma_d$ in $P(A_d)$. By the same chain evaluation as in the proof of Theorem~1.4, $\mathrm{matherClass}(b, p, w) = \sum_{j=0}^d \binom{d + 1}{j + 1} e_{w_j}$ (with $e_{w_{\pm}}$ at $j = n - 1$ when $w = w_{\pm}$), so $M_w(x) = \sum_{j=0}^d \binom{d + 1}{j + 1} x^j$, which is strictly positive, log-concave, and unimodal on $\{0, \dots, d\}$.
+\end{proof}
+
+\subsection{Low-rank examples and concluding remarks}
+
+Table~5 illustrates the transition from log-concavity to unique middle-degree non-log-concavity in Theorem~1.5 across the first four odd and even smooth quadrics.
+
+\begin{table}[htbp]
+\centering
+\caption{Top Mather polynomials $M_{w_{\mathrm{top}}}(x)$ of smooth odd quadrics $Q^{2n-1} = B_n/P_1$ ($2 \le n \le 5$) and smooth even quadrics $Q^{2n-2} = D_n/P_1$ ($3 \le n \le 6$), with their values at $x = 1$, unique mode $m = n - 1$, and middle-degree log-concavity comparison at $j = n$.}
+\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlrll}
+\hline
+Space & $\dim$ & Coefficients $(a_0, a_1, \dots, a_D)$ & $M_{w_{\mathrm{top}}}(1)$ & $a_n^2$ vs.\ $a_{n-1} a_{n+1}$ & LC fail \\
+\hline
+$B_2/P_1 = Q^3$ & $3$ & $(4, 8, 3, 1)$ & $16$ & $9 > 8$ & none \\
+$B_3/P_1 = Q^5$ & $5$ & $(6, 18, 26, 11, 5, 1)$ & $67$ & $121 < 130$ & $\{3\}$ \\
+$B_4/P_1 = Q^7$ & $7$ & $(8, 32, 68, 92, 40, 22, 7, 1)$ & $270$ & $1600 < 2024$ & $\{4\}$ \\
+$B_5/P_1 = Q^9$ & $9$ & $(10, 50, 140, 260, 332, 148, 91, 37, 9, 1)$ & $1078$ & $21904 < 30212$ & $\{5\}$ \\
+$D_3/P_1 = Q^4$ & $4$ & $(6, 12, 14, 4, 1)$ & $37$ & $16 > 14$ & none \\
+$D_4/P_1 = Q^6$ & $6$ & $(8, 24, 44, 48, 16, 6, 1)$ & $147$ & $256 < 288$ & $\{4\}$ \\
+$D_5/P_1 = Q^8$ & $8$ & $(10, 40, 100, 160, 172, 62, 29, 8, 1)$ & $582$ & $3844 < 4988$ & $\{5\}$ \\
+$D_6/P_1 = Q^{10}$ & $10$ & $(12, 60, 190, 400, 592, 628, 239, 128, 46, 10, 1)$ & $2306$ & $57121 < 80384$ & $\{6\}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Comparing Theorems~1.2, 1.4, and 1.5 highlights three natural refinements of the unimodality landscape for cominuscule Schubert varieties. First, on the smooth ambient spaces $G/P = X_{w_0^P}$ themselves, unimodality of $M_{w_0^P}(x)$ persists for $E_7/P_7$ (Theorem~1.2(2)), for all projective spaces $\mathbb{P}^n = A_n/P_1$ (Theorem~1.4), and for all smooth odd and even quadrics $B_n/P_1$ and $D_n/P_1$ (Theorem~1.5), even when log-concavity fails at up to five interior indices on $E_7/P_7$ and at $j = n$ on every quadric of dimension at least $5$; determining the unimodality status of the ambient tangent Chern polynomial $M_{w_0^P}(x)$ across all Grassmannians $\mathrm{Gr}(k, n + 1)$, Lagrangian Grassmannians $\mathrm{LG}(n, 2n)$, maximal orthogonal Grassmannians $\mathrm{OG}(n, 2n)$, and the Cayley plane $E_6/P_1$ remains a natural open problem. Second, for Grassmannians $\mathrm{Gr}(k, n + 1)$ of arbitrary rank, both Conjecture~8.9(a) (unimodality) and Conjecture~8.9(b) (log-concavity) of \cite{ref22} remain open beyond the projective-space case $k = 1$ established in Theorem~1.4. Third, determining the complete family of cominuscule spaces $G/P$ for which every Schubert variety $X_w$ ($w \in W^P$) has a unimodal Mather polynomial, in particular across the classical series $\mathrm{Gr}(k, n + 1)$, $\mathrm{LG}(n, 2n)$, and $\mathrm{OG}(n, 2n)$, the singular super-middle quadric Schubert varieties of dimensions $n \le \ell(w) < D$ in $B_n/P_1$ and $D_n/P_1$, and the remaining exceptional minuscule space $E_6/P_1$, would isolate the exact boundary between the classical regime and the non-unimodality phenomenon discovered here on $E_7/P_7$.
+
+\section{Formal Verification Summary}
+
+All definitions, intermediate algebraic identities, and main theorems of this paper have been machine-checked end-to-end from standard foundational axioms (propositional extensionality, classical choice, and quotient soundness), with zero unproved assumptions, in the accompanying formalization \leandecl{Arxiv200604842.lean}. Table~6 lists all thirty exported declarations (eighteen definitions and twelve theorems) in strictly ascending source-line order together with the corresponding results in Sections~1--5.
+
+\begin{table}[htbp]
+\centering
+\caption{Exported declarations in \leandecl{Arxiv200604842.lean} and corresponding mathematical statements.}
+\small
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llp{2.35in}}
+\hline
+Declaration & Source line & Mathematical content \\
+\hline
+\leandecl{IsCominuscule} & \leandecl{Arxiv200604842.lean\#L16} & Cominuscule simple root $p \in \Delta$ ($c_p(i) \in \{0, 1\}$ on $\Phi^+$) \\
+\leandecl{inversionSet} & \leandecl{Arxiv200604842.lean\#L22} & Positive inversion set $I(w)$ in (14) \\
+\leandecl{weylLength} & \leandecl{Arxiv200604842.lean\#L27} & Coxeter length $\ell(w) = \lvert I(w) \rvert$ in (14) \\
+\leandecl{IsMinCosetRep} & \leandecl{Arxiv200604842.lean\#L33} & Minimal parabolic coset predicate $w \in W^P$ in (15) \\
+\leandecl{chevalleyCap} & \leandecl{Arxiv200604842.lean\#L39} & Integral Chevalley first-Chern-class operator on $\mathbb{Z}[W]$ \\
+\leandecl{chernListCap} & \leandecl{Arxiv200604842.lean\#L50} & Fold product $\prod_{a \in L} (1 + \mathrm{chevalleyCap}(b, a))$ \\
+\leandecl{parabolicPush} & \leandecl{Arxiv200604842.lean\#L56} & Proper pushforward $\pi_* : \mathbb{Z}[W] \to \mathbb{Z}[W]$ onto $W^P$ \\
+\leandecl{matherClass} & \leandecl{Arxiv200604842.lean\#L66} & Cominuscule Schubert Mather class in (2) \\
+\leandecl{schubertPolynomial} & \leandecl{Arxiv200604842.lean\#L72} & Degree-generating polynomial $\sum_v c_v x^{\ell(v)} \in \mathbb{Z}[x]$ \\
+\leandecl{matherPolynomial} & \leandecl{Arxiv200604842.lean\#L77} & Schubert Mather polynomial $M_w(x)$ in (3) \\
+\leandecl{HasPositiveCoeffs} & \leandecl{Arxiv200604842.lean\#L82} & Strict coefficient positivity on $\{0, \dots, d\}$ \\
+\leandecl{IsUnimodal} & \leandecl{Arxiv200604842.lean\#L87} & Unimodality on $\{0, \dots, d\}$ \\
+\leandecl{IsLogConcave} & \leandecl{Arxiv200604842.lean\#L94} & Internal log-concavity on $\{0, \dots, d\}$ \\
+\leandecl{MihalceaSinghUnimodalityConjecture} & \leandecl{Arxiv200604842.lean\#L100} & Conjecture~1.1 \cite[Conj.~8.9(a)]{ref22} \\
+\leandecl{chevalleyCap\_comm} & \leandecl{Arxiv200604842.lean\#L601} & Proposition~2.1 (commutativity of Chevalley operators) \\
+\leandecl{matherClass\_eq\_of\_perm} & \leandecl{Arxiv200604842.lean\#L609} & Proposition~2.1, equation (17) (permutation invariance) \\
+\leandecl{e7CartanMatrix} & \leandecl{Arxiv200604842.lean\#L7450} & Bourbaki $E_7$ Cartan matrix $C(E_7)$ in (4) \\
+\leandecl{e7W52MatherCoeff} & \leandecl{Arxiv200604842.lean\#L7462} & Exact coefficients $a_0, \dots, a_{24}$ of $M_{w_{52}}(x)$ (Table~3) \\
+\leandecl{e7W0MatherCoeff} & \leandecl{Arxiv200604842.lean\#L7494} & Exact coefficients $b_0, \dots, b_{27}$ of $M_{w_0^{P_7}}(x)$ (Table~4) \\
+\leandecl{exists\_e7\_freudenthal\_counterexample} & \leandecl{Arxiv200604842.lean\#L7537} & Theorem~1.2 (full $E_7/P_7$ theorem for $w_{52}$ and $w_0^{P_7}$) \\
+\leandecl{not\_mihalceaSinghUnimodalityConjecture} & \leandecl{Arxiv200604842.lean\#L7633} & Corollary~1.3 (disproof of Conjecture~1.1) \\
+\leandecl{quadricChernCoeff} & \leandecl{Arxiv200604842.lean\#L7642} & Quadric tangent Chern coefficient $q(N, k)$ in (6) \\
+\leandecl{quadricChernCoeff\_eq\_alternating\_sum} & \leandecl{Arxiv200604842.lean\#L7647} & Proposition~5.1(1) (alternating binomial sum) \\
+\leandecl{quadricChernCoeff\_pascal} & \leandecl{Arxiv200604842.lean\#L7655} & Proposition~5.1(1) (Pascal recurrence) \\
+\leandecl{quadricChernCoeff\_pos\_and\_logConcave} & \leandecl{Arxiv200604842.lean\#L7666} & Proposition~5.1(2) (positivity, log-concavity, and mode) \\
+\leandecl{quadricChernCoeff\_logConcave\_failure} & \leandecl{Arxiv200604842.lean\#L7738} & Proposition~5.1(3), inequalities (8) and (9) \\
+\leandecl{typeA\_projective\_mather\_classification} & \leandecl{Arxiv200604842.lean\#L8142} & Theorem~1.4 (all Schubert varieties in $\mathbb{P}^n = A_n/P_1$) \\
+\leandecl{typeB\_odd\_quadric\_mather\_classification} & \leandecl{Arxiv200604842.lean\#L9386} & Theorem~1.5(1): odd quadrics $B_n/P_1$ ($n \ge 2$) \\
+\leandecl{typeB3\_og17\_top\_matherPolynomial} & \leandecl{Arxiv200604842.lean\#L9419} & Theorem~1.5(1) at $n = 3$ ($\mathrm{OG}(1, 7) = B_3/P_1$) \\
+\leandecl{typeD\_even\_quadric\_mather\_classification} & \leandecl{Arxiv200604842.lean\#L9442} & Theorem~1.5(2): even quadrics $D_n/P_1$ ($n \ge 3$) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1} K.~Adiprasito, J.~Huh, and E.~Katz, \emph{Hodge theory for combinatorial geometries}, Ann.\ of Math.\ (2) \textbf{188} (2018), no.~2, 381--452. \url{https://doi.org/10.4007/annals.2018.188.2.1}
+
+\bibitem{ref2} P.~Aluffi, \emph{Trim resolutions, stringy and Mather classes, and IC characteristic cycles}, Proc.\ Amer.\ Math.\ Soc.\ (2026), published online. \url{https://doi.org/10.1090/proc/17822}
+
+\bibitem{ref3} P.~Aluffi and L.~C.~Mihalcea, \emph{Chern classes of Schubert cells and varieties}, J.\ Algebraic Geom.\ \textbf{18} (2009), no.~1, 63--100. \url{https://doi.org/10.1090/S1056-3911-08-00482-7}
+
+\bibitem{ref4} P.~Aluffi and L.~C.~Mihalcea, \emph{Chern--Schwartz--MacPherson classes for Schubert cells in flag manifolds}, Compos.\ Math.\ \textbf{152} (2016), no.~12, 2603--2625. \url{https://doi.org/10.1112/S0010437X16007685}
+
+\bibitem{ref5} P.~Aluffi, L.~C.~Mihalcea, J.~Sch\"urmann, and C.~Su, \emph{Shadows of characteristic cycles, Verma modules, and positivity of Chern--Schwartz--MacPherson classes of Schubert cells}, Duke Math.\ J.\ \textbf{172} (2023), no.~17, 3257--3320. \url{https://doi.org/10.1215/00127094-2022-0101}
+
+\bibitem{ref6} P.~Aluffi, L.~C.~Mihalcea, J.~Sch\"urmann, and C.~Su, \emph{From motivic Chern classes of Schubert cells to their Hirzebruch and CSM classes}, in \emph{Singularities and Their Interaction with Geometry and Low Dimensional Topology}, Contemp.\ Math., vol.~804, Amer.\ Math.\ Soc., Providence, RI, 2024, pp.~1--52. \url{https://doi.org/10.1090/conm/804/16110}
+
+\bibitem{ref7} I.~N.~Bernstein, I.~M.~Gel'fand, and S.~I.~Gel'fand, \emph{Schubert cells and cohomology of the spaces $G/P$}, Russian Math.\ Surveys \textbf{28} (1973), no.~3, 1--26. \url{https://doi.org/10.1070/RM1973v028n03ABEH001557}
+
+\bibitem{ref8} B.~D.~Boe and J.~H.~G.~Fu, \emph{Characteristic cycles in Hermitian symmetric spaces}, Canad.\ J.\ Math.\ \textbf{49} (1997), no.~3, 417--467. \url{https://doi.org/10.4153/CJM-1997-021-7}
+
+\bibitem{ref9} A.~Borel, \emph{Sur la cohomologie des espaces fibr\'es principaux et des espaces homog\`enes de groupes de Lie compacts}, Ann.\ of Math.\ (2) \textbf{57} (1953), no.~1, 115--207. \url{https://doi.org/10.2307/1969728}
+
+\bibitem{ref10} N.~Bourbaki, \emph{Lie Groups and Lie Algebras. Chapters 4--6}, Elements of Mathematics, Springer-Verlag, Berlin, 2002. \url{https://doi.org/10.1007/978-3-540-89394-3}
+
+\bibitem{ref11} C.~Chevalley, \emph{Sur les d\'ecompositions cellulaires des espaces $G/B$}, in \emph{Algebraic Groups and Their Generalizations: Classical Methods}, Proc.\ Sympos.\ Pure Math., vol.~56, Part~1, Amer.\ Math.\ Soc., Providence, RI, 1994, pp.~1--23. \url{https://doi.org/10.1090/pspum/056.1/1278698}
+
+\bibitem{ref12} M.~Demazure, \emph{D\'esingularisation des vari\'et\'es de Schubert g\'en\'eralis\'ees}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{7} (1974), no.~1, 53--88. \url{https://doi.org/10.24033/asens.1261}
+
+\bibitem{ref13} J.~S.~Frame, \emph{The classes and representations of the groups of $27$ lines and $28$ bitangents}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{32} (1951), 83--119. \url{https://doi.org/10.1007/BF02417955}
+
+\bibitem{ref14} W.~Fulton, \emph{Intersection Theory}, 2nd ed., Ergeb.\ Math.\ Grenzgeb.\ (3), vol.~2, Springer-Verlag, Berlin, 1998. \url{https://doi.org/10.1007/978-1-4612-1700-8}
+
+\bibitem{ref15} J.~Huh, \emph{Positivity of Chern classes of Schubert cells and varieties}, J.\ Algebraic Geom.\ \textbf{25} (2016), no.~1, 177--199. \url{https://doi.org/10.1090/jag/646}
+
+\bibitem{ref16} J.~E.~Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge Stud.\ Adv.\ Math., vol.~29, Cambridge Univ.\ Press, Cambridge, 1990. \url{https://doi.org/10.1017/CBO9780511623646}
+
+\bibitem{ref17} A.~Iliev and L.~Manivel, \emph{Severi varieties and their varieties of reductions}, J.\ Reine Angew.\ Math.\ \textbf{585} (2005), 93--139. \url{https://doi.org/10.1515/crll.2005.2005.585.93}
+
+\bibitem{ref18} M.~Jeon, \emph{Mather classes of Schubert varieties via small resolutions}, Math.\ Res.\ Lett.\ \textbf{30} (2023), no.~2, 463--507. \url{https://doi.org/10.4310/MRL.2023.v30.n2.a6}
+
+\bibitem{ref19} B.~F.~Jones, \emph{Singular Chern classes of Schubert varieties via small resolution}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2010} (2010), no.~8, 1371--1416. \url{https://doi.org/10.1093/imrn/rnp174}
+
+\bibitem{ref20} P.~LeVan and C.~Raicu, \emph{Euler obstructions for the Lagrangian Grassmannian}, Algebr.\ Comb.\ \textbf{5} (2022), no.~2, 299--318. \url{https://doi.org/10.5802/alco.211}
+
+\bibitem{ref21} R.~D.~MacPherson, \emph{Chern classes for singular algebraic varieties}, Ann.\ of Math.\ (2) \textbf{100} (1974), no.~2, 423--432. \url{https://doi.org/10.2307/1971080}
+
+\bibitem{ref22} L.~C.~Mihalcea and R.~Singh, \emph{Mather classes and conormal spaces of Schubert varieties in cominuscule spaces}, Algebr.\ Geom.\ \textbf{10} (2023), no.~5, 554--575. \url{https://doi.org/10.14231/ag-2023-019}
+
+\bibitem{ref23} L.~C.~Mihalcea and R.~Singh, \emph{Characteristic cycles of IH sheaves of simply laced minuscule Schubert varieties are irreducible}, Exp.\ Math.\ \textbf{35} (2026), no.~2, 371--380. \url{https://doi.org/10.1080/10586458.2025.2471938}
+
+\bibitem{ref24} N.~Perrin, \emph{Small resolutions of minuscule Schubert varieties}, Compos.\ Math.\ \textbf{143} (2007), no.~5, 1255--1312. \url{https://doi.org/10.1112/S0010437X07002734}
+
+\bibitem{ref25} R.~P.~Stanley, \emph{Log-concave and unimodal sequences in algebra, combinatorics, and geometry}, Ann.\ New York Acad.\ Sci.\ \textbf{576} (1989), no.~1, 500--535. \url{https://doi.org/10.1111/j.1749-6632.1989.tb16434.x}
+
+\bibitem{ref26} A.~V.~Zelevinskii, \emph{Small resolutions of singularities of Schubert varieties}, Funct.\ Anal.\ Appl.\ \textbf{17} (1983), no.~2, 142--144. \url{https://doi.org/10.1007/BF01083143}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv200604842.chevalleyCap_comm",
+    "Arxiv200604842.matherClass_eq_of_perm",
+    "Arxiv200604842.exists_e7_freudenthal_counterexample",
+    "Arxiv200604842.not_mihalceaSinghUnimodalityConjecture",
+    "Arxiv200604842.quadricChernCoeff_eq_alternating_sum",
+    "Arxiv200604842.quadricChernCoeff_pascal",
+    "Arxiv200604842.quadricChernCoeff_pos_and_logConcave",
+    "Arxiv200604842.quadricChernCoeff_logConcave_failure",
+    "Arxiv200604842.typeA_projective_mather_classification",
+    "Arxiv200604842.typeB_odd_quadric_mather_classification",
+    "Arxiv200604842.typeB3_og17_top_matherPolynomial",
+    "Arxiv200604842.typeD_even_quadric_mather_classification"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

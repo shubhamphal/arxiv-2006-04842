@@ -1,0 +1,501 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2006-04842"
+  description: >
+    Complete Lean 4 and Mathlib formalization resolving Conjecture 9.9(a) (Section 9.3, p. 26 of
+    arXiv:2006.04842, published as Conjecture 8.9(a), Section 8.3, p. 570 in Algebraic Geometry
+    10 (2023), no. 5, 554-575) of Leonardo C. Mihalcea and Rahul Singh in the negative, together
+    with the parallel Chern-Schwartz-MacPherson unimodality conjecture (Conjecture 8.1(a),
+    Contemporary Mathematics 804 (2024), 1-52) of Paolo Aluffi, Leonardo C. Mihalcea, Jorg
+    Schurmann, and Changjian Su. From a single Mathlib import
+    (Mathlib.LinearAlgebra.RootSystem.Base), we formalize cominuscule Schubert Mather classes and
+    Mather polynomials over arbitrary finite reduced crystallographic irreducible root pairings,
+    construct the E_7 root system (126 roots, |W(E_7)^{P_7}| = 56), and prove that the unique
+    length-24 singular Schubert variety X_{w_{52}} in the 27-dimensional minuscule Freudenthal
+    variety E_7/P_7 has degree-24 Mather polynomial with strictly positive coefficients, strict
+    interior valley a_9 = 16264930 > a_{10} = 15872865 < a_{11} = 16960704 (hence non-unimodal),
+    and internal log-concavity failure set {6, 10, 19}, while the smooth ambient variety E_7/P_7
+    has strictly positive unimodal degree-27 Mather polynomial with unique peak b_{11} = 63010890
+    and internal log-concavity failure set {6, 10, 17, 19, 23}. We also establish complete Mather
+    polynomial and log-concavity classifications across all projective spaces P^n = A_n/P_1
+    (n >= 1), smooth odd quadrics Q^{2n-1} = B_n/P_1 (n >= 2, including OG(1, 7) = B_3/P_1), and
+    smooth even quadrics Q^{2n-2} = D_n/P_1 (n >= 3).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.AG"
+    - "math.CO"
+    - "math.RT"
+  msc2020:
+    - "14M15"
+    - "14C17"
+    - "05E14"
+    - "17B25"
+    - "20F55"
+    - "32S60"
+
+sources:
+  - title: "Non-Unimodality of Schubert Mather Polynomials on the Freudenthal Variety and Log-Concavity Dichotomy on Smooth Quadrics"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2006_04842.pdf"
+    relationship: "other"
+    note: >
+      Accompanying self-contained 27-page AMS paper (LaTeX source at paper/arxiv_2006_04842.tex)
+      proving non-unimodality of the degree-24 Schubert Mather polynomial M_{w_{52}}(x) on the
+      27-dimensional minuscule Freudenthal variety E_7/P_7 (disproving Conjecture 8.9(a) / preprint
+      Conjecture 9.9(a) of Mihalcea and Singh and Conjecture 8.1(a) of Aluffi, Mihalcea, Schurmann,
+      and Su), unimodality and exact internal log-concavity failure set {6, 10, 17, 19, 23} of the
+      degree-27 ambient Mather polynomial M_{w_0}(x) on E_7/P_7, and all-rank Mather polynomial and
+      log-concavity classifications for P^n = A_n/P_1, Q^{2n-1} = B_n/P_1, and Q^{2n-2} = D_n/P_1,
+      aligned 1-to-1 with all 18 public definitions and 12 exported theorems of Arxiv200604842.lean.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Mather classes and conormal spaces of Schubert varieties in cominuscule spaces"
+    authors:
+      - "Leonardo C. Mihalcea"
+      - "Rahul Singh"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2006.04842"
+    relationship: "background"
+    note: >
+      arXiv:2006.04842 (submitted June 8, 2020); proves the cominuscule Schubert Mather class
+      conormal-bundle pushforward formula and states Conjecture 9.9(a) (Section 9.3, p. 26) on
+      strict positivity and unimodality of Mather polynomials M_w across all cominuscule spaces.
+  - title: "Mather classes and conormal spaces of Schubert varieties in cominuscule spaces"
+    authors:
+      - "Leonardo C. Mihalcea"
+      - "Rahul Singh"
+    type: "paper"
+    location: "https://doi.org/10.14231/ag-2023-019"
+    relationship: "background"
+    note: >
+      Algebraic Geometry 10 (2023), no. 5, 554-575; published version of arXiv:2006.04842 proving
+      Corollary 5.3, giving the OG(1, 7) = B_3/P_1 non-log-concave example in Section 8, and
+      posing Conjecture 8.9(a) (Section 8.3, p. 570).
+  - title: "From motivic Chern classes of Schubert cells to their Hirzebruch and CSM classes"
+    authors:
+      - "Paolo Aluffi"
+      - "Leonardo C. Mihalcea"
+      - "Jorg Schurmann"
+      - "Changjian Su"
+    type: "paper"
+    location: "https://doi.org/10.1090/conm/804/16110"
+    relationship: "background"
+    note: >
+      Contemporary Mathematics, vol. 804, American Mathematical Society, Providence, RI, 2024,
+      pp. 1-52; formulates the companion unimodality conjecture (Conjecture 8.1(a)) for
+      Chern-Schwartz-MacPherson polynomials of cominuscule Schubert varieties.
+  - title: "Characteristic cycles of IH sheaves of simply laced minuscule Schubert varieties are irreducible"
+    authors:
+      - "Leonardo C. Mihalcea"
+      - "Rahul Singh"
+    type: "paper"
+    location: "https://doi.org/10.1080/10586458.2025.2471938"
+    relationship: "background"
+    note: >
+      Experimental Mathematics 35 (2026), no. 2, 371-380; establishes irreducibility of
+      intersection-homology characteristic cycles and equality c_SM(X_w) = c_Ma(X_w) for all
+      Schubert varieties in simply laced minuscule spaces including E_7/P_7.
+  - title: "Hodge theory for combinatorial geometries"
+    authors:
+      - "K. Adiprasito"
+      - "J. Huh"
+      - "E. Katz"
+    type: "paper"
+    location: "https://doi.org/10.4007/annals.2018.188.2.1"
+    relationship: "background"
+    note: >
+      Annals of Mathematics (2) 188 (2018), no. 2, 381-452; background on Chow-theoretic
+      log-concavity and unimodality.
+  - title: "Trim resolutions, stringy and Mather classes, and IC characteristic cycles"
+    authors:
+      - "Paolo Aluffi"
+    type: "paper"
+    location: "https://doi.org/10.1090/proc/17822"
+    relationship: "background"
+    note: >
+      Proceedings of the American Mathematical Society (2026), published online; background on
+      Mather classes and intersection-homology characteristic cycles.
+  - title: "Chern classes of Schubert cells and varieties"
+    authors:
+      - "Paolo Aluffi"
+      - "Leonardo C. Mihalcea"
+    type: "paper"
+    location: "https://doi.org/10.1090/S1056-3911-08-00482-7"
+    relationship: "background"
+    note: >
+      Journal of Algebraic Geometry 18 (2009), no. 1, 63-100; background on
+      Chern-Schwartz-MacPherson classes of Schubert cells and varieties.
+  - title: "Chern-Schwartz-MacPherson classes for Schubert cells in flag manifolds"
+    authors:
+      - "Paolo Aluffi"
+      - "Leonardo C. Mihalcea"
+    type: "paper"
+    location: "https://doi.org/10.1112/S0010437X16007685"
+    relationship: "background"
+    note: >
+      Compositio Mathematica 152 (2016), no. 12, 2603-2625; background on Schubert expansions of
+      Chern-Schwartz-MacPherson classes in flag manifolds.
+  - title: "Shadows of characteristic cycles, Verma modules, and positivity of Chern-Schwartz-MacPherson classes of Schubert cells"
+    authors:
+      - "Paolo Aluffi"
+      - "Leonardo C. Mihalcea"
+      - "Jorg Schurmann"
+      - "Changjian Su"
+    type: "paper"
+    location: "https://doi.org/10.1215/00127094-2022-0101"
+    relationship: "background"
+    note: >
+      Duke Mathematical Journal 172 (2023), no. 17, 3257-3320; background on positivity of
+      Chern-Schwartz-MacPherson classes of Schubert cells in generalized flag varieties.
+  - title: "Schubert cells and cohomology of the spaces G/P"
+    authors:
+      - "I. N. Bernstein"
+      - "I. M. Gel'fand"
+      - "S. I. Gel'fand"
+    type: "paper"
+    location: "https://doi.org/10.1070/RM1973v028n03ABEH001557"
+    relationship: "background"
+    note: >
+      Russian Mathematical Surveys 28 (1973), no. 3, 1-26; background on Schubert bases and
+      divided-difference operators on flag varieties.
+  - title: "Characteristic cycles in Hermitian symmetric spaces"
+    authors:
+      - "B. D. Boe"
+      - "J. H. G. Fu"
+    type: "paper"
+    location: "https://doi.org/10.4153/CJM-1997-021-7"
+    relationship: "background"
+    note: >
+      Canadian Journal of Mathematics 49 (1997), no. 3, 417-467; background on characteristic
+      cycles of Schubert varieties in cominuscule spaces.
+  - title: "Sur la cohomologie des espaces fibres principaux et des espaces homogenes de groupes de Lie compacts"
+    authors:
+      - "A. Borel"
+    type: "paper"
+    location: "https://doi.org/10.2307/1969728"
+    relationship: "background"
+    note: >
+      Annals of Mathematics (2) 57 (1953), no. 1, 115-207; background on Weyl-invariant relations
+      in the rational cohomology of homogeneous spaces.
+  - title: "Lie Groups and Lie Algebras. Chapters 4-6"
+    authors:
+      - "N. Bourbaki"
+    type: "book"
+    location: "https://doi.org/10.1007/978-3-540-89394-3"
+    relationship: "background"
+    note: >
+      Elements of Mathematics, Springer-Verlag, Berlin, 2002; standard reference for reduced
+      crystallographic root systems and the Plate VI numbering of type E_7.
+  - title: "Sur les decompositions cellulaires des espaces G/B"
+    authors:
+      - "C. Chevalley"
+    type: "paper"
+    location: "https://doi.org/10.1090/pspum/056.1/1278698"
+    relationship: "background"
+    note: >
+      Proceedings of Symposia in Pure Mathematics, vol. 56, Part 1, American Mathematical Society,
+      Providence, RI, 1994, pp. 1-23; classical Chevalley hyperplane formula on G/B.
+  - title: "Desingularisation des varietes de Schubert generalisees"
+    authors:
+      - "M. Demazure"
+    type: "paper"
+    location: "https://doi.org/10.24033/asens.1261"
+    relationship: "background"
+    note: >
+      Annales Scientifiques de l'Ecole Normale Superieure (4) 7 (1974), no. 1, 53-88; background
+      on Bott-Samelson resolutions and reflection operators on Schubert classes.
+  - title: "The classes and representations of the groups of 27 lines and 28 bitangents"
+    authors:
+      - "J. S. Frame"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF02417955"
+    relationship: "background"
+    note: >
+      Annali di Matematica Pura ed Applicata (4) 32 (1951), 83-119; classical basic polynomial
+      invariants of W(E_6) in degrees 2, 5, 6, 8, 9, 12.
+  - title: "Intersection Theory"
+    authors:
+      - "W. Fulton"
+    type: "book"
+    location: "https://doi.org/10.1007/978-1-4612-1700-8"
+    relationship: "background"
+    note: >
+      2nd ed., Springer-Verlag, Berlin, 1998; background on Chow groups, Segre classes, and
+      MacPherson and Mather Chern classes.
+  - title: "Positivity of Chern classes of Schubert cells and varieties"
+    authors:
+      - "J. Huh"
+    type: "paper"
+    location: "https://doi.org/10.1090/jag/646"
+    relationship: "background"
+    note: >
+      Journal of Algebraic Geometry 25 (2016), no. 1, 177-199; background on positivity of
+      Chern-Schwartz-MacPherson classes of Grassmannian Schubert cells.
+  - title: "Reflection Groups and Coxeter Groups"
+    authors:
+      - "J. E. Humphreys"
+    type: "book"
+    location: "https://doi.org/10.1017/CBO9780511623646"
+    relationship: "background"
+    note: >
+      Cambridge University Press, Cambridge, 1990; standard reference on Weyl groups, Coxeter
+      length, exchange conditions, and parabolic coset representatives.
+  - title: "Severi varieties and their varieties of reductions"
+    authors:
+      - "A. Iliev"
+      - "L. Manivel"
+    type: "paper"
+    location: "https://doi.org/10.1515/crll.2005.2005.585.93"
+    relationship: "background"
+    note: >
+      Journal fur die Reine und Angewandte Mathematik 585 (2005), 93-139; background on the
+      27-dimensional Freudenthal variety E_7/P_7 and its projective degree 13110.
+  - title: "Mather classes of Schubert varieties via small resolutions"
+    authors:
+      - "M. Jeon"
+    type: "paper"
+    location: "https://doi.org/10.4310/MRL.2023.v30.n2.a6"
+    relationship: "background"
+    note: >
+      Mathematical Research Letters 30 (2023), no. 2, 463-507; background on Mather classes of
+      classical Schubert varieties.
+  - title: "Singular Chern classes of Schubert varieties via small resolution"
+    authors:
+      - "B. F. Jones"
+    type: "paper"
+    location: "https://doi.org/10.1093/imrn/rnp174"
+    relationship: "background"
+    note: >
+      International Mathematics Research Notices IMRN 2010 (2010), no. 8, 1371-1416; background on
+      local Euler obstructions and Mather classes of Schubert varieties.
+  - title: "Euler obstructions for the Lagrangian Grassmannian"
+    authors:
+      - "P. LeVan"
+      - "C. Raicu"
+    type: "paper"
+    location: "https://doi.org/10.5802/alco.211"
+    relationship: "background"
+    note: >
+      Algebraic Combinatorics 5 (2022), no. 2, 299-318; background on local Euler obstructions and
+      Mather classes on Lagrangian Grassmannians.
+  - title: "Chern classes for singular algebraic varieties"
+    authors:
+      - "R. D. MacPherson"
+    type: "paper"
+    location: "https://doi.org/10.2307/1971080"
+    relationship: "background"
+    note: >
+      Annals of Mathematics (2) 100 (1974), no. 2, 423-432; foundational construction of
+      MacPherson and Mather Chern classes on singular complex algebraic varieties.
+  - title: "Small resolutions of minuscule Schubert varieties"
+    authors:
+      - "N. Perrin"
+    type: "paper"
+    location: "https://doi.org/10.1112/S0010437X07002734"
+    relationship: "background"
+    note: >
+      Compositio Mathematica 143 (2007), no. 5, 1255-1312; background on small resolutions and
+      geometry of minuscule Schubert varieties.
+  - title: "Log-concave and unimodal sequences in algebra, combinatorics, and geometry"
+    authors:
+      - "R. P. Stanley"
+    type: "paper"
+    location: "https://doi.org/10.1111/j.1749-6632.1989.tb16434.x"
+    relationship: "background"
+    note: >
+      Annals of the New York Academy of Sciences 576 (1989), no. 1, 500-535; background on
+      unimodal and log-concave polynomial sequences.
+  - title: "Small resolutions of singularities of Schubert varieties"
+    authors:
+      - "A. V. Zelevinskii"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01083143"
+    relationship: "background"
+    note: >
+      Functional Analysis and Its Applications 17 (1983), no. 2, 142-144; background on small
+      resolutions of Grassmannian Schubert varieties.
+
+status:
+  scope: >
+    Complete, self-contained formalization from a single Mathlib import
+    (Mathlib.LinearAlgebra.RootSystem.Base) of cominuscule simple roots, Weyl group inversion sets
+    and Coxeter length, minimal parabolic coset representatives W^P, Chevalley first-Chern-class
+    operators and their commutativity, permutation invariance of the cominuscule Schubert Mather
+    class, Mather polynomials, strict coefficient positivity, unimodality, log-concavity, and the
+    Mihalcea-Singh unimodality conjecture; BGG right-ascent operator calculus, Borel signed-orbit
+    even-power vanishing, parabolic projection formula, and cominuscule Whitney-Segre factorization
+    with right-ascent Segre absorption; explicit construction of the E_7 root system (126 roots,
+    |W(E_7)^{P_7}| = 56), cyclic A_2^3 Frame invariant reduction and signed W(E_7)-orbits of sizes
+    28, 63, 288 determining the quadratic relations and associativity syzygies of H^*(E_7/P_7; Q)
+    in generators (h, u_5, v_9) and all 28 tangent Chern classes, two-step Segre evaluation for the
+    unique length-24 Schubert variety X_{w_{52}} on its 50-element Bruhat interval in
+    W(E_7)^{P_1 cap P_7}, all 25 exact positive coefficients of M_{w_{52}}(x) with strict valley
+    16264930 > 15872865 < 16960704 (non-unimodal, log-concavity failures {6, 10, 19}), all 28 exact
+    positive unimodal coefficients of M_{w_0}(x) (peak 63010890, log-concavity failures
+    {6, 10, 17, 19, 23}), and disproof of MihalceaSinghUnimodalityConjecture; combinatorics of the
+    quadric tangent Chern coefficients q(N, k); and explicit root-system Mather polynomial and
+    log-concavity classifications for P^n = A_n/P_1 (n >= 1), Q^{2n-1} = B_n/P_1 (n >= 2, including
+    OG(1, 7) = B_3/P_1), and Q^{2n-2} = D_n/P_1 (n >= 3).
+  completeness: "complete"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >
+        Gemini system performing proof construction, Lean 4 formalization against Mathlib, kernel
+        and axiom verification, comparator checking, and AMS paper preparation.
+      scope: >
+        Counterexample discovery on X_{w_{52}} in E_7/P_7 and exact evaluation of M_{w_{52}}(x) and
+        M_{w_0}(x) via Chevalley operator calculus, cyclic A_2^3 Frame invariants, signed Weyl
+        orbits of sizes 28, 63, 288, and two-step BGG Segre reduction to W(E_7)^{P_1 cap P_7};
+        combinatorial and root-system proofs of the Mather polynomial and log-concavity theorems
+        for P^n = A_n/P_1, Q^{2n-1} = B_n/P_1, and Q^{2n-2} = D_n/P_1; Lean 4 formalization in
+        Arxiv200604842.lean; and companion paper paper/arxiv_2006_04842.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >
+    Verified statement fidelity of all 18 public definitions and 12 exported theorems against
+    Conjecture 9.9(a) of arXiv:2006.04842 and published Corollary 5.3 and Conjecture 8.9(a) of
+    Mihalcea and Singh (Algebraic Geometry 10 (2023), no. 5, 554-575), checked zero-sorry
+    zero-warning and standard-axiom-only compilation under mathlibStandardSet without custom option
+    overrides or decide/native_decide, verified Challenge.lean against Solution.lean across all 12
+    exported theorems with the official Lean comparator, independently verified all 28 tangent
+    Chern classes, all 16 Segre normal forms on the 50-element W(E_7)^{P_1 cap P_7} Bruhat DAG, all
+    25 coefficients of M_{w_{52}}(x), all 28 coefficients of M_{w_0}(x), and all quadric tables in
+    Python, and verified 1-to-1 alignment with paper/arxiv_2006_04842.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - "Arxiv200604842"
+
+alignment:
+  definitions:
+    - source: "Section 1.1, Section 2.1, Eq. (13)"
+      lean: "Arxiv200604842.IsCominuscule"
+      notes: "Cominuscule simple root predicate requiring p-coordinate in {0, 1} on all positive roots."
+    - source: "Section 1.1, Section 2.1, Eq. (14)"
+      lean: "Arxiv200604842.inversionSet"
+      notes: "Positive inversion set I(w) = {i in Phi^+ : w(i) notin Phi^+} of a Weyl group element w."
+    - source: "Section 2.1, Eq. (14)"
+      lean: "Arxiv200604842.weylLength"
+      notes: "Coxeter length l(w) = |I(w)| of a Weyl group element w."
+    - source: "Section 2.1, Eq. (15)"
+      lean: "Arxiv200604842.IsMinCosetRep"
+      notes: "Minimal parabolic coset representative predicate w in W^P for a maximal parabolic omitting p."
+    - source: "Section 2.1, Eq. (16)"
+      lean: "Arxiv200604842.chevalleyCap"
+      notes: "Integral Chevalley first-Chern-class operator c_1(L_{-alpha_a}) on Z[W]."
+    - source: "Section 1.1, Eq. (2), Proposition 2.1"
+      lean: "Arxiv200604842.chernListCap"
+      notes: "Iterated fold product of (1 + chevalleyCap b a) over a list of roots."
+    - source: "Section 1.1, Eq. (2), Section 2.2"
+      lean: "Arxiv200604842.parabolicPush"
+      notes: "Proper pushforward pi_* : Z[W] -> Z[W] preserving W^P basis classes and killing others."
+    - source: "Section 1.1, Eq. (2)"
+      lean: "Arxiv200604842.matherClass"
+      notes: "Cominuscule Schubert Mather class c_Ma(X_w) = pi_*(prod_{a in I(w)} (1 + c_1(L_{-a})) cap [X_w^B])."
+    - source: "Section 1.1, Eq. (3)"
+      lean: "Arxiv200604842.schubertPolynomial"
+      notes: "Degree-generating polynomial sum_v c_v x^{l(v)} in Z[x] of a Schubert cycle c."
+    - source: "Section 1.1, Eq. (3)"
+      lean: "Arxiv200604842.matherPolynomial"
+      notes: "Schubert Mather polynomial M_w(x) = sum_{v in W^P} a_{w, v} x^{l(v)} in Z[x]."
+    - source: "Section 1.1"
+      lean: "Arxiv200604842.HasPositiveCoeffs"
+      notes: "Strict coefficient positivity 0 < f.coeff k for all 0 <= k <= d."
+    - source: "Section 1.1"
+      lean: "Arxiv200604842.IsUnimodal"
+      notes: "Unimodality predicate on degrees 0, ..., d with mode m <= d."
+    - source: "Section 1.1"
+      lean: "Arxiv200604842.IsLogConcave"
+      notes: "Internal log-concavity f.coeff (j - 1) * f.coeff (j + 1) <= f.coeff j ^ 2 for 1 <= j <= d - 1."
+    - source: "Conjecture 1.1"
+      lean: "Arxiv200604842.MihalceaSinghUnimodalityConjecture"
+      notes: "Universal cominuscule Schubert Mather polynomial positivity and unimodality conjecture (Mihalcea-Singh Conjecture 8.9(a), preprint Conjecture 9.9(a))."
+    - source: "Section 1.2, Eq. (4)"
+      lean: "Arxiv200604842.e7CartanMatrix"
+      notes: "7 x 7 Bourbaki type E_7 Cartan matrix with minuscule node alpha_7 at index 6."
+    - source: "Theorem 1.2(1), Table 3"
+      lean: "Arxiv200604842.e7W52MatherCoeff"
+      notes: "Exact 25 coefficients a_0, ..., a_{24} of M_{w_{52}}(x) on E_7/P_7 with valley 16264930 > 15872865 < 16960704."
+    - source: "Theorem 1.2(2), Table 4"
+      lean: "Arxiv200604842.e7W0MatherCoeff"
+      notes: "Exact 28 coefficients b_0, ..., b_{27} of the ambient Mather polynomial M_{w_0}(x) on E_7/P_7 with unique peak b_{11} = 63010890."
+    - source: "Section 1.2, Eq. (6)"
+      lean: "Arxiv200604842.quadricChernCoeff"
+      notes: "Recursive smooth quadric tangent Chern coefficient q(N, k) = [h^k] (1 + h)^N / (1 + 2 h)."
+  statements:
+    - source: "Proposition 2.1"
+      lean: "Arxiv200604842.chevalleyCap_comm"
+      kind: "proposition"
+      notes: "Pairwise commutativity of integral Chevalley operators on Z[W] for any finite reduced crystallographic root pairing over Q."
+    - source: "Proposition 2.1, Eq. (17)"
+      lean: "Arxiv200604842.matherClass_eq_of_perm"
+      kind: "proposition"
+      notes: "Invariance of parabolicPush (chernListCap b L [X_w^B]) under arbitrary permutations L of inversionSet b w."
+    - source: "Theorem 1.2"
+      lean: "Arxiv200604842.exists_e7_freudenthal_counterexample"
+      kind: "theorem"
+      notes: "Complete E_7/P_7 theorem (126 roots, |W^{P_7}| = 56): exact coefficients, positivity, non-unimodality, and log-concavity failure set {6, 10, 19} for unique length-24 w_{52}, and exact coefficients, positivity, unimodality, and log-concavity failure set {6, 10, 17, 19, 23} for unique length-27 w_0."
+    - source: "Corollary 1.3"
+      lean: "Arxiv200604842.not_mihalceaSinghUnimodalityConjecture"
+      kind: "corollary"
+      notes: "Unconditional disproof of MihalceaSinghUnimodalityConjecture (Conjecture 8.9(a) / preprint Conjecture 9.9(a) of Mihalcea and Singh)."
+    - source: "Proposition 5.1(1), Eq. (57)"
+      lean: "Arxiv200604842.quadricChernCoeff_eq_alternating_sum"
+      kind: "proposition"
+      notes: "Closed alternating binomial formula q(N, k) = sum_{i=0}^k (-2)^i C(N, k - i)."
+    - source: "Proposition 5.1(1), Eq. (57)"
+      lean: "Arxiv200604842.quadricChernCoeff_pascal"
+      kind: "proposition"
+      notes: "Pascal recurrence q(N + 1, k + 1) = q(N, k + 1) + q(N, k)."
+    - source: "Proposition 5.1(2)"
+      lean: "Arxiv200604842.quadricChernCoeff_pos_and_logConcave"
+      kind: "proposition"
+      notes: "Boundary evaluations, strict positivity on 0 <= k <= N - 2, internal log-concavity, and mode monotonicity of q(N, k)."
+    - source: "Proposition 5.1(3), Eqs. (8)-(9)"
+      lean: "Arxiv200604842.quadricChernCoeff_logConcave_failure"
+      kind: "proposition"
+      notes: "Strict failure of factor-2 middle-degree log-concavity for q(2n + 1, *) (n >= 3) and q(2n, *) (n >= 4)."
+    - source: "Theorem 1.4"
+      lean: "Arxiv200604842.typeA_projective_mather_classification"
+      kind: "theorem"
+      notes: "All Schubert varieties in P^n = A_n/P_1 (n >= 1) have binomial, strictly positive, log-concave, and unimodal Mather polynomial."
+    - source: "Theorem 1.5(1)"
+      lean: "Arxiv200604842.typeB_odd_quadric_mather_classification"
+      kind: "theorem"
+      notes: "Smooth odd quadrics Q^{2n-1} = B_n/P_1 (n >= 2): top Mather polynomial is positive and unimodal, log-concave only at n = 2, and fails internal log-concavity uniquely at j = n for n >= 3; sub-middle classes are binomial and log-concave."
+    - source: "Theorem 1.5(1), Table 5"
+      lean: "Arxiv200604842.typeB3_og17_top_matherPolynomial"
+      kind: "corollary"
+      notes: "Explicit top Mather polynomial 6 + 18 x + 26 x^2 + 11 x^3 + 5 x^4 + x^5 of OG(1, 7) = B_3/P_1 (positive, unimodal, not log-concave)."
+    - source: "Theorem 1.5(2)"
+      lean: "Arxiv200604842.typeD_even_quadric_mather_classification"
+      kind: "theorem"
+      notes: "Smooth even quadrics Q^{2n-2} = D_n/P_1 (n >= 3): two middle classes of length n - 1; top Mather polynomial is positive and unimodal, log-concave only at n = 3, and fails internal log-concavity uniquely at j = n for n >= 4; length < n classes are binomial and log-concave."

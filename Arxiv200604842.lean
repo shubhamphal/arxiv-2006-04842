@@ -163,11 +163,11 @@ private theorem LK {α} {p : α → Prop} [DecidablePred p] {s : Finset α} {a :
  a ∈ s.filter p ↔ a ∈ s ∧ p a := Finset.mem_filter
 private theorem LL {k a : ℕ} : a ∈ range k ↔ a < k := Finset.mem_range
 private theorem LM {c : Prop} {d : Decidable c} {α} {t e : α} (h : c) :
- @ite α c d t e = t := @if_pos c d h α t e
+ @ite α c d t e = t := @ite_eq_left c d h α t e
 private theorem LN {R M P} [CommSemiring R] [AddCommMonoid M] [AddCommMonoid P] [Module R M]
  [Module R P] (c : R) (f : M →ₗ[R] P) (x : M) : (c • f) x = c • f x := rfl
 private theorem LO {c : Prop} {d : Decidable c} {α} {t e : α} (h : ¬c) :
- @ite α c d t e = e := @if_neg c d h α t e
+ @ite α c d t e = e := @ite_eq_right c d h α t e
 private theorem M3 {R M} [Semiring R] [AddCommMonoid M] [Module R M] (f g : End R M)
  (x : M) : (f * g) x = f (g x) := rfl
 private theorem M4 {R M P} [Semiring R] [AddCommMonoid M] [AddCommGroup P] [Module R M]
@@ -2210,7 +2210,9 @@ private theorem HE (m : ℕ) : I9 Z Fd ((KD Z FV^m) (FM (Pi.single 0
     exact HU fun s _=>by
      by_cases J:(HY k.1 s.1&&(Fw k.1 s.1).beq o.1)=true
      · rcases G2 J with ⟨y,H⟩;simp[y,G3 H,show Fl k.1+m=26 by have :=hl k s y H;omega]
-     · simp[GD J]
+     · rw[LO J];split_ifs with h1
+       · exact absurd (Bool.and_eq_true_iff.2 ⟨h1.1,Nat.beq_eq.mpr h1.2⟩) J
+       · simp
   · exact sum_eq_zero fun k _=>sum_eq_zero fun s _=>by
      by_cases J:(HY k.1 s.1&&(Fw k.1 s.1).beq o.1)=true
      · rcases G2 J with ⟨y,H⟩;simp[y,H,show Fl k.1+m≠26 by have :=hl k s y H;omega]
@@ -2316,8 +2318,9 @@ private def HH (a : ℕ) : Bool:=W 14 fun m=>LV (Jx 50 fun r=>cond ((Hc r).beq (
  GB r) 0) (DW (m+a))
 private theorem HI {m : ℕ} (q : m < 56) : Jx 50 (fun r => cond ((Hc r).beq m) (GB r) 0) =
  DW m:=by
- have g (a) (h:HH a=true) (e:a≤m) (o:m<a+14):=
-  Fj (by simpa[Nat.sub_add_cancel e] using A4 (n:=14) h (m-a) (by omega))
+ have g (a) (h:HH a=true) (e:a≤m) (o:m<a+14) :
+  Jx 50 (fun r => cond ((Hc r).beq m) (GB r) 0) = DW m :=
+  Fj (by have h':=A4 (n:=14) h (m-a) (by omega);rwa[Nat.sub_add_cancel e] at h')
  by_cases e:m<14;· exact g 0 rfl (by omega) e
  by_cases o:m<28;· exact g 14 rfl (by omega) o
  by_cases s:m<42;· exact g 28 rfl (by omega) s
@@ -2400,7 +2403,7 @@ private theorem Ez :
    · unfold GB;by_cases o:HZ r.1=true
      · by_cases y:Fl r.1≤24
        · rw[show (HZ r.1&&(Fl r.1).ble 24)=true from Bool.and_eq_true_iff.2 ⟨o,Nat.ble_eq.mpr
-          y⟩,cond_true,
+          y⟩,Bool.cond_true,
           sum_eq_single ⟨24-Fl r.1,by omega⟩
            (fun k _ e=>by rw[LM o,LO fun c=>e (LB (by dsimp;omega)),
             zero_smul,MG]) (by simp)]
@@ -2412,7 +2415,9 @@ private theorem Ez :
           show ∀ k:Fin 25,Fl r.1+k.1≠24 by omega]
      · simp[GD o]
    · rw[eq_comm,sum_eq_single (FW r) (fun m _ e=>by
-      simp[cf,I1 fun c:Hc r.1=m.1=>e (LB c.symm)]) (by simp)];simp[cf,FW]
+      rw[show cf m.1 r.1=0 by
+        dsimp only[cf];rw[I1 fun c:Hc r.1=m.1=>e (LB c.symm)];rfl,
+       Int.cast_zero,zero_smul]) (by simp)];simp[cf,FW]
  · rw[sum_comm];exact HU fun m _=>by
     change _=(DW m.1:ℚ)•_;rw[← sum_smul,← HI m.2,Ft,Int.cast_sum]
 end E7RootSystem
@@ -2722,7 +2727,7 @@ private def A : D := C2 Bz
 private def E : D := (24 : ℚ)⁻¹ • CA 5
 private def S : D := (504 : ℚ)⁻¹ • CA 9
 private def BV (m s : ℕ) : ℤ:=
- 3*DU s (L (Au.z m))-if beq s 6 then 2 else 0
+ 3*DU s (L (Au.z m))-cond (beq s 6) 2 0
 private def BT (m : Fin 27) : D := C2 (T (BV m.1))
 private theorem BW (m : Fin 27) : BT m = (3 : ℚ) • C2 (I.root' (Aq m)) -
  (2 : ℚ) • A:=by
@@ -3043,15 +3048,16 @@ private def O7 : ℕ → ℕ → ℕ → ℤ → A2 → A2
 private def O6 (k : ℕ) (v : ℤ) (t : A2) : A2:=
  match OB k v with
  | .z => t
- | .l k' v' => cond (beq k' 0) (O7 24 0 0 v' t) (O7 24 k' k' v' t)
+ | .l k' v' => match k' with | 0 => O7 24 0 0 v' t | n + 1 => O7 24 (n + 1) (n + 1) v' t
  | .b _ _ => t
 private def O5 : ℕ → ℕ → ℕ → A2 → ℤ
  | 0, _, _, _ => 0
  | _+1,_,_,.z => 0
- | _+1,_,k,.l k' v' => if beq k k' then v' else 0
+ | _+1,_,k,.l k' v' => cond (beq k k') v' 0
  | d+1,s,k,.b a b =>
    cond (beq (s%2) 1) (O5 d (s/2) k b) (O5 d (s/2) k a)
-private def O4 (k : ℕ) (t : A2) : ℤ := O5 24 k k t
+private def O4 (k : ℕ) (t : A2) : ℤ :=
+ match k with | 0 => O5 24 0 0 t | n + 1 => O5 24 (n + 1) (n + 1) t
 private def Ny : ℕ → A2 → A2 → A2
  | 0, a, b => .b a b
  | _,.z,b => b
@@ -3066,11 +3072,9 @@ private def OP (c : ℤ) : A2 → A2
  | .b l r => .b (OP c l) (OP c r)
 private def a (c : ℤ) (t : A2) : A2 := if LV c 0 then .z else OP c t
 private def I2 {α : Type} (k : ℕ) (f : ℕ → α) : α:=
- cond (beq k 0) (f 0) (f k)
+ match k with | 0 => f 0 | n + 1 => f (n + 1)
 private theorem I3 {α : Type} (k : ℕ) (f : ℕ → α) : I2 k f = f k:=by
- unfold I2;by_cases h:k=0
- · subst h;rfl
- · simp only[I1 h,Bool.cond_false]
+ cases k<;>rfl
 private def OE (ka : ℕ) (va : ℤ) (kb : ℕ) (vb : ℤ) : A2:=
  let p:=va*vb;let b1:=K kb
  O6 (Ke (ka+K b1)) p (O6 (Ke (ka+b1)) p (O6 (Ke (ka+kb)) p .z))
@@ -3132,10 +3136,7 @@ private theorem O9 {R : Type*} [CommRing R] (f : ℕ → R) (m k : ℕ) (v : ℤ
  have hl:OB k v=(if v=0 then .z else .l k v):= by rcases v with (_ | _) | _<;>rfl
  unfold O6;rw[hl];split_ifs with hv
  · simp[hv,ht]
- · by_cases hk0:k=0
-   · subst hk0;exact O8 f m 24 0 0 v t hk hd ht
-   · simp only[I1 hk0,Bool.cond_false]
-     exact O8 f m 24 k k v t hk hd ht
+ · cases k<;>exact O8 f m 24 _ _ v t hk hd ht
 private theorem Nz {R : Type*} [CommRing R] (f : ℕ → R) (m : ℕ) (a b : A2) (ha : OU m
  a) (hb : OU m b) : u f (h a b) = u f a + u f b ∧ OU m (h a b):=by
  suffices ∀ n x y,OU m x→OU m y →u f (Ny n x y)=u f x+u f y∧OU m
@@ -3801,8 +3802,8 @@ private theorem E4 : (1620 : ℚ) • o (ofFn BT) 27 = j BC AH:=by
   (by norm_num))
  simp only[Algebra.smul_def,map_ofNat];push_cast at h0;linear_combination -h0
 private def C5 (a s : ℕ) : ℤ:=
- if beq a 0 then (if beq s 6 then 3 else 0)
- else (if beq s 6 then 1 else 0)-BV (a-1) s
+ cond (beq a 0) (cond (beq s 6) 3 0)
+  (cond (beq s 6) 1 0-BV (a-1) s)
 private theorem Dl {α : Type} (S : Finset α) (g : α → D) (x :
  I.weylGroup →₀ ℚ) : (∑ a ∈ S, g a).1 x = ∑ a ∈ S, (g a).1 x:=by
  classical
@@ -3842,8 +3843,17 @@ end
 private def CL (t : ℕ) : ℕ := (CM.z (t / 8) / 1024 ^ (t % 8)) % 1024
 private def B5 (t s : ℕ) : ℤ := 3 * DU s (L (B4.z t))
 private def DL (d : ℕ) : D:=∑ t:Fin 36,(C2 (T (B5 t.1)))^d
-private def CJ (v : ℕ → ℤ) : ℕ:=(v 0/3+2).toNat+(v 1/3+2).toNat*8+(v 2/3+2).toNat*64 +(v
- 3/3+2).toNat*512+(v 4/3+2).toNat*4096+(v 5/3+2).toNat*32768 +(v 6+7).toNat*262144
+private def cjStep (base acc x : ℕ) : ℕ :=
+ match acc with
+ | 0 => x
+ | a + 1 => match x with
+   | 0 => (a + 1) * base
+   | b + 1 => (a + 1) * base + (b + 1)
+private def CJ (v : ℕ → ℤ) : ℕ:=
+ cjStep 16 (cjStep 8 (cjStep 8 (cjStep 8 (cjStep 8 (cjStep 8
+   (v 5/3+2).toNat (v 4/3+2).toNat) (v 3/3+2).toNat)
+   (v 2/3+2).toNat) (v 1/3+2).toNat) (v 0/3+2).toNat)
+   (v 6+7).toNat
 private def OT : ℕ → (ℕ → A2) → ℕ → ℕ → A2
  | _, _, _, 0 => .z
  | _,f,o,1 => f o
@@ -3859,10 +3869,10 @@ private def Af (n : ℕ) (vf : ℕ → ℕ → ℤ) : A2:=
    I2 (CJ fun s=> -vf a s) fun kn=>O6 kn (-z) (OB kp z)) 0 n
 private def C9 (mp : A2) (n : ℕ) (vf : ℕ → ℕ → ℤ) (s a : ℕ) : Bool:=
  let rv:ℕ→ℤ:=fun c=>vf a c-vf a s*Ap s c
- let cd:=O4 (CJ rv) mp
- let eps:ℤ:=if LV cd (cd.natAbs:ℤ) then 1 else -1
- let b:=cd.natAbs-1
- !(LV cd 0)&&ble (b+1) n&&W 7 fun c=>LV (rv c) (eps*vf b c)
+ match O4 (CJ rv) mp with
+ | .ofNat 0 => false
+ | .ofNat (b + 1) => ble (b + 1) n && W 7 fun c => LV (rv c) (vf b c)
+ | .negSucc b => ble (b + 1) n && W 7 fun c => LV (rv c) (-(vf b c))
 private def C8 (mp : A2) (n : ℕ) (vf : ℕ → ℕ → ℤ) (s o cnt : ℕ) : Bool:=W cnt
  fun i=>C9 mp n vf s (o+i)
 private theorem ES (mp : A2) (n : ℕ) (vf : ℕ → ℕ → ℤ) (r : ℕ) (hr : 1 ≤ r)
@@ -3879,9 +3889,22 @@ private theorem ES (mp : A2) (n : ℕ) (vf : ℕ → ℕ → ℤ) (r : ℕ) (hr 
    cd≠0∧cd.natAbs-1<n ∧
     ∀ c<7,rv c=(if LV cd (cd.natAbs:ℤ) then (1:ℤ) else -1) *
      vf (cd.natAbs-1) c:=fun a=>by
-   have h0:=hck s.1 s.2 a.1 a.2;rcases LG.1 h0 with ⟨h02,hc7⟩;rcases LG.1 h02 with ⟨hnz0,hlt0⟩
-   exact⟨fun e=>by simp[e,LV] at hnz0,LF.1 hlt0,
-                   fun c hc=>(LW _ _).mp (A4 hc7 c hc)⟩
+   have h0:=hck s.1 s.2 a.1 a.2
+   unfold C9 at h0;dsimp only at h0 ⊢
+   cases hcd:O4 (CJ fun c=>vf a.1 c-vf a.1 s.1*Ap s.1 c) mp with
+   | ofNat m =>
+     cases m with
+     | zero => rw[hcd] at h0;exact absurd h0 Bool.false_ne_true
+     | succ b =>
+       rw[hcd] at h0;rcases LG.1 h0 with ⟨hlt0,hc7⟩
+       refine⟨Int.ofNat_ne_zero.mpr (Nat.succ_ne_zero b),LF.1 hlt0,fun c hc=>?_⟩
+       rw[show LV (ofNat (b+1)) ((ofNat (b+1)).natAbs:ℤ)=true from (LW _ _).mpr rfl]
+       simp only[↓reduceIte,Int.one_mul]
+       exact(LW _ _).mp (A4 hc7 c hc)
+   | negSucc b =>
+     rw[hcd] at h0;rcases LG.1 h0 with ⟨hlt0,hc7⟩
+     refine⟨by omega,by simpa using LF.1 hlt0,fun c hc=>?_⟩
+     have hv:=(LW _ _).mp (A4 hc7 c hc);simpa[LV] using hv
   let σf:Fin n→Fin n:=fun a=>⟨_,(hrow a).2.1⟩
   let εf:Fin n→ℤ:=fun a=>
    if LV (O4 (CJ fun c=>vf a.1 c-vf a.1 s.1*Ap s.1 c) mp)
@@ -3927,8 +3950,8 @@ private theorem ES (mp : A2) (n : ℕ) (vf : ℕ → ℕ → ℤ) (r : ℕ) (hr 
  exact(Dl univ (fun a=>(C2 (f a))^(2*r)) x).trans (A9
   Z f hinv hr x)
 private def C6 (a s : ℕ) : ℤ:=
- if ble (a+1) 36 then B5 a s
- else (if beq s 6 then 2 else 0)+BV (a-36) s
+ cond (ble (a+1) 36) (B5 a s)
+  (cond (beq s 6) 2 0+BV (a-36) s)
 private def C7 (mp : A2) (n : ℕ) (vf : ℕ → ℕ → ℤ) : Bool:=
  W n (fun a=>let z:ℤ:=((a+1:ℕ):ℤ)
   LV (O4 (CJ (vf a)) mp) z&&LV (O4 (CJ fun c=> -vf a c) mp) (-z)) &&
@@ -3974,20 +3997,16 @@ private theorem EP {r : ℕ} (hr : 1 ≤ r) : DL (2 * r) + ∑ j ∈ range (2 * 
    simp[C6,hf]
  rw[h1] at hsum;simp_rw[h2,EZ,one_pow,mul_one] at hsum;exact hsum
 private def C4 (a s : ℕ) : ℤ:=
- if ble (a+1) 36 then (if beq s 6 then 3 else 0)+B5 a s
- else if ble (a+1) 72 then (if beq s 6 then 3 else 0)-B5 (a-36) s
- else
-  let p:=CL (a-72)
-  (if beq s 6 then 1 else 0)+BV (p%32) s+BV (p/32) s
+ cond (ble (a+1) 36) (cond (beq s 6) 3 0+B5 a s)
+  (cond (ble (a+1) 72) (cond (beq s 6) 3 0-B5 (a-36) s)
+   (let p:=CL (a-72)
+    cond (beq s 6) 1 0+BV (p%32) s+BV (p/32) s))
 private def Lg (z : ℤ) : ℤ:=
- if LV z 0 then 0 else if LV z 1 then 1 else if LV z (-1) then -1
- else if LV z 2 then 2 else if LV z (-2) then -2
- else if LV z 3 then 3 else if LV z (-3) then -3 else z
+ cond (LV z 0) 0 (cond (LV z 1) 1 (cond (LV z (-1)) (-1)
+  (cond (LV z 2) 2 (cond (LV z (-2)) (-2)
+  (cond (LV z 3) 3 (cond (LV z (-3)) (-3) z))))))
 private theorem Lh (z : ℤ) : Lg z = z:=by
- unfold Lg;split_ifs with h0 h1 h2 h3 h4 h5 h6
- exacts [((LW _ _).mp h0).symm,((LW _ _).mp h1).symm,((LW _ _).mp h2).symm,((LW
-  _ _).mp h3).symm,((LW _ _).mp h4).symm,((LW _ _).mp h5).symm,((LW _ _).mp
-  h6).symm,rfl]
+ unfold Lg;rcases z with (_ | _ | _ | _ | _) | (_ | _ | _ | _)<;>rfl
 private def Dc : U (U ℤ) :=AA 9 (fun a => AA 3 (fun s => Lg (C4 a s)) 0
  1) 0 1
 private def CB : U (ℕ × ℕ) :=
@@ -4071,18 +4090,26 @@ private theorem EF (s : ℕ) (hs : s < 7) (a : ℕ) (ha : a < 288) : C9 BZ
  have hr7:∀ c<7,(Dc.z a).z c-(Dc.z a).z s*Ap s c =
   C4 a c-C4 a s*Ap s c:=fun c hc=>by
   rw[Dd a ha c hc,Dd a ha s hs]
- have hpk:=CK _ _ hr7;dsimp only at h0';rw[hpk] at h0';rcases LG.1 h0' with ⟨h12,h3⟩
- rcases LG.1 h12 with ⟨h1,h2⟩
- have hb:(O4 (CJ fun c=>
-  C4 a c-C4 a s*Ap s c) BZ).natAbs-1<288:= by
-  have :=LF.1 h2;omega
- refine LG.2 ⟨LG.2 ⟨h1,h2⟩,A3 fun c hc=> ?_⟩
- have hc0:=A4 h3 c hc;rwa [hr7 c hc,Dd _ hb c hc] at hc0
+ have hpk:=CK _ _ hr7;dsimp only at h0' ⊢;rw[hpk] at h0'
+ cases hcd:O4 (CJ fun c=>C4 a c-C4 a s*Ap s c) BZ with
+ | ofNat m =>
+   cases m with
+   | zero => rw[hcd] at h0';exact h0'
+   | succ b =>
+     rw[hcd] at h0';rcases LG.1 h0' with ⟨h2,h3⟩
+     have hb:b<288:=LF.1 h2
+     refine LG.2 ⟨h2,A3 fun c hc=>?_⟩
+     have hc0:=A4 h3 c hc;rwa[hr7 c hc,Dd _ hb c hc] at hc0
+ | negSucc b =>
+   rw[hcd] at h0';rcases LG.1 h0' with ⟨h2,h3⟩
+   have hb:b<288:=LF.1 h2
+   refine LG.2 ⟨h2,A3 fun c hc=>?_⟩
+   have hc0:=A4 h3 c hc;rwa[hr7 c hc,Dd _ hb c hc] at hc0
 private def BU : U (U ℤ) := AA 5 (fun i => AA 3 (BV i) 0 1) 0 1
 private def CP : A2:=
  let lv:=BU;let vt:=Dc
  h (OT 6 (fun c=>
-  I2 (CJ fun s=>(if beq s 6 then 1 else 0)-(lv.z c).z s) fun k=>
+  I2 (CJ fun s=>cond (beq s 6) 1 0-(lv.z c).z s) fun k=>
    OB k (-((c+1:ℕ):ℤ))) 0 27)
   (OT 9 (fun t=>
    I2 (CJ (vt.z (72+t)).z) fun k=>OB k ((t+1:ℕ):ℤ)) 0 216)
@@ -4090,11 +4117,10 @@ private def CO : U ℤ:=
  let pm:=CP;let lv:=BU
  AA 10 (fun idx=>
   let i:=idx/27;let j:=idx%27
-  if ble 27 i || beq i j then 0
-  else
-   let li:=lv.z i;let lj:=lv.z j
-   I2 (CJ fun s=>(if beq s 6 then 1 else 0)+li.z s+lj.z s) fun k=>
-    O4 k pm) 0 1
+  cond (ble 27 i || beq i j) 0
+   (let li:=lv.z i;let lj:=lv.z j
+    I2 (CJ fun s=>cond (beq s 6) 1 0+li.z s+lj.z s) fun k=>
+     O4 k pm)) 0 1
 private def CN (i j : ℕ) : ℤ:=
  if beq i j then 0 else CO.z (27*i+j)
 private theorem EU : (let pc := CO; let lv := BU; let vt := Dc
@@ -6134,9 +6160,9 @@ private theorem Mv (f : ℕ → ℤ) : ∀ d o st k, k < 2 ^ d → (Mh f d o st)
   unfold Mh; rw [hb]; unfold U.z
   have hk2 : k / 2 < 2 ^ d := by rw [Nat.pow_succ] at hk; omega
   rcases LP k with h | h
-  · simp only [h, show beq 0 1 = false from rfl, cond_false, Mv f d _ _ _ hk2]
+  · simp only [h, show beq 0 1 = false from rfl, Bool.cond_false, Mv f d _ _ _ hk2]
     rw [← MI, show k / 2 * 2 = k by omega]
-  · simp only [h, show beq 1 1 = true from rfl, cond_true, Mv f d _ _ _ hk2]
+  · simp only [h, show beq 1 1 = true from rfl, Bool.cond_true, Mv f d _ _ _ hk2]
     rw [show o + st + k / 2 * (2 * st) = o + (k / 2 * 2 + 1) * st by ring,
      show k / 2 * 2 + 1 = k by omega]
 private def Mg (f : ℕ → ℤ) : U ℤ := Mh f 6 0 1
@@ -7582,7 +7608,7 @@ theorem exists_e7_freudenthal_counterexample :
       true := rfl
     have h := A4 (A4 hbc a.1 a.2) c.1 c.2
     simp only [Nat.ble_eq.mpr a.2, Nat.ble_eq.mpr c.2, Bool.and_self, Bool.not_true,
-      Bool.false_or, LW, dif_pos (And.intro a.2 c.2)] at h
+      Bool.false_or, LW, dite_eq_left (And.intro a.2 c.2)] at h
     exact (DY a c).trans (congrArg (Int.cast (R := ℚ)) h)
   · exact EA
   · let eq56 : Fin 56 ≃ { u : I.weylGroup // IsMinCosetRep Z v u } :=
@@ -7593,14 +7619,14 @@ theorem exists_e7_freudenthal_counterexample :
   · exact Di
   · exact Dk
   · exact Dj
-  · intro j; rw [he6, Ey j.1, if_pos j.2]; congr 1
+  · intro j; rw [he6, Ey j.1, ite_eq_left j.2]; congr 1
     have hb : W 25 (fun k => Nat.beq (BY.z k)
         (if h : k < 25 then e7W52MatherCoeff ⟨k, h⟩ else 0)) = true := rfl
-    have h := Nat.beq_eq.mp (A4 hb j.1 j.2); rwa [dif_pos j.2] at h
+    have h := Nat.beq_eq.mp (A4 hb j.1 j.2); rwa [dite_eq_left j.2] at h
   · rw [he6]; refine Polynomial.natDegree_eq_of_le_of_coeff_ne_zero
       (Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun n hn => by
-        rw [Ey n, if_neg (by omega)]) ?_
-    rw [Ey 24, if_pos (by omega), show BY.z 24 = 1 from rfl]
+        rw [Ey n, ite_eq_right (by omega)]) ?_
+    rw [Ey 24, ite_eq_left (by omega), show BY.z 24 = 1 from rfl]
     norm_num
   · simpa only [he6, Dk] using Ew
   · simpa only [he6, Dk] using F0
@@ -7611,14 +7637,14 @@ theorem exists_e7_freudenthal_counterexample :
   · exact De
   · exact Dg
   · exact Df
-  · intro j; rw [he6, Ev j.1, if_pos j.2]; congr 1
+  · intro j; rw [he6, Ev j.1, ite_eq_left j.2]; congr 1
     have hb : W 28 (fun k => Nat.beq (BX.z k)
         (if h : k < 28 then e7W0MatherCoeff ⟨k, h⟩ else 0)) = true := rfl
-    have h := Nat.beq_eq.mp (A4 hb j.1 j.2); rwa [dif_pos j.2] at h
+    have h := Nat.beq_eq.mp (A4 hb j.1 j.2); rwa [dite_eq_left j.2] at h
   · rw [he6]; refine Polynomial.natDegree_eq_of_le_of_coeff_ne_zero
       (Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun n hn => by
-        rw [Ev n, if_neg (by omega)]) ?_
-    rw [Ev 27, if_pos (by omega), show BX.z 27 = 1 from rfl]
+        rw [Ev n, ite_eq_right (by omega)]) ?_
+    rw [Ev 27, ite_eq_left (by omega), show BX.z 27 = 1 from rfl]
     norm_num
   · simpa only [he6, Dg] using Es
   · simpa only [he6, Dg] using Et
@@ -7906,7 +7932,7 @@ private theorem IP (hn : 1 ≤ n) :
    induction d with
    | zero => intro i;change i.1.1.1=_;dsimp[c];split_ifs<;>omega
    | succ d m =>
-     intro i;rw[show w (d+1)=_ from dif_pos h];have q:=m (le_of_lt h) i
+     intro i;rw[show w (d+1)=_ from dite_eq_left h];have q:=m (le_of_lt h) i
      change (swap (⟨d,by omega⟩:Fin (n+1)) ⟨d+1,by omega⟩ ((w d).1.indexEquiv i).1.1).1=_
      rw[swap_apply_def];split_ifs<;>simp only[LC,q,c] at *<;>
        split_ifs at *<;>omega
@@ -7918,7 +7944,7 @@ private theorem IP (hn : 1 ≤ n) :
      have st {t} (h:t+1<n):σ (Fin.succ ⟨t,by omega⟩)<σ (Fin.succ ⟨t+1,h⟩):=
        (ps _).mp (hσ _ ▸ hu (Ip ⟨t+1,h⟩) fun e=>
          t.succ_ne_zero (LS Fin.val (Io.1 e)))
-     have er:=(StrictMono.range_inj (fun x y l=>Nat.le_induction
+     have er:=(StrictMono.range_inj_of_wellFoundedLT (fun x y l=>Nat.le_induction
        (P:=fun t _=>∀ h,σ x.succ<σ (Fin.succ ⟨t,h⟩)) st
        (fun _ _ i h=>(i _).trans (st h)) y l y.2:StrictMono (σ ∘ Fin.succ))
        (σ 0).strictMono_succAbove).mp (Set.ext fun y=>by
@@ -8168,7 +8194,7 @@ theorem typeA_projective_mather_classification (n : ℕ) (hn : 1 ≤ n) :
         exact(Iv (Ic x.1.1 x.1.2) y.1.1 y.1.2).symm.trans (h2 y v (h1 ⟨x,u,rfl⟩))))
     have t {x y} (u:x∈Φ) (o:x.1.1=y.1.1∨x.1.2=y.1.2):y∈Φ:=g u (by
       have :=x.2;rcases o with e | e<;>
-        simp only[Ib,e,if_true,y.2,y.2.symm,if_false]<;>split_ifs<;>norm_num<;>
+        simp only[Ib,e,ite_true,y.2,y.2.symm,ite_false]<;>split_ifs<;>norm_num<;>
           simp_all)
     exact if h:i.1.1=j.1.2 then t (g (y:=⟨i.1.swap,i.2.symm⟩) hi
       (by simp[Ib,i.2,i.2.symm];norm_num)) (.inr h)
@@ -8492,16 +8518,16 @@ private theorem JO {α : Type} [Fintype α] (b : P.Base) [DecidableEq b.support]
  refine sum_nbij (fun r=>if h:IsMinCosetRep b p ((W x).1*ofIdx P r) then W.symm ⟨_,h⟩ else x)
   ?_ ?_ ?_ ?_
  · intro r h;obtain ⟨c,m⟩:=LK.1 h
-   rw[LK,dif_pos m,W.apply_symm_apply];exact⟨mem_univ _,(LK.1 c).2.2⟩
- · intro r hr q hq e;dsimp only at e;rw[dif_pos (LK.1 hr).2,
-    dif_pos (LK.1 hq).2] at e;exact ri (LK.1 (LK.1 hr).1).2.1
+   rw[LK,dite_eq_left m,W.apply_symm_apply];exact⟨mem_univ _,(LK.1 c).2.2⟩
+ · intro r hr q hq e;dsimp only at e;rw[dite_eq_left (LK.1 hr).2,
+    dite_eq_left (LK.1 hq).2] at e;exact ri (LK.1 (LK.1 hr).1).2.1
     (LK.1 (LK.1 hq).1).2.1 (mul_left_cancel (LS (·.1) (W.symm.injective e)))
  · intro y hy;obtain ⟨r,a,e,_⟩:=fc (LK.1 hy).2
    have m:IsMinCosetRep b p ((W x).1*ofIdx P r):=e.symm ▸ (W y).2
    exact⟨r,LK.2 ⟨LK.2 ⟨mem_univ _,a,e.symm ▸ (LK.1 hy).2⟩,m⟩,
-    by dsimp only;rw[dif_pos m];exact W.symm_apply_eq.mpr (LD e)⟩
+    by dsimp only;rw[dite_eq_left m];exact W.symm_apply_eq.mpr (LD e)⟩
  · intro r hr;obtain ⟨c,m⟩:=LK.1 hr;obtain ⟨_,a,l⟩:=LK.1 c
-   rw[dif_pos m];set y:=W.symm ⟨_,m⟩;have ey:(W x).1*ofIdx P r=(W y).1:= by simp[y]
+   rw[dite_eq_left m];set y:=W.symm ⟨_,m⟩;have ey:(W x).1*ofIdx P r=(W y).1:= by simp[y]
    obtain ⟨q,h,e,vc⟩:=fc (ey ▸ l);rw[ri a h (mul_left_cancel (ey.trans e.symm)),e,vc]
 end Gen
 section RS
@@ -8790,10 +8816,10 @@ private theorem J3 (hm : 1 ≤ t + z.toNat) : ∃ (b : (JI z (t + 2)).Base) (g :
       k.lt_succ_self.ne,O,MS] using w) j.1 h j.2
   have eu:a u0=if o:z=true then JX o u0 false else
    Jb (show ⟨t,by lia⟩<u0 from t.lt_succ_self) false false:= by
-   dsimp only[a,JS,u0,val_last,m];rw[dif_neg (lt_irrefl _)]
+   dsimp only[a,JS,u0,val_last,m];rw[dite_eq_right (lt_irrefl _)]
   have K o i:F (JX o i false)∈C:= by
    convert C.add_mem (C.nsmul_mem (B i u0 (Nat.le_of_lt_succ i.2)) (1+f.toNat)) (M u0) using 1
-   rw[eu,dif_pos o];cases f<;>simp[F,Jk,Jp,JX,O,two_smul]<;>module
+   rw[eu,dite_eq_left o];cases f<;>simp[F,Jk,Jp,JX,O,two_smul]<;>module
   rcases r with ⟨⟨⟨i,j⟩,_,c⟩,hr⟩;dsimp only at hr hp;subst hp;rcases hr with l | ⟨o,rfl,e⟩
   · have :i.1<j.1∧j.1<t+2:=⟨l,j.2⟩;cases c
     · by_cases o:z=true∧f=false
@@ -8872,11 +8898,11 @@ private theorem J3 (hm : 1 ≤ t + z.toNat) : ∃ (b : (JI z (t + 2)).Base) (g :
       simp only[Jk,Jp,O,↓reduceIte,false_eq_true,MF];module
      exact Fin.cases (by
       rw[eh,hu.1,os];cases s
-      · exact iff_of_false (by simp) (by rw[dif_neg (by simp)];exact notMem_empty _)
-      · exact iff_of_true (by simp) (by rw[dif_pos ⟨o,rfl⟩];exact mem_singleton_self _))
+      · exact iff_of_false (by simp) (by rw[dite_eq_right (by simp)];exact notMem_empty _)
+      · exact iff_of_true (by simp) (by rw[dite_eq_left ⟨o,rfl⟩];exact mem_singleton_self _))
       (fun j=>by
        rw[eh,hu.2,os];cases s
-       · exact iff_of_false (by simp[Jn,o]) (by rw[dif_neg (by simp)];exact notMem_empty _)
+       · exact iff_of_false (by simp[Jn,o]) (by rw[dite_eq_right (by simp)];exact notMem_empty _)
        · simp only[Jn,o,Bool.not_true,Bool.false_and,true_and,not_true_eq_false,and_false,
           ↓reduceDIte,false_iff];exact fun h=>j.succ_ne_zero
           (LS (fun y:JA z _=>y.1.1.1) (mem_singleton.mp h))) i
@@ -8931,7 +8957,7 @@ private theorem J9 {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃ b.support) (gk
   rw[Jq] at h ⊢;rw[Subgroup.coe_mul,map_mul,LinearEquiv.mul_apply,h,M9]
   exact(LS (O c• ·) ((J7 r).2 k)).trans (by rw[MC,Jc])
  have ac (i:Fin m):(g i.castSucc).1=Jb (Fin.castSucc_lt_succ (i:=i)) false true:= by
-  rw[gk,JS,dif_pos (show i.castSucc.1<t+1 from i.2)]
+  rw[gk,JS,dite_eq_left (show i.castSucc.1<t+1 from i.2)]
  have lf {u s} (i:Fin m) (p:Bool) (h:Ja u s (if p then i.succ else i.castSucc)) :
    Ja (ofIdx _ (g i.castSucc).1*u) s (if p then i.castSucc else i.succ):=
   ⟨by rw[wl _ _ _ _ _ h.1,ac];cases p<;>simp[J0,Jb],
@@ -9022,7 +9048,7 @@ private theorem J9 {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃ b.support) (gk
     | succ k I =>
       intro i _;have o:=ps i.castSucc
       have ne1:i.castSucc.succ≠i.succ.succ:=Fin.ne_of_val_ne (by simp)
-      rw[JS,dif_pos (by simp),Jk,LO (by simp[Jb,Fin.ext_iff]),one_smul,
+      rw[JS,dite_eq_left (by simp),Jk,LO (by simp[Jb,Fin.ext_iff]),one_smul,
        Jp,map_add,map_smul,map_smul] at o
       dsimp only[Jq,Jb] at o
       rw[show (⟨i.castSucc.succ.1+1,by simp⟩:Fin (t+2))=i.succ.succ from rfl,
@@ -9035,7 +9061,7 @@ private theorem J9 {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃ b.support) (gk
         cases z;swap
         · rw[e2,wm rfl] at o;split_ifs at o with l;exacts [⟨e2.symm ▸ l,o⟩,by simp at o]
         have y:=ps (last t)
-        rw[Fin.succ_last,JS,dif_neg (by simp[val_last]),dif_neg (by simp),Jk,
+        rw[Fin.succ_last,JS,dite_eq_right (by simp[val_last]),dite_eq_right (by simp),Jk,
          LO (by simp[Jb,Fin.ext_iff,val_last]),one_smul,Jp,map_add,
          map_smul,map_smul] at y
         dsimp only[Jq,Jb] at y
@@ -9045,7 +9071,8 @@ private theorem J9 {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃ b.support) (gk
         simp only[Bool.false_xor] at y
         split_ifs at o y with l;exacts [⟨l,o⟩,by simp[y] at o]
    have sk:(fun i:Fin m=>s i.succ)=(s 0).succAbove:=((Fin.strictMono_iff_lt_succ.mpr
-     fun i=>(mf t i (by lia)).1).range_inj (Fin.strictMono_succAbove _)).mp (Set.ext fun _=>
+     fun i=>(mf t i (by lia)).1).range_inj_of_wellFoundedLT
+      (Fin.strictMono_succAbove _)).mp (Set.ext fun _=>
     ⟨fun ⟨i,o⟩=>o ▸ Fin.exists_succAbove_eq (s.injective.ne i.succ_ne_zero),fun ⟨j,o⟩=>
      let ⟨i,h⟩:=Fin.eq_succ_of_ne_zero (show s.symm ((s 0).succAbove j)≠0 by
       simp[s.symm_apply_eq,Fin.succAbove_ne]);⟨i,by simp[← o,← h]⟩⟩)
@@ -9096,18 +9123,18 @@ private theorem z5 (q : Bool × Fin (t + 2)) {d k : ℕ} (d1 : d + 1 = J5 z q)
     split_ifs with h<;>cases x<;>cases z<;>simp[J5,m] at o dlt h ⊢<;>lia
    rw[hS,sum_singleton,← d1];by_cases h:d≤t+z.toNat
    · have nd:¬t+1<d:= by cases z<;>simp at h<;>lia
-     rw[show y0=(false,⟨d,bd1 h⟩) from dif_pos h]
+     rw[show y0=(false,⟨d,bd1 h⟩) from dite_eq_left h]
      simp only[J5,Bool.not_false,Bool.and_true,false_eq_true,nd,false_and,↓reduceIte,Int.cast_one,
       MK]
      have fn (u:¬t+1<d+1):¬(t+1<d+1∧d-k≤t+1):=fun x=>u x.1
      rcases q with ⟨_ | _,q2⟩
-     · have :=q2.2;rw[if_neg (fn (by dsimp[J5] at d1;lia))];simp
+     · have :=q2.2;rw[ite_eq_right (fn (by dsimp[J5] at d1;lia))];simp
      · have :=q2.2;dsimp only[J5,m] at d1;cases z
-       · simp only[Bool.toNat_false,MQ] at d1 h;rw[if_neg (fn (by lia))];simp
-       · simp only[Bool.toNat_true] at d1 h;rw[if_pos (show t+1<d+1∧d-k≤t+1 by lia)];norm_num
+       · simp only[Bool.toNat_false,MQ] at d1 h;rw[ite_eq_right (fn (by lia))];simp
+       · simp only[Bool.toNat_true] at d1 h;rw[ite_eq_left (show t+1<d+1∧d-k≤t+1 by lia)];norm_num
    · have ed:2*(t+1)+z.toNat-(2*m+z.toNat-d)=d:= by dsimp[m];lia
      have gt:t+1<d:= by cases z<;>simp[m] at o h<;>lia
-     rw[show y0=(true,⟨2*m+z.toNat-d,bd h⟩) from dif_neg h]
+     rw[show y0=(true,⟨2*m+z.toNat-d,bd h⟩) from dite_eq_right h]
      simp only[J5,Bool.not_true,Bool.and_false,false_eq_true,↓reduceIte,ML,ed,
       gt,show t+1<d+1 by lia,true_and]
 private theorem JQ (hm : 1 ≤ t + z.toNat) {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃
@@ -9198,9 +9225,9 @@ private theorem JR : card (JA z (t + 2)) = 2 * (t + 2) * (t + 2 - 1 + z.toNat):=
   Sum.elim (fun q=>Jb q.1.2 q.2.1 q.2.2) fun q=>JX q.2 q.1.1 q.1.2,
   fun ⟨⟨⟨_,_⟩,_,_⟩,h⟩=>by
    dsimp only at h ⊢;rcases h with l | ⟨_,rfl,rfl⟩
-   exacts [by rw[dif_pos l];rfl,by rw[dif_neg (lt_irrefl _)];rfl],
+   exacts [by rw[dite_eq_left l];rfl,by rw[dite_eq_right (lt_irrefl _)];rfl],
   by rintro (⟨⟨⟨_,_⟩,l⟩,_,_⟩ | ⟨⟨_,_⟩,_⟩)
-     exacts [dif_pos l,dif_neg (lt_irrefl _)]⟩,Fintype.card_sum,
+     exacts [dite_eq_left l,dite_eq_right (lt_irrefl _)]⟩,Fintype.card_sum,
   show Fintype.card (_×Bool×Bool)=2*(2*Fintype.card _) by simp;ring,p]
  cases z<;>simp<;>ring
 private theorem JP {a u : ℕ} (l : u < a) (h : u + 1 < a) (k : Fin a) : (swap (⟨u, l⟩ : Fin a) ⟨u
@@ -9244,7 +9271,7 @@ private theorem Jf {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃ b.support) (gk
    have eg:g.symm x=castSucc ⟨u,lt⟩:=
     LB (Nat.min_eq_left (by cases s<;>simp at hx<;>lia)).symm
    have xj:x.1=Jb (Fin.castSucc_lt_succ (i:=⟨u,lt⟩)) false true:= by
-    rw[← g.apply_symm_apply x,gk,eg,JS,dif_pos (show (castSucc ⟨u,lt⟩).1<t+1 from lt)]
+    rw[← g.apply_symm_apply x,gk,eg,JS,dite_eq_left (show (castSucc ⟨u,lt⟩).1<t+1 from lt)]
    have ek:swap (castSucc ⟨u,lt⟩) (Fin.succ ⟨u,lt⟩) (bd k)=bd (g0 k):=
     LB ((JP (a:=t+2) (u:=u) (by lia) (by lia) (bd k)).trans gv.symm)
    rw[xj,fl,ek];refine LS (O · •_) ?_
@@ -9256,7 +9283,7 @@ private theorem Jf {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃ b.support) (gk
  · obtain ⟨oz,_⟩:=hs.resolve_left (by simp[os])
    have ut:u=t:= by simp[u,ex,val_last]
    have xj:x.1=Jb (Fin.castSucc_lt_succ (i:=⟨t,by lia⟩)) false false:= by
-    rw[ex,gk,JS,dif_neg (by simp[val_last]),dif_neg (by simp[oz])]
+    rw[ex,gk,JS,dite_eq_right (by simp[val_last]),dite_eq_right (by simp[oz])]
    have ek:swap (castSucc ⟨t,by lia⟩) (Fin.succ ⟨t,by lia⟩) (bd k)=bd (g0 k):=
     LB ((JP (a:=t+2) (u:=t) (by lia) (by lia) (bd k)).trans (by rw[gv,ut]))
    rw[xj,fl,ek];refine LS (O · •_) ?_
@@ -9286,7 +9313,7 @@ private theorem Jg {b : (JI z (t + 2)).Base} (g : Fin (t + 2) ≃ b.support) (gk
  let fm (i:Fin S.length):Fin m:=⟨i.1,by lia⟩
  have pI {R:Type} [CommMonoid R] (f:JA z (t+2)→R):∏ r∈JF z s d,f r =
   ∏ i:Fin S.length,f (Jb (fm i).succ_pos false (!Jn z s (fm i))):= by
-  rw[JD,dif_neg (by rcases hs with rfl | ⟨rfl,_⟩<;>simp),ML]
+  rw[JD,dite_eq_right (by rcases hs with rfl | ⟨rfl,_⟩<;>simp),ML]
   refine Eq.trans (b:=∏ i∈univ.filter (fun i:Fin m=>i.1<d.1),f (Jb i.succ_pos false (!Jn z s
    i))) ?_
    (prod_nbij fm (by simp[fm,← lS]) (fun _ _ _ _=>LB ∘ Fin.mk.inj)
@@ -9337,10 +9364,10 @@ private theorem JE (z : Bool) (n : ℕ) (hn : 3 ≤ n + z.toNat) : let D := 2 * 
    (((JI z _).algebraMap_pairingIn ℤ ..).trans (by
     rw[gk,gk];change JV (Jk (JS _)) (Jp (JS _))=_
     have v1:Jp (JS (z:=z) u0)=O false•Q u0+O false•Q u0:= by
-     rw[JS,dif_neg (by simp[u0,val_last,m]),dif_pos o];rfl
+     rw[JS,dite_eq_right (by simp[u0,val_last,m]),dite_eq_left o];rfl
     have ne1:u0≠⟨t,by lia⟩:=Fin.ne_of_val_ne (by simp[u0,val_last,m])
     have e2:(⟨t+1,by lia⟩:Fin (t+2))=u0:=rfl
-    rw[v1,Jt,JS,dif_pos (by dsimp;lia)]
+    rw[v1,Jt,JS,dite_eq_left (by dsimp;lia)]
     simp[Jk,Jp,Jb,O,Q,ne1,ne1.symm,e2];norm_num))⟩,
   cm,by simp[Nat.card_congr W.symm,Nat.card_eq_fintype_card],
   fun o=>⟨_,_,fun e=>by simpa using W.injective (LD e),(W (false,u0)).2,
